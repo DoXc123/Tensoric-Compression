@@ -1,0 +1,4439 @@
+{
+  "case": "v0.2 synthetic development",
+  "source_bytes": 845,
+  "archive_bytes": 1418,
+  "views": {
+    "term/commitment": [
+      "A",
+      "C"
+    ],
+    "event/return": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F"
+    ],
+    "clock/setback": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "cohort/*": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "term/resumption": [
+      "B",
+      "F"
+    ],
+    "event/goal": [
+      "C"
+    ],
+    "term/persistence": [
+      "D"
+    ],
+    "term/follow-through": [
+      "E"
+    ],
+    "clock/notice": [
+      "F"
+    ],
+    "cohort/pilot": [
+      "R"
+    ],
+    "history/B": [
+      "B",
+      "R",
+      "K"
+    ]
+  },
+  "proposals": [
+    {
+      "pair": [
+        "A",
+        "B"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "relation": "left_implies_right",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "B"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "R"
+        ]
+      ],
+      "relation": "left_implies_right",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "C"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "relation": "distinct",
+      "witness": {
+        "episode": {
+          "hour": 0,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "C"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "relation": "distinct",
+      "witness": {
+        "episode": {
+          "hour": 0,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "D"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "D"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "E"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "equivalent",
+      "witness": null
+    },
+    {
+      "pair": [
+        "A",
+        "E"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "equivalent",
+      "witness": null
+    },
+    {
+      "pair": [
+        "A",
+        "F"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 1,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "A",
+        "F"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "A"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 1,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "D"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "B"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "D"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "B",
+          "R"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "E"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "B"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "E"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "B",
+          "R"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "right_implies_left",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "F"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "B"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "B",
+        "F"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "B",
+          "R"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "yes",
+        "right": "no"
+      }
+    },
+    {
+      "pair": [
+        "D",
+        "E"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "D"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "left_implies_right",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "D",
+        "E"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "D"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "relation": "left_implies_right",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "D",
+        "F"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "D"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "D",
+        "F"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "D"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 24,
+          "notice": 0,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "E",
+        "F"
+      ],
+      "cohort": "regular",
+      "sources": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 1,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    },
+    {
+      "pair": [
+        "E",
+        "F"
+      ],
+      "cohort": "pilot",
+      "sources": [
+        [
+          "E"
+        ],
+        [
+          "F"
+        ]
+      ],
+      "relation": "unresolved",
+      "witness": {
+        "episode": {
+          "hour": 25,
+          "notice": 1,
+          "goal": false
+        },
+        "left": "no",
+        "right": "yes"
+      }
+    }
+  ],
+  "natural": {
+    "full": {
+      "bytes": 524,
+      "sha256": "ee6d9f09b409be9f2889cdea23ae6410a3f19df9949d401cbebb7fae468dc381",
+      "rule_bytes": 211,
+      "depth": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "R": 0
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "exact": {
+      "bytes": 499,
+      "sha256": "a95712856c2095f3189f2c6c2675c73a4c6aa09ab156307b70c127829f113905",
+      "rule_bytes": 186,
+      "depth": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 1,
+        "F": 0,
+        "R": 0
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "differential": {
+      "bytes": 467,
+      "sha256": "47e140a03c5bc716c68d58d4e0f62e6a94b4ca6988687ebb2bdb89e851a56533",
+      "rule_bytes": 154,
+      "depth": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1,
+        "E": 1,
+        "F": 1,
+        "R": 1
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "chain": {
+      "bytes": 512,
+      "sha256": "9ff81c008ca5320e7c491fb141ea97d7e6ea96f1cd8c7702b666b728582fef69",
+      "rule_bytes": 199,
+      "depth": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 2,
+        "E": 3,
+        "F": 4,
+        "R": 5
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "shared": {
+      "bytes": 467,
+      "sha256": "0d03c54ebbee988f534b7d817a5fa4f30aa0bd2e5923a5828e8d57b8b6f28832",
+      "rule_bytes": 154,
+      "depth": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1,
+        "E": 1,
+        "F": 1,
+        "R": 1
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "local": {
+      "bytes": 470,
+      "sha256": "08909ba1af739b56f0dc33c32ca141d7dee51b7585face7be1fd499e60a7b095",
+      "rule_bytes": 157,
+      "depth": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1,
+        "E": 1,
+        "F": 0,
+        "R": 1
+      },
+      "scores": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    }
+  },
+  "budgets": {
+    "420": {
+      "full": {
+        "bytes": 416,
+        "sha256": "437bb3085c830fb920a368b9f1b038d5311eb7763cb04f4a6a09d0e34fb6a3bd",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "exact": {
+        "bytes": 391,
+        "sha256": "0d129650bac837067e7810210b6d1bde1832646adfac0a66324302431ac3517f",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "differential": {
+        "bytes": 379,
+        "sha256": "4ab3458929b3791e23e9f71f5598b2ee53d379fafb08de68b7175540e4ca72c5",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "chain": {
+        "bytes": 395,
+        "sha256": "5cbe89ef9a2e835a4d688bf8c57c00418db5a06bf84c6cc18d84f74b2a605dbe",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "shared": {
+        "bytes": 379,
+        "sha256": "d7a0deeafcdbce2786653915bf3cbd56b2d982145ceacfe6f05960701dbeb346",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "local": {
+        "bytes": 382,
+        "sha256": "403be9d957562d9a20c1e310f8c387502a92b10e16c1f8e06e54ad79bb5d4342",
+        "kept": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1358,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            220,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            0,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            0,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      }
+    },
+    "480": {
+      "full": {
+        "bytes": 475,
+        "sha256": "1af70969f0ca74f633792f54cfd20d7cd0460b7fbb165d2e23aac2759d184907",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1359,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            160,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            0,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "exact": {
+        "bytes": 450,
+        "sha256": "2ac3d38670e9c379ef9d746ee53e2a9500c7e8bfd554756e5ac125be9aba1870",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1359,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            160,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            0,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "differential": {
+        "bytes": 467,
+        "sha256": "47e140a03c5bc716c68d58d4e0f62e6a94b4ca6988687ebb2bdb89e851a56533",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "chain": {
+        "bytes": 448,
+        "sha256": "49bfd16dc6cb14ca34c80e36aba27c1cd05ce8057d14d6498280c983d0199b37",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1359,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            160,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            0,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "shared": {
+        "bytes": 467,
+        "sha256": "0d03c54ebbee988f534b7d817a5fa4f30aa0bd2e5923a5828e8d57b8b6f28832",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "local": {
+        "bytes": 470,
+        "sha256": "08909ba1af739b56f0dc33c32ca141d7dee51b7585face7be1fd499e60a7b095",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      }
+    },
+    "500": {
+      "full": {
+        "bytes": 475,
+        "sha256": "1af70969f0ca74f633792f54cfd20d7cd0460b7fbb165d2e23aac2759d184907",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1359,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            160,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            0,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "exact": {
+        "bytes": 499,
+        "sha256": "a95712856c2095f3189f2c6c2675c73a4c6aa09ab156307b70c127829f113905",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "differential": {
+        "bytes": 467,
+        "sha256": "47e140a03c5bc716c68d58d4e0f62e6a94b4ca6988687ebb2bdb89e851a56533",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "chain": {
+        "bytes": 448,
+        "sha256": "49bfd16dc6cb14ca34c80e36aba27c1cd05ce8057d14d6498280c983d0199b37",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "scores": {
+          "definition": [
+            10,
+            12
+          ],
+          "all": [
+            1359,
+            1635
+          ],
+          "relation": [
+            20,
+            30
+          ],
+          "episode": [
+            1320,
+            1584
+          ],
+          "unknown": [
+            160,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            0,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "shared": {
+        "bytes": 467,
+        "sha256": "0d03c54ebbee988f534b7d817a5fa4f30aa0bd2e5923a5828e8d57b8b6f28832",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "local": {
+        "bytes": 470,
+        "sha256": "08909ba1af739b56f0dc33c32ca141d7dee51b7585face7be1fd499e60a7b095",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      }
+    },
+    "525": {
+      "full": {
+        "bytes": 524,
+        "sha256": "ee6d9f09b409be9f2889cdea23ae6410a3f19df9949d401cbebb7fae468dc381",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "exact": {
+        "bytes": 499,
+        "sha256": "a95712856c2095f3189f2c6c2675c73a4c6aa09ab156307b70c127829f113905",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "differential": {
+        "bytes": 467,
+        "sha256": "47e140a03c5bc716c68d58d4e0f62e6a94b4ca6988687ebb2bdb89e851a56533",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "chain": {
+        "bytes": 512,
+        "sha256": "9ff81c008ca5320e7c491fb141ea97d7e6ea96f1cd8c7702b666b728582fef69",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "shared": {
+        "bytes": 467,
+        "sha256": "0d03c54ebbee988f534b7d817a5fa4f30aa0bd2e5923a5828e8d57b8b6f28832",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      },
+      "local": {
+        "bytes": 470,
+        "sha256": "08909ba1af739b56f0dc33c32ca141d7dee51b7585face7be1fd499e60a7b095",
+        "kept": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "scores": {
+          "definition": [
+            12,
+            12
+          ],
+          "all": [
+            1635,
+            1635
+          ],
+          "relation": [
+            30,
+            30
+          ],
+          "episode": [
+            1584,
+            1584
+          ],
+          "unknown": [
+            238,
+            238
+          ],
+          "boundary": [
+            54,
+            54
+          ],
+          "override": [
+            36,
+            36
+          ],
+          "shifted_clock": [
+            24,
+            24
+          ],
+          "copy": [
+            1,
+            1
+          ],
+          "joint": [
+            8,
+            8
+          ],
+          "false_equivalences": 0
+        }
+      }
+    }
+  },
+  "anchor_solver": {
+    "worlds": 8,
+    "pairs": [
+      [
+        0,
+        1,
+        [
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        0,
+        2,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        0,
+        3,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        0,
+        4,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ]
+        ]
+      ],
+      [
+        0,
+        5,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        0,
+        6,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        0,
+        7,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        1,
+        2,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        1,
+        3,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        1,
+        4,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        1,
+        5,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ]
+        ]
+      ],
+      [
+        1,
+        6,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        1,
+        7,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        2,
+        3,
+        [
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        2,
+        4,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        2,
+        5,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        2,
+        6,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ]
+        ]
+      ],
+      [
+        2,
+        7,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        3,
+        4,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        3,
+        5,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        3,
+        6,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        3,
+        7,
+        [
+          [
+            "A",
+            "clock"
+          ],
+          [
+            "B",
+            "clock"
+          ],
+          [
+            "D",
+            "clock"
+          ],
+          [
+            "E",
+            "clock"
+          ],
+          [
+            "F",
+            "clock"
+          ]
+        ]
+      ],
+      [
+        4,
+        5,
+        [
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        4,
+        6,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        4,
+        7,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        5,
+        6,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ],
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ],
+      [
+        5,
+        7,
+        [
+          [
+            "A",
+            "edge"
+          ],
+          [
+            "B",
+            "edge"
+          ],
+          [
+            "D",
+            "edge"
+          ],
+          [
+            "E",
+            "edge"
+          ],
+          [
+            "F",
+            "edge"
+          ]
+        ]
+      ],
+      [
+        6,
+        7,
+        [
+          [
+            "R",
+            "cohort"
+          ]
+        ]
+      ]
+    ],
+    "minimum_count": 3,
+    "count_optima": [
+      [
+        [
+          "A",
+          "clock"
+        ],
+        [
+          "A",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "clock"
+        ],
+        [
+          "B",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "clock"
+        ],
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "clock"
+        ],
+        [
+          "E",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "clock"
+        ],
+        [
+          "F",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "edge"
+        ],
+        [
+          "B",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "edge"
+        ],
+        [
+          "D",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "edge"
+        ],
+        [
+          "E",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "A",
+          "edge"
+        ],
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "clock"
+        ],
+        [
+          "B",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "clock"
+        ],
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "clock"
+        ],
+        [
+          "E",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "clock"
+        ],
+        [
+          "F",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "edge"
+        ],
+        [
+          "D",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "edge"
+        ],
+        [
+          "E",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "B",
+          "edge"
+        ],
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "D",
+          "clock"
+        ],
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "D",
+          "clock"
+        ],
+        [
+          "E",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "D",
+          "clock"
+        ],
+        [
+          "F",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "E",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "E",
+          "clock"
+        ],
+        [
+          "E",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "E",
+          "clock"
+        ],
+        [
+          "F",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "E",
+          "edge"
+        ],
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ],
+      [
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "F",
+          "edge"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ]
+    ],
+    "minimum_added_bytes": 62,
+    "byte_optima": [
+      [
+        [
+          "D",
+          "edge"
+        ],
+        [
+          "F",
+          "clock"
+        ],
+        [
+          "R",
+          "cohort"
+        ]
+      ]
+    ]
+  },
+  "expansion_cap": 160,
+  "anchors": {
+    "none": {
+      "bytes": 454,
+      "sha256": "fb876ace4711a290dfc7d3136ea7c9f209406c5f8733c207b6018a03210c7903",
+      "selected": [],
+      "worlds": 8,
+      "closed": {
+        "definition": [
+          2,
+          12
+        ],
+        "all": [
+          1171,
+          1635
+        ],
+        "relation": [
+          26,
+          30
+        ],
+        "episode": [
+          1134,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          0,
+          54
+        ],
+        "override": [
+          0,
+          36
+        ],
+        "shifted_clock": [
+          0,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 151,
+      "retrieved": [
+        "A",
+        "clock",
+        "setback"
+      ],
+      "expanded": {
+        "definition": [
+          2,
+          12
+        ],
+        "all": [
+          1459,
+          1635
+        ],
+        "relation": [
+          26,
+          30
+        ],
+        "episode": [
+          1422,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          0,
+          54
+        ],
+        "override": [
+          0,
+          36
+        ],
+        "shifted_clock": [
+          18,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "central": {
+      "bytes": 518,
+      "sha256": "975b4e8bb4b8d56a6ae8616fde0165a5f3cbcbc815a2f4c9ff1544f60ab00a39",
+      "selected": [
+        [
+          "A",
+          "clock",
+          "setback"
+        ],
+        [
+          "A",
+          "edge",
+          "<="
+        ],
+        [
+          "F",
+          "clock",
+          "notice"
+        ]
+      ],
+      "worlds": 2,
+      "closed": {
+        "definition": [
+          10,
+          12
+        ],
+        "all": [
+          1561,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1512,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          0,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 130,
+      "retrieved": [
+        "R",
+        "cohort",
+        "pilot"
+      ],
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "random": {
+      "bytes": 518,
+      "sha256": "bfd92417c64b4319305cd3ba6b653e333c805f1ce85b9166d8e5589b54ff2486",
+      "selected": [
+        [
+          "A",
+          "clock",
+          "setback"
+        ],
+        [
+          "B",
+          "clock",
+          "setback"
+        ],
+        [
+          "D",
+          "edge",
+          "<"
+        ]
+      ],
+      "worlds": 2,
+      "closed": {
+        "definition": [
+          10,
+          12
+        ],
+        "all": [
+          1561,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1512,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          0,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 130,
+      "retrieved": [
+        "R",
+        "cohort",
+        "pilot"
+      ],
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "minimum_count": {
+      "bytes": 518,
+      "sha256": "566a881833d81ca4f3316abd733c705facabbfabae6656ceac4bebd2d8ef8f78",
+      "selected": [
+        [
+          "A",
+          "clock",
+          "setback"
+        ],
+        [
+          "A",
+          "edge",
+          "<="
+        ],
+        [
+          "R",
+          "cohort",
+          "pilot"
+        ]
+      ],
+      "worlds": 1,
+      "closed": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 0,
+      "retrieved": null,
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "minimum_bytes": {
+      "bytes": 516,
+      "sha256": "21e7ed49180117d0eb3a3a447d3af84f9ae2b90115f248acf34e0bfb519c398b",
+      "selected": [
+        [
+          "D",
+          "edge",
+          "<"
+        ],
+        [
+          "F",
+          "clock",
+          "notice"
+        ],
+        [
+          "R",
+          "cohort",
+          "pilot"
+        ]
+      ],
+      "worlds": 1,
+      "closed": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 0,
+      "retrieved": null,
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "without_edge": {
+      "bytes": 499,
+      "sha256": "1cfae6121f46fc1896cdf27c7e0c38a0ca934b55ff54461daf3a7f35182b86e5",
+      "selected": [
+        [
+          "F",
+          "clock",
+          "notice"
+        ],
+        [
+          "R",
+          "cohort",
+          "pilot"
+        ]
+      ],
+      "worlds": 2,
+      "closed": {
+        "definition": [
+          2,
+          12
+        ],
+        "all": [
+          1531,
+          1635
+        ],
+        "relation": [
+          26,
+          30
+        ],
+        "episode": [
+          1494,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          0,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          18,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 145,
+      "retrieved": [
+        "A",
+        "edge",
+        "<="
+      ],
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "without_clock": {
+      "bytes": 493,
+      "sha256": "3cdeb6ceeb8f6a96c7e143aa0e637e7cfd633847ad1fb04fc5062f5da9c314c9",
+      "selected": [
+        [
+          "D",
+          "edge",
+          "<"
+        ],
+        [
+          "R",
+          "cohort",
+          "pilot"
+        ]
+      ],
+      "worlds": 2,
+      "closed": {
+        "definition": [
+          2,
+          12
+        ],
+        "all": [
+          1319,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1278,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          42,
+          54
+        ],
+        "override": [
+          21,
+          36
+        ],
+        "shifted_clock": [
+          0,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 151,
+      "retrieved": [
+        "A",
+        "clock",
+        "setback"
+      ],
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    },
+    "without_cohort": {
+      "bytes": 493,
+      "sha256": "08d0ca3a4ed47be6e095c8de06e308919332b71226c535974417bb4db88f4615",
+      "selected": [
+        [
+          "D",
+          "edge",
+          "<"
+        ],
+        [
+          "F",
+          "clock",
+          "notice"
+        ]
+      ],
+      "worlds": 2,
+      "closed": {
+        "definition": [
+          10,
+          12
+        ],
+        "all": [
+          1561,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1512,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          0,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      },
+      "packet_bytes": 130,
+      "retrieved": [
+        "R",
+        "cohort",
+        "pilot"
+      ],
+      "expanded": {
+        "definition": [
+          12,
+          12
+        ],
+        "all": [
+          1635,
+          1635
+        ],
+        "relation": [
+          30,
+          30
+        ],
+        "episode": [
+          1584,
+          1584
+        ],
+        "unknown": [
+          238,
+          238
+        ],
+        "boundary": [
+          54,
+          54
+        ],
+        "override": [
+          36,
+          36
+        ],
+        "shifted_clock": [
+          24,
+          24
+        ],
+        "copy": [
+          1,
+          1
+        ],
+        "joint": [
+          8,
+          8
+        ],
+        "false_equivalences": 0
+      }
+    }
+  },
+  "wrong_merge": {
+    "bytes": 452,
+    "sha256": "7ac12c09d7406e7ece2bbb5085f6a95053fe5667bf737964a31fc4379197273c",
+    "question": {
+      "type": "episode",
+      "id": "D",
+      "cohort": "regular",
+      "hour": 24,
+      "notice": 0,
+      "goal": true
+    },
+    "original": "no",
+    "merged": "yes",
+    "scores": {
+      "definition": [
+        10,
+        12
+      ],
+      "all": [
+        1611,
+        1635
+      ],
+      "relation": [
+        26,
+        30
+      ],
+      "episode": [
+        1566,
+        1584
+      ],
+      "unknown": [
+        238,
+        238
+      ],
+      "boundary": [
+        36,
+        54
+      ],
+      "override": [
+        36,
+        36
+      ],
+      "shifted_clock": [
+        24,
+        24
+      ],
+      "copy": [
+        1,
+        1
+      ],
+      "joint": [
+        8,
+        8
+      ],
+      "false_equivalences": 4
+    }
+  }
+}

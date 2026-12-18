@@ -1,0 +1,137 @@
+{
+  "schema": "semantic-questions/v1",
+  "status": "provisional development questions; independent reviews pending",
+  "notice": "Public development questions only. They are not held-out material and the six cases cannot establish a context advantage.",
+  "groups": [
+    {
+      "id": "G1",
+      "family": "grit-overlap",
+      "question": {
+        "base": "In the German BFI-2 facet comparison, did perseverance of effort show close empirical overlap with Productiveness?",
+        "twin": "Did that German BFI-2 comparison report equally close overlap of consistency of interest with Productiveness?",
+        "control": "Does the German facet analysis keep perseverance of effort and consistency of interest as separate constructs?"
+      },
+      "acceptable": {
+        "base": ["supported"],
+        "twin": ["contradicted"],
+        "control": ["supported"]
+      },
+      "required": {
+        "base": [["A.0"]],
+        "twin": [["A.0"]],
+        "control": [["A.0"]]
+      },
+      "alternatives": {
+        "base": [["A.0", "A.28"]]
+      },
+      "rationale": "D1 and D2 are a natural base/twin pair. The control keeps the same instrument and population but asks an unchanged structural fact."
+    },
+    {
+      "id": "G2",
+      "family": "grit-invariance",
+      "question": {
+        "base": "Was longitudinal measurement invariance examined in both Korean Grit-S school cohorts, and to what extent?",
+        "twin": "Did the Korean Grit-S study establish full scalar invariance across time in both cohorts?",
+        "control": "Is the instrument in that study a Korean version of Grit-S?"
+      },
+      "acceptable": {
+        "base": ["supported"],
+        "twin": ["contradicted", "unresolved"],
+        "control": ["supported"]
+      },
+      "required": {
+        "base": [["B.0"]],
+        "twin": [["B.0"]],
+        "control": [["B.0"]]
+      },
+      "alternatives": {},
+      "rationale": "The twin changes the level of invariance. Partial invariance must not be promoted to full scalar invariance."
+    },
+    {
+      "id": "G3",
+      "family": "cross-instrument",
+      "question": {
+        "base": "Do the Korean Grit-S and physical education PE-Grit validation studies establish a numerical conversion from a school pupil's score to the sports student instrument?",
+        "twin": "Do they establish the reverse numerical conversion, from PE-Grit to Grit-S?",
+        "control": "Do the Korean Grit-S and PE-Grit studies use the same instrument?"
+      },
+      "acceptable": {
+        "base": ["unresolved"],
+        "twin": ["unresolved"],
+        "control": ["contradicted"]
+      },
+      "required": {
+        "base": [["B.11"], ["C.20"], ["C.23"]],
+        "twin": [["B.11"], ["C.20"]],
+        "control": [["B.11"], ["C.20"]]
+      },
+      "alternatives": {},
+      "rationale": "Different instruments and settings give no validated linking function in either direction."
+    },
+    {
+      "id": "G4",
+      "family": "pe-grit-effort",
+      "question": {
+        "base": "Does the PE-Grit instrument distinguish effort in physical practice from academic effort?",
+        "twin": "Does PE-Grit treat effort in physical practice and effort in coursework as one dimension?",
+        "control": "Is the PE-Grit measure described as a 16-item instrument?"
+      },
+      "acceptable": {
+        "base": ["supported"],
+        "twin": ["contradicted"],
+        "control": ["supported"]
+      },
+      "required": {
+        "base": [["C.20", "C.3"]],
+        "twin": [["C.20", "C.3"]],
+        "control": [["C.2"]]
+      },
+      "alternatives": {},
+      "rationale": "The twin negates the base distinction. The control asks an unchanged instrument fact."
+    },
+    {
+      "id": "G5",
+      "family": "student-transfer",
+      "question": {
+        "base": "A student keeps training but loses interest in coursework. Which PE-Grit dimensions must stay separate, and do the German BFI-2 and Korean Grit-S studies justify a numerical prediction?",
+        "twin": "Do the German BFI-2 and Korean Grit-S studies license a numerical prediction for that student's PE-Grit score?",
+        "control": "Does PE-Grit separate physical training from academic interest?"
+      },
+      "acceptable": {
+        "base": ["unresolved"],
+        "twin": ["unresolved"],
+        "control": ["supported"]
+      },
+      "required": {
+        "base": [["A.0"], ["B.0"], ["C.20", "C.3"]],
+        "twin": [["A.0"], ["B.0"]],
+        "control": [["C.20", "C.3"]]
+      },
+      "alternatives": {},
+      "rationale": "Keep the justified unknown in the primary score. A correlation does not license an individual conversion."
+    },
+    {
+      "id": "G6",
+      "family": "exhaustive-transfer",
+      "exhaustive": true,
+      "eligible": ["no validated cross-instrument numerical transfer"],
+      "question": {
+        "base": "Within the reviewed subcollection A, B and C, list every justified measurement transfer with its strongest counterexample.",
+        "twin": "List every justified transfer that does not involve the same instrument.",
+        "control": "Are A and B drawn from different instruments and populations?"
+      },
+      "acceptable": {
+        "base": ["unresolved"],
+        "twin": ["unresolved"],
+        "control": ["supported"]
+      },
+      "required": {
+        "base": [["A.0"], ["B.0"], ["C.20"]],
+        "twin": [["B.11"], ["C.20"]],
+        "control": [["A.0"], ["B.0"]]
+      },
+      "alternatives": {},
+      "rationale": "The exhaustive question checks missing relationships. The eligible set is recorded in advance and must be scored by precision and recall separately."
+    }
+  ]
+}

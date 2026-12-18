@@ -1,0 +1,102 @@
+[
+  {
+    "source_id": "worker-a",
+    "seq": 10,
+    "kind": "request",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-1",
+    "observed_at": "2026-12-16T10:00:00Z",
+    "payload": {"tool": "edit", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-a",
+    "seq": 11,
+    "kind": "result",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-1",
+    "observed_at": "2026-12-16T10:00:04Z",
+    "payload": {"status": "ok", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-a",
+    "seq": 12,
+    "kind": "effect",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-1",
+    "observed_at": "2026-12-16T10:00:05Z",
+    "payload": {"path": "release/table.null.json", "value": "empty"}
+  },
+  {
+    "source_id": "worker-a",
+    "seq": 20,
+    "kind": "request",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-2",
+    "observed_at": "2026-12-16T10:05:00Z",
+    "payload": {"tool": "edit", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-a",
+    "seq": 30,
+    "kind": "request",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-5",
+    "observed_at": "2026-12-16T10:10:00Z",
+    "payload": {"tool": "check", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-a",
+    "seq": 31,
+    "kind": "result",
+    "actor": "worker",
+    "session_id": "worker-a",
+    "call_id": "call-5",
+    "observed_at": "2026-12-16T10:10:02Z",
+    "payload": {"status": "ok", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-b",
+    "seq": 5,
+    "kind": "result",
+    "actor": "worker",
+    "session_id": "worker-b",
+    "call_id": "call-3",
+    "observed_at": "2026-12-16T10:20:00Z",
+    "payload": {"status": "ok", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-b",
+    "seq": 6,
+    "kind": "request",
+    "actor": "worker",
+    "session_id": "worker-b",
+    "call_id": "call-4",
+    "observed_at": "2026-12-16T10:21:00Z",
+    "payload": {"tool": "edit", "path": "release/table.null.json"}
+  },
+  {
+    "source_id": "worker-b",
+    "seq": 7,
+    "kind": "result",
+    "actor": "worker",
+    "session_id": "worker-b",
+    "call_id": "call-4",
+    "observed_at": "2026-12-16T10:21:03Z",
+    "payload": {"status": "error", "reason": "permission denied"}
+  },
+  {
+    "source_id": "worker-b",
+    "seq": 8,
+    "kind": "effect",
+    "actor": "worker",
+    "session_id": "worker-b",
+    "call_id": "call-4",
+    "observed_at": "2026-12-16T10:21:04Z",
+    "payload": {"path": "release/table.null.json", "value": "NA"}
+  }
+]

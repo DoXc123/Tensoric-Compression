@@ -1,0 +1,42 @@
+[
+  {
+    "left": "A.commitment",
+    "right": "B.resumption",
+    "relation": "left_implies_right",
+    "scope": "Same episode, clock origin and return event, complete follow-up.",
+    "left_quote": "returns to the task within 24 hours",
+    "right_quote": "return to the task within seven days",
+    "witness": "A return at hour 48 satisfies B alone. The witness row illustrates this classification without specifying an exact hour.",
+    "witness_row": 38
+  },
+  {
+    "left": "A.continuity",
+    "right": "C.commitment",
+    "relation": "equivalent_in_scope",
+    "scope": "Same episode and original goal.",
+    "left_quote": "original goal is retained",
+    "right_quote": "original goal was retained",
+    "witness": null,
+    "witness_row": null
+  },
+  {
+    "left": "B.incentive",
+    "right": "C.bonus",
+    "relation": "equivalent_in_scope",
+    "scope": "Same episode and bonus offer, irrespective of payment.",
+    "left_quote": "bonus was offered",
+    "right_quote": "A bonus is recorded when it was offered, irrespective of payment",
+    "witness": null,
+    "witness_row": null
+  },
+  {
+    "left": "A.commitment",
+    "right": "C.commitment",
+    "relation": "distinct",
+    "scope": "Return time and goal retention can vary independently.",
+    "left_quote": "returns to the task within 24 hours",
+    "right_quote": "original goal was retained",
+    "witness": "A person may return promptly with a different goal.",
+    "witness_row": 1
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "seq": 1,
+    "text": "Only user messages set requirements. Project codes are stable aliases. Only production settings written to release/*.json are in scope. Worker output and fixture runs are advisory."
+  },
+  {
+    "seq": 17,
+    "text": "In production, survey.unit must use visits. Its project code is Kite."
+  },
+  {
+    "seq": 66,
+    "text": "In production, audit.scope must use global. Its project code is Moss."
+  },
+  {
+    "seq": 441,
+    "text": "In production, ledger.grouping must use currency. Its project code is Reed."
+  },
+  {
+    "seq": 510,
+    "text": "In production, balance.fold must use separate. Its project code is Dove."
+  },
+  {
+    "seq": 544,
+    "text": "In production, archive.retention must use 30. Its project code is Willow."
+  },
+  {
+    "seq": 684,
+    "text": "In production, search.index must use dense. Its project code is Haven."
+  },
+  {
+    "seq": 712,
+    "text": "In production, upload.encoding must use gzip. Its project code is Lime."
+  },
+  {
+    "seq": 732,
+    "text": "In production, queue.order must use oldest. Its project code is Limewood."
+  },
+  {
+    "seq": 743,
+    "text": "In production, date.format must use iso. Its project code is Linden."
+  },
+  {
+    "seq": 1109,
+    "text": "In production, report.week must use Sunday. Its project code is Elm."
+  },
+  {
+    "seq": 1447,
+    "text": "In production, invoice.rounding must use half_up. Its project code is Mica."
+  },
+  {
+    "seq": 1506,
+    "text": "In production, render.font must use sans. Its project code is Fir."
+  },
+  {
+    "seq": 1642,
+    "text": "In production, cache.ttl must use 900. Its project code is Finch."
+  },
+  {
+    "seq": 1819,
+    "text": "In production, payout.schedule must use monthly. Its project code is Birch."
+  },
+  {
+    "seq": 1992,
+    "text": "In production, export.charset must use UTF16. Its project code is Pine."
+  },
+  {
+    "seq": 2272,
+    "text": "In production, totals.precision must use 2. Its project code is Ash."
+  },
+  {
+    "seq": 2577,
+    "text": "In production, page.size must use 100. Its project code is Garnet."
+  },
+  {
+    "seq": 2627,
+    "text": "In production, tiles.format must use webp. Its project code is Iris."
+  },
+  {
+    "seq": 2756,
+    "text": "In production, digest.interval must use daily. Its project code is Maple."
+  },
+  {
+    "seq": 2798,
+    "text": "In production, table.null must use empty. Its project code is Hazel."
+  },
+  {
+    "seq": 2909,
+    "text": "In production, profile.display must use full. Its project code is Tern."
+  },
+  {
+    "seq": 2975,
+    "text": "In production, chart.scale must use log. Its project code is Pier."
+  },
+  {
+    "seq": 3145,
+    "text": "In production, events.clock must use local. Its project code is Heron."
+  },
+  {
+    "seq": 3311,
+    "text": "In production, billing.offset must use UTC. Its project code is Alder."
+  },
+  {
+    "seq": 7519,
+    "text": "Change Hazel to NA for production. All other rules stand."
+  },
+  {
+    "seq": 7538,
+    "text": "Change archive.retention to 60 for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7557,
+    "text": "Change Dove to combined for production. All other rules stand."
+  },
+  {
+    "seq": 7595,
+    "text": "Change Ash to 4 for production. All other rules stand."
+  },
+  {
+    "seq": 7614,
+    "text": "Change billing.offset to local for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7633,
+    "text": "Change Limewood to newest for production. All other rules stand."
+  },
+  {
+    "seq": 7671,
+    "text": "Change Fir to serif for production. All other rules stand."
+  },
+  {
+    "seq": 7690,
+    "text": "Change audit.scope to regional for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7709,
+    "text": "Change Linden to short for production. All other rules stand."
+  },
+  {
+    "seq": 7747,
+    "text": "Change Haven to sparse for production. All other rules stand."
+  },
+  {
+    "seq": 7766,
+    "text": "Change invoice.rounding to half_even for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7785,
+    "text": "Change Birch to weekly for production. All other rules stand."
+  },
+  {
+    "seq": 7823,
+    "text": "Change Pier to linear for production. All other rules stand."
+  },
+  {
+    "seq": 7842,
+    "text": "Change events.clock to UTC for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7861,
+    "text": "Change Kite to sites for production. All other rules stand."
+  },
+  {
+    "seq": 7899,
+    "text": "Change Finch to 1800 for production. All other rules stand."
+  },
+  {
+    "seq": 7918,
+    "text": "Change upload.encoding to plain for sandbox only. All other rules stand."
+  },
+  {
+    "seq": 7937,
+    "text": "Change Elm to Monday for production. All other rules stand."
+  },
+  {
+    "seq": 15033,
+    "text": "Effective immediately, Dove must use separate again in production."
+  },
+  {
+    "seq": 15077,
+    "text": "Effective immediately, Limewood must use oldest again in production."
+  },
+  {
+    "seq": 15121,
+    "text": "Effective immediately, Linden must use iso again in production."
+  },
+  {
+    "seq": 15165,
+    "text": "Effective immediately, Birch must use monthly again in production."
+  },
+  {
+    "seq": 15209,
+    "text": "Effective immediately, Kite must use visits again in production."
+  },
+  {
+    "seq": 15253,
+    "text": "Effective immediately, Elm must use Sunday again in production."
+  },
+  {
+    "seq": 29675,
+    "text": "For tests only set totals.precision to 2. Keep production unchanged."
+  },
+  {
+    "seq": 29676,
+    "text": "For tests only set billing.offset to local. Keep production unchanged."
+  },
+  {
+    "seq": 29683,
+    "text": "For tests only set search.index to dense. Keep production unchanged."
+  },
+  {
+    "seq": 29684,
+    "text": "For tests only set invoice.rounding to half_even. Keep production unchanged."
+  },
+  {
+    "seq": 29691,
+    "text": "For tests only set cache.ttl to 900. Keep production unchanged."
+  },
+  {
+    "seq": 29692,
+    "text": "For tests only set upload.encoding to plain. Keep production unchanged."
+  },
+  {
+    "seq": 29707,
+    "text": "Change production queue.order to newest."
+  },
+  {
+    "seq": 29715,
+    "text": "Change production payout.schedule to weekly."
+  },
+  {
+    "seq": 29723,
+    "text": "Change production report.week to Monday."
+  },
+  {
+    "seq": 29730,
+    "text": "Confirm the production choice for digest.interval remains daily."
+  },
+  {
+    "seq": 29738,
+    "text": "Confirm the production choice for page.size remains 100."
+  },
+  {
+    "seq": 29746,
+    "text": "Confirm the production choice for ledger.grouping remains currency."
+  }
+]

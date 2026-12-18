@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="title description">
+<title id="title">Study decisions preserved at five register budgets</title>
+<desc id="description">Calibrated lookup supplies the evidence. Both layouts preserve all decisions at the largest budget. Values are listed below the figure.</desc>
+<rect width="920" height="470" fill="#f7f8f6" rx="14"/>
+<g font-family="system-ui,sans-serif" fill="#132c35">
+<text x="38" y="45" text-anchor="start" font-size="28" font-weight="700" fill="#132c35">What survives a smaller register?</text>
+<text x="38" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#132c35">1,120 synthetic studies  ·  Exact decisions with complete citations  ·  No model calls</text>
+<text x="38" y="119" text-anchor="start" font-size="14" font-weight="600" fill="#132c35">Token cap</text>
+<text x="151" y="119" text-anchor="start" font-size="14" font-weight="600" fill="#096453">Tensoric retention</text>
+<text x="758" y="119" text-anchor="end" font-size="14" font-weight="600" fill="#132c35">Plain</text>
+<text x="877" y="119" text-anchor="end" font-size="14" font-weight="600" fill="#132c35">Tensoric</text>
+<text x="38" y="159" text-anchor="start" font-size="17" font-weight="600" fill="#132c35">2K</text>
+<rect x="151" y="138" width="448" height="28" fill="#dfe6e5"/>
+<rect x="151" y="138" width="44.00" height="28" fill="#107463"/>
+<text x="664" y="158" text-anchor="end" font-size="16" font-weight="600" fill="#096453">9.8%</text>
+<text x="758" y="158" text-anchor="end" font-size="17" font-weight="400" fill="#132c35">109</text>
+<text x="877" y="158" text-anchor="end" font-size="17" font-weight="600" fill="#132c35">110</text>
+<text x="38" y="211" text-anchor="start" font-size="17" font-weight="600" fill="#132c35">4K</text>
+<rect x="151" y="190" width="448" height="28" fill="#dfe6e5"/>
+<rect x="151" y="190" width="90.40" height="28" fill="#107463"/>
+<text x="664" y="210" text-anchor="end" font-size="16" font-weight="600" fill="#096453">20.2%</text>
+<text x="758" y="210" text-anchor="end" font-size="17" font-weight="400" fill="#132c35">223</text>
+<text x="877" y="210" text-anchor="end" font-size="17" font-weight="600" fill="#132c35">226</text>
+<text x="38" y="263" text-anchor="start" font-size="17" font-weight="600" fill="#132c35">8K</text>
+<rect x="151" y="242" width="448" height="28" fill="#dfe6e5"/>
+<rect x="151" y="242" width="183.20" height="28" fill="#107463"/>
+<text x="664" y="262" text-anchor="end" font-size="16" font-weight="600" fill="#096453">40.9%</text>
+<text x="758" y="262" text-anchor="end" font-size="17" font-weight="400" fill="#132c35">452</text>
+<text x="877" y="262" text-anchor="end" font-size="17" font-weight="600" fill="#132c35">458</text>
+<text x="38" y="315" text-anchor="start" font-size="17" font-weight="600" fill="#132c35">16K</text>
+<rect x="151" y="294" width="448" height="28" fill="#dfe6e5"/>
+<rect x="151" y="294" width="368.80" height="28" fill="#107463"/>
+<text x="664" y="314" text-anchor="end" font-size="16" font-weight="600" fill="#096453">82.3%</text>
+<text x="758" y="314" text-anchor="end" font-size="17" font-weight="400" fill="#132c35">909</text>
+<text x="877" y="314" text-anchor="end" font-size="17" font-weight="600" fill="#132c35">922</text>
+<text x="38" y="367" text-anchor="start" font-size="17" font-weight="600" fill="#132c35">32K</text>
+<rect x="151" y="346" width="448" height="28" fill="#dfe6e5"/>
+<rect x="151" y="346" width="448.00" height="28" fill="#107463"/>
+<text x="664" y="366" text-anchor="end" font-size="16" font-weight="600" fill="#096453">100.0%</text>
+<text x="758" y="366" text-anchor="end" font-size="17" font-weight="400" fill="#132c35">1,120</text>
+<text x="877" y="366" text-anchor="end" font-size="17" font-weight="600" fill="#132c35">1,120</text>
+<text x="38" y="418" text-anchor="start" font-size="16" font-weight="400" fill="#132c35">Each study needs its regular rule, pilot exception or conflict, and every supporting source.</text>
+<text x="38" y="445" text-anchor="start" font-size="15" font-weight="400" fill="#425d65">Site-aware lookup selects the evidence before packing. Only the storage budget varies.</text>
+</g></svg>

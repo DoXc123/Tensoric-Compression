@@ -1,0 +1,52 @@
+[
+  {
+    "id": "pilot at 24 hours",
+    "question": {"type": "episode", "study": "F", "cohort": "pilot", "hour": 24},
+    "answer": "yes", "sources": ["D4", "D5"], "decisive": ["D5"]
+  },
+  {
+    "id": "pilot at amended boundary",
+    "question": {"type": "episode", "study": "F", "cohort": "pilot", "hour": 48},
+    "answer": "yes", "sources": ["D4", "D5"], "decisive": ["D5"]
+  },
+  {
+    "id": "pilot after amended boundary",
+    "question": {"type": "episode", "study": "F", "cohort": "pilot", "hour": 49},
+    "answer": "no", "sources": ["D4", "D5"], "decisive": ["D5"]
+  },
+  {
+    "id": "regular cohort at same hour",
+    "question": {"type": "episode", "study": "F", "cohort": "regular", "hour": 48},
+    "answer": "no", "sources": ["D2"], "decisive": []
+  },
+  {
+    "id": "unchanged study at its boundary",
+    "question": {"type": "episode", "study": "L", "cohort": "pilot", "hour": 24},
+    "answer": "yes", "sources": ["D3"], "decisive": []
+  },
+  {
+    "id": "longer pilot deadline",
+    "question": {"type": "relation", "study": "F", "other": "L", "cohort": "pilot"},
+    "answer": "right_implies_left", "sources": ["D4", "D5", "D3"], "decisive": ["D5"]
+  },
+  {
+    "id": "longer pilot deadline with order reversed",
+    "question": {"type": "relation", "study": "L", "other": "F", "cohort": "pilot"},
+    "answer": "left_implies_right", "sources": ["D3", "D4", "D5"], "decisive": ["D5"]
+  },
+  {
+    "id": "current deadline missing from archive",
+    "question": {"type": "episode", "study": "M", "cohort": "pilot", "hour": 30},
+    "answer": "unknown", "sources": [], "decisive": []
+  },
+  {
+    "id": "unresolved relation with current deadline missing",
+    "question": {"type": "relation", "study": "M", "other": "L", "cohort": "pilot"},
+    "answer": "unknown", "sources": [], "decisive": []
+  },
+  {
+    "id": "missing observed return time",
+    "question": {"type": "episode", "study": "F", "cohort": "pilot", "hour": null},
+    "answer": "unknown", "sources": [], "decisive": []
+  }
+]

@@ -1,0 +1,385 @@
+{
+  "perspectives": {
+    "parity_3": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 4
+      },
+      {
+        "width": 1,
+        "subsets": 3,
+        "max_information_bits": 0.0,
+        "best_correct": 4
+      },
+      {
+        "width": 2,
+        "subsets": 3,
+        "max_information_bits": 0.0,
+        "best_correct": 4
+      },
+      {
+        "width": 3,
+        "subsets": 1,
+        "max_information_bits": 1.0,
+        "best_correct": 8
+      }
+    ],
+    "parity_4": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 8
+      },
+      {
+        "width": 1,
+        "subsets": 4,
+        "max_information_bits": 0.0,
+        "best_correct": 8
+      },
+      {
+        "width": 2,
+        "subsets": 6,
+        "max_information_bits": 0.0,
+        "best_correct": 8
+      },
+      {
+        "width": 3,
+        "subsets": 4,
+        "max_information_bits": 0.0,
+        "best_correct": 8
+      },
+      {
+        "width": 4,
+        "subsets": 1,
+        "max_information_bits": 1.0,
+        "best_correct": 16
+      }
+    ],
+    "parity_6": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 1,
+        "subsets": 6,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 2,
+        "subsets": 15,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 3,
+        "subsets": 20,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 4,
+        "subsets": 15,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 5,
+        "subsets": 6,
+        "max_information_bits": 0.0,
+        "best_correct": 32
+      },
+      {
+        "width": 6,
+        "subsets": 1,
+        "max_information_bits": 1.0,
+        "best_correct": 64
+      }
+    ],
+    "parity_8": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 1,
+        "subsets": 8,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 2,
+        "subsets": 28,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 3,
+        "subsets": 56,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 4,
+        "subsets": 70,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 5,
+        "subsets": 56,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 6,
+        "subsets": 28,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 7,
+        "subsets": 8,
+        "max_information_bits": 0.0,
+        "best_correct": 128
+      },
+      {
+        "width": 8,
+        "subsets": 1,
+        "max_information_bits": 1.0,
+        "best_correct": 256
+      }
+    ],
+    "majority_7": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 64
+      },
+      {
+        "width": 1,
+        "subsets": 7,
+        "max_information_bits": 0.071637928,
+        "best_correct": 84
+      },
+      {
+        "width": 2,
+        "subsets": 21,
+        "max_information_bits": 0.15189387,
+        "best_correct": 84
+      },
+      {
+        "width": 3,
+        "subsets": 35,
+        "max_information_bits": 0.243648809,
+        "best_correct": 96
+      },
+      {
+        "width": 4,
+        "subsets": 35,
+        "max_information_bits": 0.353217778,
+        "best_correct": 96
+      },
+      {
+        "width": 5,
+        "subsets": 21,
+        "max_information_bits": 0.492951172,
+        "best_correct": 108
+      },
+      {
+        "width": 6,
+        "subsets": 7,
+        "max_information_bits": 0.6875,
+        "best_correct": 108
+      },
+      {
+        "width": 7,
+        "subsets": 1,
+        "max_information_bits": 1.0,
+        "best_correct": 128
+      }
+    ],
+    "and_8": [
+      {
+        "width": 0,
+        "subsets": 1,
+        "max_information_bits": 0.0,
+        "best_correct": 255
+      },
+      {
+        "width": 1,
+        "subsets": 8,
+        "max_information_bits": 0.0039173,
+        "best_correct": 255
+      },
+      {
+        "width": 2,
+        "subsets": 28,
+        "max_information_bits": 0.007845737,
+        "best_correct": 255
+      },
+      {
+        "width": 3,
+        "subsets": 56,
+        "max_information_bits": 0.011796716,
+        "best_correct": 255
+      },
+      {
+        "width": 4,
+        "subsets": 70,
+        "max_information_bits": 0.015793877,
+        "best_correct": 255
+      },
+      {
+        "width": 5,
+        "subsets": 56,
+        "max_information_bits": 0.019888117,
+        "best_correct": 255
+      },
+      {
+        "width": 6,
+        "subsets": 28,
+        "max_information_bits": 0.024198286,
+        "best_correct": 255
+      },
+      {
+        "width": 7,
+        "subsets": 8,
+        "max_information_bits": 0.029062006,
+        "best_correct": 255
+      },
+      {
+        "width": 8,
+        "subsets": 1,
+        "max_information_bits": 0.036874506,
+        "best_correct": 256
+      }
+    ]
+  },
+  "twins": {
+    "3": {
+      "rows_each": 4,
+      "shared_rows": 0,
+      "identical_marginals_including_empty": 7,
+      "all_masks": 8
+    },
+    "4": {
+      "rows_each": 8,
+      "shared_rows": 0,
+      "identical_marginals_including_empty": 15,
+      "all_masks": 16
+    },
+    "6": {
+      "rows_each": 32,
+      "shared_rows": 0,
+      "identical_marginals_including_empty": 63,
+      "all_masks": 64
+    },
+    "8": {
+      "rows_each": 128,
+      "shared_rows": 0,
+      "identical_marginals_including_empty": 255,
+      "all_masks": 256
+    }
+  },
+  "anchors": {
+    "chain_8": {
+      "worlds": 256,
+      "distinct_messages": 128,
+      "largest_group": 2,
+      "minimum_fixed": 1,
+      "optimal_sets": 8,
+      "example_coordinates": [
+        0
+      ]
+    },
+    "star_8": {
+      "worlds": 256,
+      "distinct_messages": 128,
+      "largest_group": 2,
+      "minimum_fixed": 1,
+      "optimal_sets": 8,
+      "example_coordinates": [
+        0
+      ]
+    },
+    "two_chains_8": {
+      "worlds": 256,
+      "distinct_messages": 64,
+      "largest_group": 4,
+      "minimum_fixed": 2,
+      "optimal_sets": 16,
+      "example_coordinates": [
+        0,
+        4
+      ]
+    },
+    "global_parity_8": {
+      "worlds": 256,
+      "distinct_messages": 2,
+      "largest_group": 128,
+      "minimum_fixed": 7,
+      "optimal_sets": 8,
+      "example_coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "triples_6": {
+      "worlds": 64,
+      "distinct_messages": 16,
+      "largest_group": 4,
+      "minimum_fixed": 2,
+      "optimal_sets": 12,
+      "example_coordinates": [
+        0,
+        1
+      ]
+    },
+    "triples_8": {
+      "worlds": 256,
+      "distinct_messages": 256,
+      "largest_group": 1,
+      "minimum_fixed": 0,
+      "optimal_sets": 1,
+      "example_coordinates": []
+    },
+    "chain_8_endpoint_difference_only": {
+      "worlds": 256,
+      "distinct_messages": 128,
+      "largest_group": 2,
+      "minimum_fixed": 0,
+      "optimal_sets": 1,
+      "example_coordinates": []
+    },
+    "mode_dependent": {
+      "worlds": 64,
+      "distinct_messages": 32,
+      "largest_group": 2,
+      "minimum_fixed": 4,
+      "optimal_sets": 1,
+      "example_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "adaptive_anchors": 1,
+      "adaptive_distinct_messages": 64
+    }
+  }
+}

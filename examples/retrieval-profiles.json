@@ -1,0 +1,24 @@
+{
+  "F": {
+    "edition": 3,
+    "aliases": ["resumption", "return check"],
+    "cohorts": {
+      "pilot": ["D4", ["return", "setback", null, "<="]],
+      "regular": ["D2", ["return", "setback", 24, "<="]]
+    }
+  },
+  "L": {
+    "edition": 3,
+    "aliases": ["resumption"],
+    "cohorts": {
+      "pilot": ["D3", ["return", "setback", 24, "<="]]
+    }
+  },
+  "M": {
+    "edition": 3,
+    "aliases": ["recovery"],
+    "cohorts": {
+      "pilot": ["D7", ["return", "setback", null, "<="]]
+    }
+  }
+}

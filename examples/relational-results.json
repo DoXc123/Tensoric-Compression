@@ -1,0 +1,192 @@
+{
+  "alignment": {
+    "renamings": 720,
+    "maps_per_single_view_target": [
+      6
+    ],
+    "unique_joint_recoveries": 720,
+    "rejected_single_relation_swaps": 15,
+    "swaps": 15,
+    "second_rings_by_number_of_valid_maps": {
+      "1": 108,
+      "2": 6,
+      "3": 4,
+      "6": 2
+    }
+  },
+  "compression": {
+    "encoders_up_to_symbol_names": 2795,
+    "comparison_trials": 24,
+    "anchor_trials": 8,
+    "best_raw_two_flag_comparison_errors": 8,
+    "pareto_frontier": [
+      {
+        "comparison_errors": 0,
+        "anchor_errors": 4,
+        "partitions": 1
+      },
+      {
+        "comparison_errors": 2,
+        "anchor_errors": 3,
+        "partitions": 24
+      },
+      {
+        "comparison_errors": 4,
+        "anchor_errors": 2,
+        "partitions": 150
+      },
+      {
+        "comparison_errors": 5,
+        "anchor_errors": 1,
+        "partitions": 48
+      },
+      {
+        "comparison_errors": 6,
+        "anchor_errors": 0,
+        "partitions": 16
+      }
+    ],
+    "mutual_information_for_A_xor_B": {
+      "A": 0.0,
+      "B": 0.0,
+      "joint": 1.0
+    },
+    "minimum_symbols_for_exact_comparisons": 4,
+    "minimum_symbols_with_anchor": 8
+  },
+  "transfer": {
+    "held_out_pairs": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "two_triangles": {
+      "0_flipped": {
+        "worlds_and_error_patterns": 32,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 224
+      },
+      "1_flipped": {
+        "worlds_and_error_patterns": 192,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 1344
+      },
+      "2_flipped": {
+        "worlds_and_error_patterns": 480,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 3360
+      }
+    },
+    "one_ring": {
+      "0_flipped": {
+        "worlds_and_error_patterns": 32,
+        "correct": 224,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "1_flipped": {
+        "worlds_and_error_patterns": 192,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 1344
+      },
+      "2_flipped": {
+        "worlds_and_error_patterns": 480,
+        "correct": 1472,
+        "wrong": 1888,
+        "abstained": 0
+      }
+    }
+  },
+  "equal_cost_audit": {
+    "held_out_pairs": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "repeat_ring": {
+      "0_flipped": {
+        "worlds_and_error_patterns": 32,
+        "correct": 96,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "1_flipped": {
+        "worlds_and_error_patterns": 384,
+        "correct": 1152,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "2_flipped": {
+        "worlds_and_error_patterns": 2112,
+        "correct": 2304,
+        "wrong": 0,
+        "abstained": 4032
+      }
+    },
+    "distinct_pairs": {
+      "0_flipped": {
+        "worlds_and_error_patterns": 32,
+        "correct": 96,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "1_flipped": {
+        "worlds_and_error_patterns": 384,
+        "correct": 1152,
+        "wrong": 0,
+        "abstained": 0
+      },
+      "2_flipped": {
+        "worlds_and_error_patterns": 2112,
+        "correct": 5184,
+        "wrong": 0,
+        "abstained": 1152
+      }
+    }
+  },
+  "systematic_error": {
+    "perfect_fits": 192,
+    "affected_trials": 192,
+    "affected_wrong": 192,
+    "unaffected_trials": 384,
+    "unaffected_wrong": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "studies": {
+    "A": {
+      "text": "Code commitment when the person returns to the task within 24 hours of the setback, including the boundary.",
+      "term": "commitment",
+      "rule": ["return", "setback", 24, "<="]
+    },
+    "B": {
+      "text": "Record resumption for a return to the task within seven days of the setback, including the boundary.",
+      "term": "resumption",
+      "rule": ["return", "setback", 168, "<="]
+    },
+    "C": {
+      "text": "Commitment means the original goal was retained.",
+      "term": "commitment",
+      "rule": ["goal"]
+    },
+    "D": {
+      "text": "Persistence requires a return strictly before hour 24 after the setback.",
+      "term": "persistence",
+      "rule": ["return", "setback", 24, "<"]
+    },
+    "E": {
+      "text": "Follow-through means resuming the task within one day after the setback, including the boundary.",
+      "term": "follow-through",
+      "rule": ["return", "setback", 24, "<="]
+    },
+    "F": {
+      "text": "Record resumption for a return by hour 24 after notification, inclusive. Notification occurs between setback and return. Its time may be missing.",
+      "term": "resumption",
+      "rule": ["return", "notice", 24, "<="]
+    }
+  },
+  "amendments": {
+    "R": {
+      "text": "For the pilot cohort only, replace B’s deadline with 72 hours. All other terms stand.",
+      "amends": "B",
+      "cohort": "pilot",
+      "hours": 72
+    }
+  },
+  "copies": {
+    "K": {
+      "text": "Copied from B's original manual. Record resumption for a return to the task within seven days of the setback, including the boundary.",
+      "copies": "B"
+    }
+  },
+  "archives": {
+    "X": [[0,0,0], [0,1,1], [1,0,1], [1,1,0]],
+    "Y": [[0,0,1], [0,1,0], [1,0,0], [1,1,1]]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "provisional development judgments, independent reviews pending",
+  "profiles": {
+    "A": {
+      "population": "German adults. The abstract reports 1,244 and the methods give a final sample of 1,224. Preserve both counts and their different locations.",
+      "instrument": "Six items from the German 9-Item Grit Scale plus German BFI-2 conscientiousness facets.",
+      "response_direction": "Five categories with increasing endorsement. Do not infer the scoring key of negatively phrased items from response order.",
+      "limit": "Facet overlap in these latent models supplies no conversion formula.",
+      "paragraphs": [0,27,28,29]
+    },
+    "B": {
+      "population": "Two Korean school cohorts, initially elementary grade four and middle school year one.",
+      "instrument": "Korean Grit-S with four items per facet.",
+      "response_direction": "Four categories from low to high self-description. Item polarity still matters.",
+      "limit": "Longitudinal threshold and loading invariance was partial. Score stability is a separate question.",
+      "paragraphs": [0,11]
+    },
+    "C": {
+      "population": "Students at Tunisian physical education and sports universities.",
+      "instrument": "Arabic 16-item PE-Grit, with four items per dimension.",
+      "response_direction": "Seven categories from disagreement to agreement. Avoid assigning a total from an anecdote.",
+      "limit": "The modeled dimensions concern this population and setting.",
+      "paragraphs": [2,3,20,23,27]
+    }
+  },
+  "cases": [
+    {"id":"D1","question":"In the German BFI-2 facet comparison, did perseverance of effort show close empirical overlap with Productiveness?","decision":"supported","scope":"Empirical overlap in the fitted models only.","needs":[["A.0"]]},
+    {"id":"D2","question":"Did that German BFI-2 comparison report equally close overlap of consistency of interest with Productiveness?","decision":"contradicted","scope":"The authors distinguish consistency from the close perseverance result.","needs":[["A.0"]]},
+    {"id":"D3","question":"Was longitudinal measurement invariance examined in both Korean Grit-S school cohorts? Specify its extent.","decision":"supported","scope":"Partial threshold and loading invariance across time for both samples.","needs":[["B.0"]]},
+    {"id":"D4","question":"Do the Korean Grit-S and physical education PE-Grit validation studies establish a numerical conversion from a school pupil’s score to the sports student instrument?","decision":"unresolved","scope":"Different instruments and settings. The cited evidence gives no validated linking function.","needs":[["B.11"],["C.20"],["C.23"]]},
+    {"id":"D5","question":"Does the PE-Grit instrument distinguish effort in physical practice from academic effort?","decision":"supported","scope":"Physical and academic effort are separate dimensions.","needs":[["C.20","C.3"]]},
+    {"id":"D6","question":"A student keeps training but loses interest in coursework. Which PE-Grit dimensions should be kept separate? Do the German BFI-2 comparison and Korean Grit-S validation justify predicting an individual numerical score?","decision":"unresolved","scope":"Retain physical effort and academic interest separately. The numerical prediction remains unresolved.","needs":[["A.0"],["B.0"],["C.20","C.3"]]}
+  ]
+}

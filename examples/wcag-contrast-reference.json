@@ -1,0 +1,32 @@
+{
+  "profiles": {
+    "A": ["text_contrast", 45, 30, ["decoration", "image_with_other_content", "inactive", "invisible", "logotype"]],
+    "B": ["text_contrast", 70, 45, ["decoration", "image_with_other_content", "inactive", "invisible", "logotype"]],
+    "C": ["text_contrast", 45, 30, ["decoration", "image_with_other_content", "inactive", "invisible", "logotype"]]
+  },
+  "questions": [
+    ["boundary below AA ordinary", "A", "ordinary", "4.499", "fail"],
+    ["boundary at AA ordinary", "A", "ordinary", "4.5", "pass"],
+    ["boundary below AA large", "A", "large", "2.999", "fail"],
+    ["boundary at AA large", "A", "large", "3", "pass"],
+    ["same large text under AAA", "B", "large", "3", "fail"],
+    ["AAA large at AA ordinary threshold", "B", "large", "4.5", "pass"],
+    ["same ratio on AAA ordinary", "B", "ordinary", "4.5", "fail"],
+    ["boundary at AAA ordinary", "B", "ordinary", "7", "pass"],
+    ["previous edition ordinary", "C", "ordinary", "4.5", "pass"],
+    ["previous edition large", "C", "large", "3", "pass"],
+    ["inactive control", "A", "inactive", "2", "exempt"],
+    ["decorative text", "B", "decoration", "2", "exempt"],
+    ["text nobody can see", "A", "invisible", null, "exempt"],
+    ["picture with significant other content", "B", "image_with_other_content", "2", "exempt"],
+    ["actual logotype", "B", "logotype", "2", "exempt"],
+    ["unknown text size affects answer", "A", "unknown_size", "4", "unknown"],
+    ["unknown text size leaves answer definite", "A", "unknown_size", "5", "pass"],
+    ["unknown ratio", "A", "ordinary", null, "unknown"]
+  ],
+  "relations": [
+    ["identical text tests across editions", "A", "C", "equivalent"],
+    ["stricter enhanced text test", "B", "A", "left_implies_right"],
+    ["direction changes with order", "A", "B", "right_implies_left"]
+  ]
+}

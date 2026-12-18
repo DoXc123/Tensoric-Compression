@@ -1,0 +1,14 @@
+{
+  "A": {
+    "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#contrast-minimum",
+    "text": "For WCAG 2.2 criterion 1.4.3, the foreground of ordinary text or an image of that text needs a contrast ratio of 4.5:1 or higher. For large-scale text and corresponding images the floor is 3:1. This test sets no floor for purely decorative text, text nobody can see, text within an inactive control or within a picture whose other visual content is significant, or text forming part of a logo or brand name."
+  },
+  "B": {
+    "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/#contrast-enhanced",
+    "text": "WCAG 2.2 criterion 1.4.6 requires ordinary visible text, including text depicted as an image, to reach a contrast of 7:1. Large-scale text and pictures of large-scale text can meet this criterion at 4.5:1. The minimum does not apply to a logo or brand name, text included in a significant picture, purely decorative text, invisible text, or words shown in inactive user interface components. Here a significant picture means one with significant visual content other than the text."
+  },
+  "C": {
+    "url": "https://www.w3.org/TR/2024/REC-WCAG21-20241212/#contrast-minimum",
+    "text": "Under WCAG 2.1 criterion 1.4.3, ordinary text and its image equivalents need at least four and a half to one contrast. When the lettering qualifies as large-scale, three to one is sufficient. There is no contrast test for lettering that makes up a logo or brand name, is solely ornamental, cannot be seen by anyone, belongs to an inactive control, or appears within a picture with significant other visual content."
+  }
+}

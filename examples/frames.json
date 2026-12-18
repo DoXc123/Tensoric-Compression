@@ -1,0 +1,8 @@
+{
+  "kind": "Invented measurement instructions for a shared set of episodes. All times start at the same setback. All predicates are observed.",
+  "sources": {
+    "A": "Code commitment when the person returns to the task within 24 hours, including the boundary. Code continuity when the original goal is retained.",
+    "B": "Record resumption for a return to the task within seven days, including the boundary. Record incentive when a bonus was offered, whether or not it was earned.",
+    "C": "Commitment means the original goal was retained. A bonus is recorded when it was offered, irrespective of payment."
+  }
+}

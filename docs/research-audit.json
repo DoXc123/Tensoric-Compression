@@ -1,0 +1,267 @@
+{
+  "new_model_calls": 0,
+  "direct": {
+    "4800000-43": {
+      "plain": {
+        "local_tokens": 2696514,
+        "correct": 6,
+        "probes": 6,
+        "misses": [],
+        "provider_input": 2697130,
+        "output": 5629,
+        "seconds": 150.532,
+        "request_sha256": "be9bc3dbc2a12e881a2009f5aef94735b2c278ec218f7607ce8b11d927e769cb"
+      },
+      "tensoric": {
+        "local_tokens": 1858391,
+        "correct": 4,
+        "probes": 6,
+        "misses": [
+          {
+            "expected": [
+              11327,
+              9,
+              107,
+              239,
+              11328,
+              33980
+            ],
+            "observed": [
+              11327,
+              9,
+              238,
+              239,
+              11328,
+              33980
+            ],
+            "production_inherited": true,
+            "position": 0.50008829242451
+          },
+          {
+            "expected": [
+              11327,
+              0,
+              33,
+              33,
+              11328,
+              33980
+            ],
+            "observed": [
+              11327,
+              0,
+              159,
+              159,
+              11328,
+              33980
+            ],
+            "production_inherited": true,
+            "position": 0.50008829242451
+          }
+        ],
+        "provider_input": 1870334,
+        "output": 9628,
+        "seconds": 167.377,
+        "request_sha256": "6500c4cf8045dae34e1c160b652b3db4898d7322ab840c74c0715e141a73903f"
+      },
+      "retrieval": {
+        "correct": 6,
+        "probes": 6,
+        "misses": [],
+        "provider_input": 1190,
+        "output": 1481,
+        "seconds": 12.968,
+        "request_sha256": "6617969f9dd60a9f1159f5370aa9ab5c682ba402f2cd3d2e67c9c2d43d9ed207"
+      }
+    },
+    "8000000-43": {
+      "plain": {
+        "local_tokens": 4494573,
+        "status": "infeasible"
+      },
+      "tensoric": {
+        "local_tokens": 3097972,
+        "correct": 5,
+        "probes": 6,
+        "misses": [
+          {
+            "expected": [
+              18873,
+              12,
+              103,
+              221,
+              18874,
+              56620
+            ],
+            "observed": [
+              18873,
+              12,
+              152,
+              221,
+              18874,
+              56620
+            ],
+            "production_inherited": true,
+            "position": 0.500026492873417
+          }
+        ],
+        "provider_input": 3117462,
+        "output": 6596,
+        "seconds": 252.479,
+        "request_sha256": "60d57c65a92817e028249af2193889b02a669a708d8515d3ca4d44e0ae6cc0a8"
+      },
+      "retrieval": {
+        "correct": 6,
+        "probes": 6,
+        "misses": [],
+        "provider_input": 1190,
+        "output": 1893,
+        "seconds": 42.394,
+        "request_sha256": "d26cce638dcb1a69728752c7d3a55b46506f2dc57edf4a6f087f8d83e0ad8ec5"
+      }
+    }
+  },
+  "semantic": {
+    "corpus_sha256": "4cb0fee55aaa915036628349ffc37228798d3cd71885014f0313e1675ffcfb1a",
+    "questions_sha256": "df147e0e60fdeb8bdb4e079628a93e3e2e35781c8ff3f89622b621fdf19aed42",
+    "decisions": 18,
+    "groups": 6,
+    "directed_citations": 11,
+    "saved_crossing_count": 0,
+    "saved_regrouping_identical": true,
+    "original": {
+      "tokens": [
+        91950,
+        90221,
+        90476,
+        52376
+      ],
+      "crossing_citations": [
+        [
+          "b2b8c341a4e8",
+          "33e451019ff2"
+        ],
+        [
+          "dadbeae5af73",
+          "3ce1e685be7b"
+        ],
+        [
+          "33e451019ff2",
+          "08de95f235f3"
+        ],
+        [
+          "370b676c4b88",
+          "d2f3c38c1f5b"
+        ],
+        [
+          "b09d860291c2",
+          "d2f3c38c1f5b"
+        ]
+      ],
+      "covered_per_packet": [
+        18,
+        0,
+        0,
+        0
+      ]
+    },
+    "citation_grouped": {
+      "tokens": [
+        93110,
+        92088,
+        93610,
+        46215
+      ],
+      "crossing_citations": [],
+      "covered_per_packet": [
+        18,
+        0,
+        0,
+        0
+      ]
+    },
+    "generation": {
+      "wide": [
+        24576
+      ],
+      "narrow": [
+        6553,
+        6553,
+        6553,
+        6553,
+        6556
+      ],
+      "regrouped": [
+        5461,
+        5461,
+        5461,
+        5461,
+        5461,
+        5463
+      ]
+    },
+    "key_only_groups_passing": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ],
+    "abstracts_tokens": 14925,
+    "posthoc_g6_whole_120k_with_scope_titles": {
+      "base": true,
+      "twin": true,
+      "control": true
+    },
+    "coverage": {
+      "abstracts_16k": 13,
+      "whole_120k": 15,
+      "bm25_8k": 12,
+      "bm25_120k": 14
+    },
+    "missing": {
+      "G1.base": [],
+      "G1.twin": [],
+      "G1.control": [],
+      "G2.base": [],
+      "G2.twin": [],
+      "G2.control": [],
+      "G3.base": [
+        "abstracts_16k",
+        "bm25_8k",
+        "bm25_120k"
+      ],
+      "G3.twin": [
+        "abstracts_16k",
+        "bm25_8k"
+      ],
+      "G3.control": [
+        "abstracts_16k",
+        "bm25_8k"
+      ],
+      "G4.base": [],
+      "G4.twin": [],
+      "G4.control": [],
+      "G5.base": [],
+      "G5.twin": [],
+      "G5.control": [],
+      "G6.base": [
+        "abstracts_16k",
+        "whole_120k",
+        "bm25_8k",
+        "bm25_120k"
+      ],
+      "G6.twin": [
+        "abstracts_16k",
+        "whole_120k",
+        "bm25_8k",
+        "bm25_120k"
+      ],
+      "G6.control": [
+        "whole_120k",
+        "bm25_8k",
+        "bm25_120k"
+      ]
+    }
+  }
+}

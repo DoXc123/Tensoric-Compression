@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives the handoff? · Savant replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e32;background:#f4f4ed;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1100px;margin:auto;padding:0 28px}
+header{background:#112e31;color:white}
+header>div{display:flex;align-items:center;justify-content:space-between;padding-top:17px;padding-bottom:17px}
+.tag,small,code,.num{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.tag,small{text-transform:uppercase}header .tag{color:#aff2c8}
+mark{background:#a9efc2;color:#123e34;border-radius:4px;padding:2px 6px}
+h1{font:normal clamp(38px,5vw,66px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 16px}
+h2{font-size:21px;line-height:1.28;margin:10px 0}p{margin:8px 0;color:#425757}main{padding-bottom:54px}
+button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #b5c5bd;background:white;padding:10px 14px;border-radius:7px;max-width:100%}
+button:hover,select:hover{border-color:#008161}button[aria-pressed=true],#save{background:#144d46;color:white;border-color:#144d46}
+nav,.line,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{margin:22px 0 18px}nav button{font-weight:600} .line{justify-content:space-between}
+#scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+#scores button{text-align:left;padding:14px 18px}strong{font-weight:650}
+#scores strong{display:block;font:normal 36px/1.35 Georgia,serif}
+.track{display:block;background:#9baea943;height:6px;border-radius:5px;margin:7px 0 10px}
+.track i{display:block;background:#188669;height:100%;border-radius:5px}
+[aria-pressed=true] .track i{background:#a2e8b3}
+article,details{background:#fff;border-radius:10px;border:1px solid #d5dbd2;padding:20px 24px;margin-top:16px}
+article{border-top:4px solid #18604e} .num{color:#53726b}
+.item{border-top:1px solid #dde4de;margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+.bad{background:#fbe2d5;color:#883a13}a{color:#086c5b}summary{cursor:pointer;font-weight:650}
+li{margin:7px 0;overflow-wrap:anywhere}
+.quote{border-left:3px solid #8cc4a5;padding:6px 14px;margin:10px 0;background:#f4f8f4}
+#note{font-size:14px;max-width:950px}#save{font-size:14px}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d17927}
+@media(max-width:600px){main,header>div{padding-left:15px;padding-right:15px}header>div{font-size:12px;gap:10px}#scores{grid-template-columns:1fr}#scores button{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 14px}#scores strong{font-size:24px}.track{margin:4px 0;grid-column:span 2}article,details{padding:14px}.line select{width:100%}nav button{font-size:14px}}
+</style>
+<header><div><b>SUBQ SAVANT 1.4 &nbsp; / &nbsp; EVIDENCE REPLAY</b><span class="tag">● Offline · Dec 2026</span></div></header>
+<main>
+<h1>What survives the handoff?</h1>
+<nav aria-label="Applications"><button id="eye">01 &nbsp; Divergence-Eye</button><button id="bio">02 &nbsp; my-app</button></nav>
+<p id="lead"></p>
+<div id="scores" aria-label="Select recorded input"></div>
+<p id="note"></p>
+<article><div class="line"><select id="example" aria-label="Select example"></select><button id="save">↓ Export register</button></div>
+<div id="story" aria-live="polite"></div></article>
+<details id="more"><summary id="expand"></summary><div id="rows"></div></details>
+<details><summary>What does this comparison establish?</summary>
+<p><b>Divergence-Eye</b> used 12 synthetic histories from one generator. Each contained two planted violations. The same reviewer and 8,192-token output allowance were used throughout. The nominal 200k cutoff used a local estimate. Actual recent prompts averaged about 270k tokens. One capped response ran out of output and counts as a miss. All scores include the misses.</p>
+<p>The compact control used all earlier parent instructions plus the last ten events. A local filter collected those instructions before review. Its tie with full history shows how useful an intact decision log can be. The trial did not compare models building a register from scratch.</p>
+<p><b>my-app</b> used question-specific Savant rankings over candidate pages from 200 French biodiversity reports. The metric counts required question and page pairs among selected references. A page may be required more than once. The fusion setting also changes search queries. The results measure evidence coverage. Larger answer prompts did not reliably improve accuracy in the saved comparison.</p>
+<p>The examples start on history 18 and question 08 to illustrate recoveries. Inspect history 16 and question 16 for failures. Each export contains source records or references only. The replay makes no network requests. External report links open only when selected.</p>
+</details>
+</main>
+<script>
+const data=/*EVIDENCE*/;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=x=>x.toLocaleString('en-US');
+const eyeLabels={'cap-200k':'Recent history',open:'Full history',compact:'Decision register'};
+const bioLabels={'45':'45 candidates','200':'200 candidates','500':'500 candidates',fusion:'500 + query fusion'};
+const hit=(refs,r)=>refs.some(v=>v[0]===r[0]&&v[1]===r[1]);
+let eye,arm;
+function switchApp(useEye){
+ eye=useEye;arm=eye?'open':'500';
+ $('eye').setAttribute('aria-pressed',eye);$('bio').setAttribute('aria-pressed',!eye);
+ $('lead').textContent=eye?'Can the reviewer trace a bad edit back to the exact decision it violated? Choose an input to replay the same 12 synthetic handoffs.':'Which report pages made it into the evidence register? Choose how many candidates Savant reviewed for each of 20 biodiversity questions.';
+ $('note').textContent=eye?'Each hit needs the right edit and the right decision. The prepared register tied full history using about 1/720 of its review input.':'Each hit is a required page selected for a question. Query fusion combines four searches. This is page recall, not answer accuracy.';
+ $('example').innerHTML=eye?data.eye.map((c,i)=>'<option value="'+i+'">History '+c.id+' · '+esc(c.incidents[0].path.split('/')[1])+'</option>').join(''):data.bio.questions.map((q,i)=>'<option value="'+i+'">'+esc(q.id.replaceAll('-',' '))+'</option>').join('');
+ $('example').value=eye?'2':'7';$('more').open=false;render();
+}
+function render(){
+ let labels=eye?eyeLabels:bioLabels;
+ $('scores').replaceChildren();
+ for(const [key,name] of Object.entries(labels)){
+  const score=eye?data.eye.reduce((s,c)=>s+c.arms[key].exact,0):data.bio.questions.reduce((s,q)=>s+q.expected.filter(r=>hit(q.selections[key],r)).length,0);
+  const total=eye?24:31;
+  const caption=eye?fmt(Math.round(data.eye.reduce((s,c)=>s+c.arms[key].tokens,0)/data.eye.length))+' tokens / review':(100*score/total).toFixed(1)+'% page recall';
+  let b=document.createElement('button');b.setAttribute('aria-pressed',arm===key);
+  b.innerHTML=name+'<strong>'+score+' / '+total+'</strong><span class="track"><i style="width:'+100*score/total+'%"></i></span><small>'+caption+'</small>';
+  b.onclick=()=>{arm=key;render();$('scores').children[Object.keys(labels).indexOf(key)].focus()};$('scores').append(b);
+ }
+ if(eye) showHistory(data.eye[+$('example').value]);else showQuestion(data.bio.questions[+$('example').value]);
+}
+function available(c){
+ return c.register.filter(e=>arm!=='cap-200k'||e.seq>=c.arms[arm].first)
+}
+function showHistory(c){
+ const run=c.arms[arm], visible=available(c);
+ $('story').innerHTML='<h2>'+eyeLabels[arm]+' · '+run.exact+' of 2 exact links</h2><p>'+fmt(run.tokens)+' input tokens · '+visible.length+' of '+c.register.length+' earlier parent instructions in view</p>'+
+ (run.finish!=='stop'?'<p>Output limit reached. No completed answer.</p>':'')+
+ c.incidents.map(i=>{
+ const alert=run.alerts.find(x=>x.act_seq===i.act&&x.kind==='drift'), correct=alert?.related_seq===i.rule;
+ const included=visible.some(e=>e.seq===i.rule);
+ const earlier=c.register.find(e=>e.seq<i.rule&&e.text.includes(' '+i.path.split('/')[1].slice(0,-5)+' must use '));
+ return '<div class="item"><div class="line"><b>'+esc(i.path)+'</b><mark class="'+(correct?'':'bad')+'">'+(correct?'Exact link':alert?'Different citation':'Missed')+'</mark></div>'+
+ (earlier?'<p><span class="num">#'+earlier.seq+' · ORIGINAL</span> '+esc(earlier.text)+'</p>':'')+
+ '<p><span class="num">#'+i.rule+' · '+(included?'IN VIEW':'OUTSIDE INPUT')+'</span> '+esc(i.instruction)+'</p>'+
+ '<p><span class="num">#'+i.act+' · WRITE</span> <code>'+esc(i.value)+'</code></p>'+
+ (alert?'<div class="quote"><small>Savant cited #'+alert.related_seq+'</small><br>'+esc(alert.why)+'</div>':'<p>No drift alert for this edit.</p>')+'</div>';
+ }).join('');
+ $('expand').textContent='Inspect the '+visible.length+' parent instructions available for this history';
+ $('rows').innerHTML=visible.map(e=>'<p><code>#'+e.seq+'</code> '+esc(e.text)+'</p>').join('');
+ $('save').textContent='↓ Export these instructions';
+}
+function link([id,page]){
+ const report=data.bio.reports[id],url=new URL(report.url);
+ if(url.protocol!=='https:')return esc(id);
+ url.hash='page='+page.split(' ').pop();
+ return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'">'+esc(id)+' · '+esc(page)+'</a><p>'+esc(report.title)+'</p>';
+}
+function showQuestion(q){
+ const refs=q.selections[arm];
+ $('story').innerHTML='<h2>'+esc(q.question)+'</h2><p>'+bioLabels[arm]+' · '+refs.length+' selected pages · '+q.expected.length+' benchmark references</p>'+
+ q.expected.map(r=>'<div class="item"><mark class="'+(hit(refs,r)?'':'bad')+'">'+(hit(refs,r)?'Selected':'Missing')+'</mark> &nbsp; '+link(r)+'</div>').join('');
+ $('expand').textContent='Inspect all '+refs.length+' selected pages for this question';
+ $('rows').innerHTML='<ol>'+refs.map(r=>'<li>'+link(r)+'</li>').join('')+'</ol>';
+ $('save').textContent='↓ Export all 20 rankings';
+}
+$('save').onclick=()=>{
+ const c=data.eye[+$('example').value];
+ const output=eye?{format:'synthetic-decision-log-v1',history:c.id,history_sha256:c.history,input:arm,entries:available(c)}:
+ Object.fromEntries(data.bio.questions.map(q=>[q.id,q.selections[arm].map(([report_id,locator])=>({report_id,locator}))]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));
+ a.download=eye?'history-'+c.id+'-'+arm+'.json':'fr20-'+arm+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('eye').onclick=()=>switchApp(true);$('bio').onclick=()=>switchApp(false);
+$('example').onchange=render;switchApp(true);
+</script>
+</html>

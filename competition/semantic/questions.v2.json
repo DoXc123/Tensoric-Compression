@@ -1,0 +1,104 @@
+{
+  "schema": "semantic-questions/v2",
+  "status": "Post-review development proposal. Human adjudication pending. No primary score.",
+  "groups": [
+    {
+      "id": "G1",
+      "family": "grit-overlap",
+      "question": {
+        "base": "In the German BFI-2 facet comparison, did perseverance of effort show close empirical overlap with Productiveness?",
+        "twin": "Did that German BFI-2 comparison report equally close overlap of consistency of interest with Productiveness?",
+        "control": "Does the German facet analysis keep perseverance of effort and consistency of interest as separate constructs?"
+      },
+      "acceptable": {"base": ["supported"], "twin": ["contradicted"], "control": ["supported"]},
+      "required": {
+        "base": [["A.45", "A.49", "A.0", "A.60", "A.62"]],
+        "twin": [["A.45", "A.49", "A.0", "A.60"]],
+        "control": [["A.33", "A.44", "A.0"]]
+      },
+      "rationale": "Overlap in fitted models does not establish interchangeable scores. A.33 separates the factors and A.44 quantifies their separation."
+    },
+    {
+      "id": "G2",
+      "family": "grit-invariance",
+      "question": {
+        "base": "Was longitudinal measurement invariance examined in both Korean Grit-S school cohorts, and to what extent?",
+        "twin": "Did the Korean Grit-S study establish full scalar invariance across time in both cohorts?",
+        "control": "Is the instrument in that study a Korean version of Grit-S?"
+      },
+      "acceptable": {"base": ["supported"], "twin": ["contradicted"], "control": ["supported"]},
+      "required": {
+        "base": [["B.37", "B.0"]],
+        "twin": [["B.34", "B.35", "B.37", "B.0"]],
+        "control": [["B.11", "B.0", "B.12"]]
+      },
+      "rationale": "Both cohorts achieved partial threshold and loading invariance over time. Full invariance failed. B.34 alone addresses thresholds only."
+    },
+    {
+      "id": "G3",
+      "family": "cross-instrument",
+      "question": {
+        "base": "Do the Korean Grit-S and physical education PE-Grit validation studies establish a numerical conversion from a school pupil's score to the sports student instrument?",
+        "twin": "Do they establish the reverse numerical conversion, from PE-Grit to Grit-S?",
+        "control": "Do the Korean Grit-S and PE-Grit studies use the same instrument?"
+      },
+      "acceptable": {"base": ["unresolved"], "twin": ["unresolved"], "control": ["contradicted"]},
+      "required": {
+        "base": [["B.11", "B.0"], ["C.20", "C.2"], ["C.63"]],
+        "twin": [["B.11", "B.0"], ["C.20", "C.2"], ["C.63"]],
+        "control": [["B.11", "B.0"], ["C.20", "C.2"]]
+      },
+      "rationale": "Both directions require instrument identification and the explicit missing comparison in C.63. C.23 describes response categories only."
+    },
+    {
+      "id": "G4",
+      "family": "pe-grit-effort",
+      "question": {
+        "base": "Does the PE-Grit instrument distinguish effort in physical practice from academic effort?",
+        "twin": "Does PE-Grit treat effort in physical practice and effort in coursework as one dimension?",
+        "control": "Is the PE-Grit measure described as a 16-item instrument?"
+      },
+      "acceptable": {"base": ["supported"], "twin": ["contradicted"], "control": ["supported"]},
+      "required": {
+        "base": [["C.20", "C.3"]],
+        "twin": [["C.20", "C.3"]],
+        "control": [["C.20", "C.2"]]
+      },
+      "rationale": "Distinguish physical and academic effort. C.20 gives both the item count and the four dimensions."
+    },
+    {
+      "id": "G5",
+      "family": "student-transfer",
+      "question": {
+        "base": "A student keeps training but loses interest in coursework. Does PE-Grit distinguish physical effort from academic interest for this profile?",
+        "twin": "Do the German BFI-2 and Korean Grit-S studies license a numerical prediction for that student's PE-Grit score?",
+        "control": "Does the Arabic PE-Grit questionnaire use a seven-point response scale?"
+      },
+      "acceptable": {"base": ["supported"], "twin": ["unresolved"], "control": ["supported"]},
+      "required": {
+        "base": [["C.20", "C.3"]],
+        "twin": [["A.0", "A.28", "A.29", "A.45", "A.49", "A.60"], ["B.11", "B.0"], ["C.63"]],
+        "control": [["C.23"]]
+      },
+      "rationale": "Score the profile distinction and individual prediction independently. The latter requires evidence from both comparison studies and the missing PE-Grit link."
+    },
+    {
+      "id": "G6",
+      "family": "exhaustive-transfer",
+      "exhaustive": true,
+      "eligible": [],
+      "question": {
+        "base": "Among German Grit (A, German BFI-2 study), Korean Grit-S (B) and Arabic PE-Grit (C), do the three papers validate any numerical conversion of an individual score between different instruments? List every validated direction and explain the strongest limitation for each instrument pair. Exclude within-instrument comparisons, factor structure and correlations alone.",
+        "twin": "Within the Korean Grit-S alone, did both school cohorts show at least partial longitudinal threshold and loading invariance?",
+        "control": "Are A and B drawn from different instruments and populations?"
+      },
+      "acceptable": {"base": ["unresolved"], "twin": ["supported"], "control": ["supported"]},
+      "required": {
+        "base": [["A.28"], ["A.45", "A.49", "A.0", "A.60"], ["B.11"], ["B.37", "B.0"], ["C.20", "C.2"], ["C.63"]],
+        "twin": [["B.37", "B.0"]],
+        "control": [["A.27"], ["A.28", "A.29", "A.0"], ["B.8", "B.0"], ["B.11", "B.0"]]
+      },
+      "rationale": "No validated cross-instrument conversion was identified. Check A-B, A-C and B-C separately. An empty set needs explicit evidence and justification. The within-instrument comparison changes the scope."
+    }
+  ]
+}

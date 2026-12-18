@@ -1,0 +1,23 @@
+{
+  "status": "Public development hypotheses for source review. No human adjudication or official score.",
+  "groups": {
+    "invariance": {
+      "base": ["Do the five-item grit study and RS-11 standardization both report metric invariance across age groups? Give the evidence for each.", "supported", [["33e451019ff2.031","33e451019ff2.034"],["168741696f00.032"]]],
+      "twin": ["Do the five-item grit study and RS-11 standardization both report full scalar invariance across age groups? Identify the affected items in each paper.", "contradicted", [["33e451019ff2.033"],["168741696f00.032"]]],
+      "control": ["Does the RS-11 standardization report metric invariance across genders?", "supported", [["168741696f00.032"]]],
+      "scope": "Compare what each study reports within its own samples. Grit item 1 varies by age. RS-11 frees intercepts for 5 and 11 to reach partial scalar invariance. Do not equate scores."
+    },
+    "clinical-skills": {
+      "base": ["Do both the original clinical-skills L-SES and its Turkish adaptation report whole-scale alpha above .90? Give each estimate and retained item count.", "supported", [["3ce1e685be7b.020"],["dadbeae5af73.028"],["dadbeae5af73.025","dadbeae5af73.002"]]],
+      "twin": ["Do both the original clinical-skills L-SES and its Turkish adaptation report whole-scale alpha above .92? Give each estimate and retained item count.", "contradicted", [["3ce1e685be7b.020"],["dadbeae5af73.028"],["dadbeae5af73.025","dadbeae5af73.002"]]],
+      "control": ["Did the Turkish clinical-skills L-SES adaptation start from the full 15-item pool?", "supported", [["dadbeae5af73.012","dadbeae5af73.028"]]],
+      "scope": "Original 12 items, alpha .931. Turkish paper reports 14 items and .91. Its split-half section still refers to 15 items. Treat thresholds as arithmetic controls, with no inference about equivalence."
+    },
+    "burnout": {
+      "base": ["Does the BAT Rasch study describe transforming a complete 23-item mean to an interval score? State the applicability constraint.", "supported", [["cbb435c9c294.036"],["cbb435c9c294.044"]]],
+      "twin": ["Does the BAT Rasch study allow using its 23-item score conversion when one response is missing?", "contradicted", [["cbb435c9c294.044"]]],
+      "control": ["Does the BAT4 development paper describe work on cut-off scores for the four-item form as a future task?", "supported", [["92ecc883050c.049"]]],
+      "scope": "Local evidence controls only. An interval transformation and a cut-off are different operations. No numerical lookup is asked because the tables are absent."
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "status": "provisional development judgments, independent reviews pending",
+  "model_calls": 0,
+  "input_sha256": "4cb0fee55aaa915036628349ffc37228798d3cd71885014f0313e1675ffcfb1a",
+  "source_tokens": 309806,
+  "input_tokens": 324980,
+  "paragraphs": 1977,
+  "documents": 42,
+  "closed_sha256": "91a58f7a3cc444544e99ac3f44ccb8f30432d2d36ec9c909119f93b863375cc4",
+  "closed_tokens": 14925,
+  "decisions": {
+    "D1": {
+      "abstracts": true,
+      "lexical": {
+        "8000": {
+          "covered": true,
+          "used": 7999,
+          "passages": 37
+        },
+        "120000": {
+          "covered": true,
+          "used": 119996,
+          "passages": 605
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 117993,
+        "ids": [
+          "b2b8c341a4e8",
+          "33e451019ff2",
+          "08de95f235f3",
+          "fed594fe7327",
+          "c6088da4bcfa",
+          "8c2c1efe457a",
+          "4436ce410515",
+          "12b2dc72c1fc",
+          "7a55b9c26126",
+          "08a4623ea1f1",
+          "92ecc883050c",
+          "b09d860291c2",
+          "d2f3c38c1f5b",
+          "4d47c8d1b2d5"
+        ]
+      },
+      "best_ranks": [
+        12
+      ]
+    },
+    "D2": {
+      "abstracts": true,
+      "lexical": {
+        "8000": {
+          "covered": true,
+          "used": 7992,
+          "passages": 36
+        },
+        "120000": {
+          "covered": true,
+          "used": 119997,
+          "passages": 620
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 117033,
+        "ids": [
+          "b2b8c341a4e8",
+          "33e451019ff2",
+          "fed594fe7327",
+          "f1c81f564292",
+          "08de95f235f3",
+          "7a55b9c26126",
+          "b09d860291c2",
+          "7cc20273749c",
+          "92ecc883050c",
+          "618836b012c1",
+          "0974d26734f5",
+          "f939e9184e99",
+          "8c2c1efe457a",
+          "d9f80c2cd0b8"
+        ]
+      },
+      "best_ranks": [
+        13
+      ]
+    },
+    "D3": {
+      "abstracts": true,
+      "lexical": {
+        "8000": {
+          "covered": true,
+          "used": 7999,
+          "passages": 44
+        },
+        "120000": {
+          "covered": true,
+          "used": 119996,
+          "passages": 628
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 117177,
+        "ids": [
+          "08a4623ea1f1",
+          "f1c81f564292",
+          "b864c6119b97",
+          "fed594fe7327",
+          "08de95f235f3",
+          "33e451019ff2",
+          "514e5c8a2fc5",
+          "92ecc883050c",
+          "7cc20273749c",
+          "4d47c8d1b2d5",
+          "7a55b9c26126",
+          "12b2dc72c1fc",
+          "8c2c1efe457a",
+          "b09d860291c2",
+          "6f4ff61f6778"
+        ]
+      },
+      "best_ranks": [
+        1
+      ]
+    },
+    "D4": {
+      "abstracts": false,
+      "lexical": {
+        "8000": {
+          "covered": false,
+          "used": 7987,
+          "passages": 51
+        },
+        "120000": {
+          "covered": false,
+          "used": 119999,
+          "passages": 633
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 119802,
+        "ids": [
+          "7a55b9c26126",
+          "c6088da4bcfa",
+          "fed594fe7327",
+          "08a4623ea1f1",
+          "b2b8c341a4e8",
+          "f1c81f564292",
+          "cbb435c9c294",
+          "d2f3c38c1f5b",
+          "370b676c4b88",
+          "12b2dc72c1fc",
+          "6f4ff61f6778",
+          "618836b012c1",
+          "ac5e1ba617b8",
+          "514e5c8a2fc5",
+          "7cc20273749c",
+          "6056a2acff8b"
+        ]
+      },
+      "best_ranks": [
+        9,
+        229,
+        1180
+      ]
+    },
+    "D5": {
+      "abstracts": true,
+      "lexical": {
+        "8000": {
+          "covered": true,
+          "used": 7985,
+          "passages": 55
+        },
+        "120000": {
+          "covered": true,
+          "used": 119998,
+          "passages": 659
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 118115,
+        "ids": [
+          "7a55b9c26126",
+          "c6088da4bcfa",
+          "08a4623ea1f1",
+          "fed594fe7327",
+          "b2b8c341a4e8",
+          "b09d860291c2",
+          "12b2dc72c1fc",
+          "8c2c1efe457a",
+          "08de95f235f3",
+          "33e451019ff2",
+          "514e5c8a2fc5",
+          "e10799a421bb",
+          "e8c58cf46bb2",
+          "4436ce410515",
+          "3ce1e685be7b"
+        ]
+      },
+      "best_ranks": [
+        6
+      ]
+    },
+    "D6": {
+      "abstracts": true,
+      "lexical": {
+        "8000": {
+          "covered": false,
+          "used": 7999,
+          "passages": 37
+        },
+        "120000": {
+          "covered": true,
+          "used": 119995,
+          "passages": 593
+        }
+      },
+      "whole_papers": {
+        "covered": true,
+        "used": 119982,
+        "ids": [
+          "33e451019ff2",
+          "7a55b9c26126",
+          "b2b8c341a4e8",
+          "08a4623ea1f1",
+          "fed594fe7327",
+          "7cc20273749c",
+          "514e5c8a2fc5",
+          "08de95f235f3",
+          "618836b012c1",
+          "c6088da4bcfa",
+          "12b2dc72c1fc",
+          "4436ce410515",
+          "ac5e1ba617b8",
+          "f1c81f564292",
+          "4d47c8d1b2d5",
+          "6056a2acff8b"
+        ]
+      },
+      "best_ranks": [
+        22,
+        37,
+        3
+      ]
+    }
+  },
+  "coverage_only": {
+    "whole_120000": 6,
+    "abstracts": 5,
+    "bm25_8000": 4,
+    "bm25_120000": 5
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kiln": {
+    "S1": "The restart protocol measures return to the original task. A return qualifies through the end of the eighteenth hour counted from the setback.",
+    "S2": "In this restart register, count only returns made before eighteen hours have elapsed since the setback. A return exactly at the deadline is excluded.",
+    "S3": "For reopening, the timer starts when the participant receives the notice. Record return to the task if it occurs strictly before eighteen hours on that timer.",
+    "S4": "The recovery endpoint is a return to the task before hour 30. The notice starts the clock. A return exactly at hour 30 is late.",
+    "S5": "Under the standard recovery protocol, return to the task no later than one day and six hours after notification qualifies.",
+    "S6": "The recovery label here measures whether the participant kept the original goal. The observation time bears no part in this measure.",
+    "S7": "The local label is return. Start counting when the notice arrives and count a return to the task up to and including hour 30.",
+    "V": "For participants in the pilot cohort only, replace the original S5 deadline with half a day. Keep its time origin and endpoint convention.",
+    "K": "This page republishes the original S5 instructions. It carries no separate authority and makes no revision.",
+    "X": "The two inputs to archive X are feedback and change, in that order. The outcome is one when change is present and zero when it is absent, regardless of feedback."
+  },
+  "relay": {
+    "D1": "For continuation, a participant must return to the task less than fifteen hours after the notice. The notice, rather than the initial setback, starts the timer.",
+    "D2": "Re-engagement counts a task return from the notice through the fifteenth hour, with that final hour included.",
+    "D3": "This continuation measure counts a return within fifteen hours of the setback. The return still qualifies at exactly hour fifteen.",
+    "D4": "For the readiness study, use the setback as time zero. A return qualifies at any time up to and including hour nine.",
+    "D5": "The resumption measure requires a task return strictly before the tenth hour after the setback.",
+    "D6": "Readiness here requires returning to the task in less than ten hours, counted from the setback.",
+    "D7": "In this continuation protocol, the recorded criterion is retention of the original goal. Return times are collected elsewhere and do not enter the criterion.",
+    "J": "For the regular cohort in D6, substitute a five-hour deadline. Leave the pilot cohort and all other terms as originally issued.",
+    "P": "This is a non-authoritative copy of the original D6 protocol.",
+    "Y": "In archive Y, the first input is feedback and the second is change. Code zero only when both inputs are one. Code one in every other combination."
+  },
+  "orchard": {
+    "L1": "The instructions call the measure 'readiness'. Starting at the setback, count returns made in less than a day and a half.",
+    "L2": "Resumption requires return to the original task at or before hour 35. Measure that time from the setback.",
+    "L3": "For 'readiness', restart the timer at notification. A return must occur before thirty-six hours have passed on that timer.",
+    "L4": "Goal continuity tracks whether the participant retains the original goal throughout the episode.",
+    "L5": "The local label is 'restart'. A participant qualifies by returning to the task strictly before the thirty-sixth hour following the setback.",
+    "U": "For the pilot cohort alone, the L1 deadline drops by twelve hours from its initial thirty-six hours, to one full day. The endpoint remains exclusive.",
+    "C": "A reprint of L3, issued for convenience. For archival purposes, trace the definition to L3.",
+    "Q": "Archive Q puts feedback before change in each observation pair. Record one if the two bits agree and zero if they differ."
+  }
+}

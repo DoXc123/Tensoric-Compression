@@ -1,0 +1,62 @@
+{
+  "schema": "supervisor-plan/v1",
+  "status": "example_only",
+  "mode": "offline",
+  "allow_live_requests": false,
+  "allow_private_history": false,
+  "allow_project_writes": false,
+  "allow_publish": false,
+  "source": "synthetic",
+  "pilot": {
+    "split": "development",
+    "families": ["rename-and-revoke", "shared-quota", "stale-receipt"],
+    "seeds": [41, 42],
+    "checkpoint": "before-handoff",
+    "twins": ["violation", "permitted"],
+    "missing_evidence_control": true,
+    "worker_roles": ["integration", "service", "client", "verification"],
+    "target_unique_journal_tokens": [300000, 1000000, 2000000, 3000000, 4800000, 8000000],
+    "bootstrap_unit": "project_family"
+  },
+  "provider": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "packing_tokenizer": "o200k_base",
+    "max_concurrent_live_requests": 1,
+    "max_retries_on_confirmed_429": 2,
+    "max_live_calls": 0,
+    "max_live_input_tokens": 0,
+    "max_live_output_tokens": 0,
+    "max_estimated_usd": 0,
+    "stop_at_utc": null
+  },
+  "comparison": {
+    "builders": {"A": ["narrow", "plain"], "B": ["wide", "plain"], "C": ["narrow", "tensoric"], "D": ["wide", "tensoric"]},
+    "controls": ["recent", "owner_log", "rolling_summary", "hybrid_retrieval", "raw_history", "silent"],
+    "narrow_input_cap": 128000,
+    "narrow_source_target": 96000,
+    "narrow_carry_cap": 16000,
+    "wide_input_cap": 3200000,
+    "context_sweep": {
+      "stage": "L4",
+      "input_caps": [128000, 256000, 512000, 1000000, 2000000, 3200000],
+      "prompt_reserve": 16000,
+      "minimum_nonfinal_fill": 0.95,
+      "overflow_targets": [4800000, 8000000],
+      "fixture_seed": 731905,
+      "fixture_fields": 48,
+      "peer_shared_fields": [43, 12],
+      "preview_changed_fields": 3
+    },
+    "register_cap": 16000,
+    "review_input_cap": 64000,
+    "reopen_source_cap": 8000,
+    "reopen_rounds": 1,
+    "discovery_output_budget_per_width": 98304,
+    "reconciliation_output_cap": 32768,
+    "review_output_cap": 24576,
+    "max_turns_per_repair": 4,
+    "bootstrap_seed": 731905,
+    "bootstrap_draws": 10000
+  }
+}

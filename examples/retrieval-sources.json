@@ -1,0 +1,38 @@
+[
+  {
+    "id": "D1", "study": "F", "edition": 2, "cohort": "pilot", "aliases": ["resumption"],
+    "text": "Record a task return within 24 hours after the setback, including the boundary."
+  },
+  {
+    "id": "D2", "study": "F", "edition": 3, "cohort": "regular", "aliases": ["resumption"],
+    "text": "Record a task return within 24 hours after the setback, including the boundary."
+  },
+  {
+    "id": "D3", "study": "L", "edition": 3, "cohort": "pilot", "aliases": ["resumption"],
+    "text": "Record a task return within 24 hours after the setback, including the boundary."
+  },
+  {
+    "id": "D4", "study": "F", "edition": 3, "cohort": "pilot", "aliases": ["resumption"],
+    "text": "Resumption means returning to the interrupted task. Start the clock at the setback and count returns on the deadline. The return check appendix supplies the time limit."
+  },
+  {
+    "id": "D9", "study": "F", "edition": 3, "cohort": "pilot", "aliases": ["sample tracking"],
+    "text": "For sample tracking, keep the original recruitment list together with the attendance log."
+  },
+  {
+    "id": "D5", "study": "F", "edition": 3, "cohort": "pilot", "aliases": ["return check"],
+    "text": "Record a task return within 48 hours after the setback, including the boundary."
+  },
+  {
+    "id": "D6", "study": "M", "edition": 2, "cohort": "pilot", "aliases": ["recovery"],
+    "text": "Record a task return within 36 hours after the setback, including the boundary."
+  },
+  {
+    "id": "D7", "study": "M", "edition": 3, "cohort": "pilot", "aliases": ["recovery"],
+    "text": "For recovery, record a return to the interrupted task. Count from the setback and include the deadline. The supplement supplies the time limit."
+  },
+  {
+    "id": "D8", "study": "M", "edition": 3, "cohort": "pilot", "aliases": ["recovery"],
+    "text": "The supplement lists the review dates and sample sizes for the pilot cohort."
+  }
+]
