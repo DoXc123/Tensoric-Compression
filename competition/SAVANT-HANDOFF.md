@@ -1,6 +1,6 @@
 # Savant 1.4 continuation in OpenCode
 
-> **Archived work order.** These instructions describe an earlier run. The [current handoff](../HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
+> **Archived work order.** These instructions describe an earlier run. The [current handoff](../archive/2026-12/HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
 
 Run and monitor the public synthetic Tensoric Compression experiments in `<project-root>` in WSL. This handoff supersedes the earlier instruction to resume the paused run. The controller has already resumed. Use Savant 1.4 only. Compare a 128,000-token input cap against a 3,200,000-token cap with identical questions, sources, reader and per-call output limits. Accept ties, losses and failures. The purpose is to measure any advantage from greater input width.
 

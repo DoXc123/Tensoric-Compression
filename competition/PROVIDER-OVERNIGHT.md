@@ -1,6 +1,6 @@
 # Savant provider integration for the night of 17–18 December 2026
 
-> **Archived work order.** These instructions describe an earlier run. The [current handoff](../HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
+> **Archived work order.** These instructions describe an earlier run. The [current handoff](../archive/2026-12/HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
 
 **Tonight’s goal is a replayable provider calibration on one public fixture.** Start the implementation worker with the brief below. If the offline checks pass in time, watch one real extraction, verify its receipt and then let the remaining queue finish unattended. If they take all night, the useful morning deliverable is a tested integration and a priced request plan with zero live calls.
 

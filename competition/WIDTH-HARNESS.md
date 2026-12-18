@@ -1,12 +1,12 @@
 # Does wider context still help when a model can reopen evidence?
 
-18 December 2026 · [Research question](../docs/CONTEXT-WIDTH.md) · [Final results and limits](../HANDOFF.md#width-experiment) · [Recorded summary](../examples/width-v3-summary.json) · [Implementation](semantic/width_harness.py)
+18 December 2026 · [Research question](../docs/CONTEXT-WIDTH.md) · [Final results and limits](../archive/2026-12/HANDOFF.md#width-experiment) · [Recorded summary](../examples/width-v3-summary.json) · [Implementation](semantic/width_harness.py)
 
 **Hypothesis.** When two distant passages qualify each other, a wide builder may notice their relationship before losing a decisive detail. A small-window builder might recover that detail by asking to revisit the originals. Test where each mechanism helps by keeping the original material, reader and final space fixed.
 
 ## Revision 3
 
-**Completed with two failed edits.** Ten of the twelve accounts reached readers. Neither complete comparison favored wider access. The [results table](../HANDOFF.md#width-experiment) distinguishes failed edits from scored accounts. The plan and raw receipts remain in the original workspace.
+**Completed with two failed edits.** Ten of the twelve accounts reached readers. Neither complete comparison favored wider access. The [results table](../archive/2026-12/HANDOFF.md#width-experiment) distinguishes failed edits from scored accounts. The plan and raw receipts remain in the original workspace.
 
 [Revision 2](../runs/width-harness-v2-20261218/REPORT.md) stopped on the first edit. Reasoning consumed 16,153 of 16,384 generated tokens, leaving only 231 for the response. No account reached a reader.
 

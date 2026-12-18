@@ -1,6 +1,6 @@
 # OpenCode handoff for live Savant comparisons
 
-> **Archived work order.** These instructions describe an earlier run. The [current handoff](../HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
+> **Archived work order.** These instructions describe an earlier run. The [current handoff](../archive/2026-12/HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
 
 ## Operator instructions
 

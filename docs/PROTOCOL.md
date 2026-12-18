@@ -2,7 +2,7 @@
 
 **Primary question.** At a fixed final context budget, can Savant preserve more distinctions between scientific frameworks when it compares more sources in the same compression request?
 
-Use this protocol after the [integrated offline case](TENSORIC-PLAN.md) separates representation loss from extraction and reader errors. The [synthetic retrieval pilot](ROADMAP.md#build-and-test-retrieval) demonstrates the closed and expanded evaluations. The held-out split and model comparison are still pending. The numbers below are starting design choices. Freeze them or record changes before evaluation.
+Use this protocol after the [integrated offline case](TENSORIC-PLAN.md) separates representation loss from extraction and reader errors. The [synthetic retrieval pilot](../archive/2026-12/ROADMAP-2026-12-18.md#build-and-test-retrieval) demonstrates the closed and expanded evaluations. The held-out split and model comparison are still pending. The numbers below are starting design choices. Freeze them or record changes before evaluation.
 
 ## 1 · Build the test material
 

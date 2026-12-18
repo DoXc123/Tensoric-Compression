@@ -2,7 +2,9 @@
 
 Tensoric stores a shared rule once and records the differences that matter to each source. A reader can answer questions from the compressed JSON alone. The working prototype takes structured study definitions, deadlines and amendments as input.
 
-**[Explore the ten-paper experiment](competition/experiments.html)** · [Try the structured codec](demo.html) · [Handoff and audit](HANDOFF.md) · [Codec and format](docs/V0.2.md) · [Research hypothesis](HYPOTHESIS.md) · [Competition replay](competition/replay.html)
+> **Course correction, 18 December 2026.** Tensoric Compression means an LLM-written shared base plus per-source deltas ([decision 0001](docs/decisions/0001-tensoric-is-llm-base-plus-deltas.md)). Start from the [vision](docs/VISION.md), [current state](STATE.md), [roadmap](docs/ROADMAP.md) and [what is built](docs/system/OVERVIEW.md). The width experiment below is paused and did not test base + deltas.
+
+**[Explore the ten-paper experiment](competition/experiments.html)** · [Try the structured codec](demo.html) · [Handoff and audit](archive/2026-12/HANDOFF.md) · [Codec and format](docs/V0.2.md) · [Research hypothesis](HYPOTHESIS.md) · [Competition replay](competition/replay.html)
 
 ## Try the compressor
 
@@ -22,7 +24,7 @@ python3 -B demo.py
 
 The second command prints `"no"`. The last command rebuilds the interactive replay from the Python codec. The [six-study fixture](examples/integrated.json) yields **467 bytes and 1,635/1,635 correct answers** with differential encoding, compared with 499 bytes for exact deduplication and 524 for full rules. The shared layout also achieves 467 bytes. These counts exclude source prose and code. Recovering arbitrary prose or discovering new relationships from it remains a research question.
 
-Run `sh verify.sh` on Linux or WSL for the offline suite and byte comparisons. See the [handoff](HANDOFF.md) for the recorded Savant trials, optional dependencies and limits.
+Run `sh verify.sh` on Linux or WSL for the offline suite and byte comparisons. See the [handoff](archive/2026-12/HANDOFF.md) for the recorded Savant trials, optional dependencies and limits.
 
 ## Context width results · 18 December 2026
 
@@ -30,7 +32,7 @@ Open [the experiment showcase](competition/experiments.html) locally to compare 
 
 **Does a larger context window improve Tensoric Compression at a fixed output budget?** The [ten-paper harness](competition/WIDTH-HARNESS.md) compares joint reading with two narrower reading schedules. Each draft gets two editors. One can reopen original paragraphs selected by the builder.
 
-**This run found no consistent benefit from wider context.** Ten of twelve edits were usable. The two complete comparisons favored split reading on the strict evidence screen. The two incomplete comparisons each lost one split edit to invalid JSON. The best edited account passed 5/9 checks, compared with 7/9 on originals and 9/9 on selected passages. The questions overlap and independent review is pending. See the [score table and limits](HANDOFF.md#width-experiment), [frozen summary](examples/width-v3-summary.json) and [research brief](docs/CONTEXT-WIDTH.md).
+**This run found no consistent benefit from wider context.** Ten of twelve edits were usable. The two complete comparisons favored split reading on the strict evidence screen. The two incomplete comparisons each lost one split edit to invalid JSON. The best edited account passed 5/9 checks, compared with 7/9 on originals and 9/9 on selected passages. The questions overlap and independent review is pending. See the [score table and limits](archive/2026-12/HANDOFF.md#width-experiment), [frozen summary](examples/width-v3-summary.json) and [research brief](docs/CONTEXT-WIDTH.md).
 
 ## Where to start
 
@@ -42,7 +44,7 @@ Open [the experiment showcase](competition/experiments.html) locally to compare 
 | Explore the competition work | [Experiment index](competition/README.md), [supervisor](supervisor/experiment/INTEGRATION.md) and [project history proposal](competition/REPOSITORY-COMPRESSION.md) |
 | Explore the theory | [Foundations](docs/FOUNDATIONS.md), [related work](docs/RELATED-WORK.md) and [roadmap](docs/ROADMAP.md) |
 
-Run commands from the repository root. The small examples use Python 3.12+ and the standard library. See the [research review](docs/RESEARCH-REVIEW.md) and [historical checkpoints](RESUME.md) for earlier work. The [examples](examples/) directory contains portable fixtures. Local reports, receipts and token caches live under `runs/`, which Git ignores. Replays that use those files require the corresponding local run.
+Run commands from the repository root. The small examples use Python 3.12+ and the standard library. See the [research review](docs/RESEARCH-REVIEW.md) and [historical checkpoints](archive/2026-12/RESUME.md) for earlier work. The [examples](examples/) directory contains portable fixtures. Local reports, receipts and token caches live under `runs/`, which Git ignores. Replays that use those files require the corresponding local run.
 
 ## Start with one episode
 
@@ -118,7 +120,7 @@ The [retrieval pilot](retrieval_pilot.py) freezes a differential artifact with a
 python3.12 -B retrieval_pilot.py --out runs/retrieval-pilot
 ```
 
-The report includes the artifact and source hashes, answer citations, extra reads and wrong-scope counts. See the [fixture, results and limits](docs/ROADMAP.md#build-and-test-retrieval).
+The report includes the artifact and source hashes, answer citations, extra reads and wrong-scope counts. See the [fixture, results and limits](archive/2026-12/ROADMAP-2026-12-18.md#build-and-test-retrieval).
 
 ## Archive authoring and compression readiness
 

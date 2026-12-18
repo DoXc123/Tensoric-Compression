@@ -2,6 +2,8 @@
 
 Research direction and submission decision · Updated 18 December 2026
 
+> **Superseded framing.** The project direction now lives in [docs/VISION.md](docs/VISION.md) and [decision 0001](docs/decisions/0001-tensoric-is-llm-base-plus-deltas.md). This file records the width hypothesis and the submission plan as of 18 December 2026. The width question is now tested as "a wider view writes a better base".
+
 **Primary research question.** When the same LLM compresses the same unstructured collection into the same space, does access to a larger context window let it preserve more of the relationships that determine correct answers to unseen questions?
 
 The [context width research brief](docs/CONTEXT-WIDTH.md) defines the first comparison, the evidence needed for a funding proposal and the limits of the current results.

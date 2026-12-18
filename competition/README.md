@@ -1,6 +1,6 @@
 # What survives the handoff?
 
-[Project overview](../README.md) · [Guiding hypothesis](../HYPOTHESIS.md) · [Current checkpoint](../RESUME.md)
+[Project overview](../README.md) · [Guiding hypothesis](../HYPOTHESIS.md) · [Current checkpoint](../archive/2026-12/RESUME.md)
 
 ## Experiments
 
@@ -8,7 +8,7 @@
 
 | Study | Design and evidence |
 |---|---|
-| Scientific prose | [Width harness](WIDTH-HARNESS.md) · [Width experiment status](../HANDOFF.md#width-experiment) · [Reader comparison](SEMANTIC-DISCOVERY.md) · [Development questions](semantic/questions.v2.json) |
+| Scientific prose | [Width harness](WIDTH-HARNESS.md) · [Width experiment status](../archive/2026-12/HANDOFF.md#width-experiment) · [Reader comparison](SEMANTIC-DISCOVERY.md) · [Development questions](semantic/questions.v2.json) |
 | Structured compression | [Rate and distortion](RATE-DISTORTION.md) · [Context sweep](CONTEXT-SWEEP.md) · [Offline measurements](context-preflight.json) |
 | Project history | [Repository study](REPOSITORY-COMPRESSION.md) · [Decision rules](DECISION-EXPERIMENTS.md) |
 | Swarm supervision | [Engineering plan](ENGINEERING.md) · [Automation runbook](AUTOMATION.md) · [Offline pilot settings](pilot.example.json) |

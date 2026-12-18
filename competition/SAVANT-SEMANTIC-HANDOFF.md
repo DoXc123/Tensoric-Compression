@@ -1,6 +1,6 @@
 # Savant work order · Scientific measurement discovery
 
-> **Archived work order.** These instructions describe an earlier run. The [current handoff](../HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
+> **Archived work order.** These instructions describe an earlier run. The [current handoff](../archive/2026-12/HANDOFF.md) is offline. This document grants no permission to start or resume paid calls.
 
 **Current handoff · 17 December 2026**. Follow the [reader pilot resume](../runs/semantic-pilot-v2-20261217/RESUME.md) and [revised decision order](SEMANTIC-DISCOVERY.md#current-decision-and-run-order). The original offline brief below records the previous plan. Its 32K generation allowance and launch sequence have been superseded. Preserve v1 for replay. No further live dispatch is part of this handoff.
 

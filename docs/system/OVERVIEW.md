@@ -1,0 +1,63 @@
+---
+covers: ["*.py", "competition/**/*.py", "supervisor/**/*.py"]
+verified: ac3198d
+---
+# Tensoric Compression · system overview
+<!-- cap 150 lines; present tense. Status of each pipeline stage, and the code that implements it. -->
+
+## What it does
+Today the repository is a **structured base-plus-delta codec with a deterministic reader**, plus a
+large body of offline-verified experiment tooling around Savant. It does not yet discover structure
+from prose end to end. The table below maps the vision pipeline (`docs/VISION.md`) to the code.
+
+| Stage | Status | Code | Evidence |
+|---|---|---|---|
+| 1 · Extract local knowledge spaces | Small, constrained | `savant_compressor.py`, `window_trial.py`, `savant_archive.py` | Predefined claims from short prose. 396/396 at 1 and 2 windows on 108 authored records |
+| 2 · Tensor representation | **Not built** | flat episode × frame × field table in `tensoric.py` only | `docs/FOUNDATIONS.md` §4 |
+| 3 · Overlapping perspectives | Supplied fields only | `compressor.perspectives()`, `integrated.py` proposals | Groups by given term, clock and cohort |
+| 4 · Conceptual transport | **Theory only** | none | `docs/FOUNDATIONS.md` §3 |
+| 5 · Differential compression | **Built** | `compressor.py` (v0.2), `tensoric.py` (Stage 0) | 467 B vs 499 B exact dedup, 1,635/1,635 answers (`docs/V0.2.md`) |
+| 5a · Synergy kept as structure | Toy proof | `relational.py`, `higher_order.py`, v0.2 `joint` tables | 24/24 vs 16/24 comparisons (`docs/RELATIONAL-MODELS.md`) |
+| 6 · Consistency: reconstruction | Built | every codec test | Exact reconstruction throughout |
+| 6 · Consistency: cycles | **Not built** | none | FOUNDATIONS §3 controls |
+| 7 · Compressed global context | Structured only | `large_context.py`, `encoder_trial.py`, `storage_trial.py`, `competition/context_scale.py` | 8M → 3.1M tokens on aligned synthetic records |
+| 8 · Contextualized retrieval | Built (synthetic) | `retrieval_pilot.py`, `retrieval_archive.py` | Scoped retrieval 1,584/1,584 |
+
+**The key gap.** In the codec the base is always an existing source (a medoid). No code lets an LLM
+write a synthesized base, which is the owner's definition of the method (decision 0001).
+
+## How it's built
+- **Codec core (root, standard library).** `compressor.py` stores each rule as a literal or as
+  parent + field patch, picks the cheapest per node, and builds a self-contained JSON message.
+  `compressor.Reader` answers closed questions from the message alone. `integrated.py` runs the
+  public six-study case. `integrated_cases.py` is the independent answer key. `demo.py` builds
+  `demo.html` from `demo.template.html`.
+- **Finite theory probes (root).** `tensoric.py` (Stage 0 bit columns and XOR residuals),
+  `relational.py`, `higher_order.py`, `geometry.py`, `anchors.py`, `semantic_anchors.py`.
+  `neural_decoder.py` and `attention.py` need NumPy.
+- **Savant trials (root).** `savant_reader.py`, `savant_compressor.py`, `savant_archive.py`,
+  `window_trial.py`, `large_context.py`, `wcag_pilot.py`. All are offline by default, with `--live`
+  for metered calls and replay from saved streams.
+- **Budget and encoder trials (root).** `budget_trial.py`, `distinction_trial.py`,
+  `extended_trial.py`, `encoder_trial.py`, `storage_trial.py`, `retrieval_*.py`.
+- **`supervisor/`** · Evidence journal, claim builders, packing, a provider boundary with a durable
+  attempt ledger and replay, and `supervisor/experiment/` (scheduler, budget, recovery, metered
+  calls). This is shared infrastructure for metered runs and for Divergence-Eye.
+- **`competition/`** · The width and prose experiment track (paused). `competition/semantic/` holds
+  the ten-paper width harness (`width_harness.py`), prose prompts (`prose_prompts.py` reads
+  `competition/PROSE-PILOT.md`), corpus tools (`europe_pmc.py`, `sources.py`, `prepare.py`) and
+  screening (`screen.py`, `register.py`). `competition/experiments.html` is the showcase of the run.
+- **`examples/`** · Portable fixtures and frozen results. **`runs/`** · Local outputs, receipts and
+  token caches. Git ignores it, and it exists only on the original machine.
+
+## Run / test
+- `sh verify.sh` rebuilds `examples/integrated-results.json`, `examples/differential.json` and
+  `demo.html` in a temp directory, compares them byte for byte, then runs every test.
+- `python3 -B -S -m unittest discover -s tests -b` runs with the standard library only. Optional
+  NumPy and tiktoken tests skip.
+- Live experiments need `SUBQ_API_KEY` (or `~/.config/subq/key`) and an explicit `--live`.
+
+## Traps
+- Moving a root `.py` file breaks imports in tests and in `competition/`. Do it as one refactor.
+- `examples/*.json` and `demo.html` are byte-compared by `verify.sh`. Regenerate them, don't hand-edit.
+- Replays that read `runs/` fail in a clean checkout. Their tests skip, and the portable tests use `examples/`.
