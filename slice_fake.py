@@ -48,7 +48,7 @@ class FakeSavant:
             out = self.synthesize(json.loads(user))
         elif system.startswith("Answer each question"):
             ids = re.findall(r"^(q\d{3}):", user, re.M)
-            out = {"answers": [{"id": i, "status": "missing", "value": ""} for i in ids]}
+            out = {i: {"status": "missing", "value": ""} for i in ids}
         else:
             return {"content": "A summary.", "finish_reason": "stop",
                     "usage": {"prompt_tokens": len(user) // 4, "completion_tokens": 3},

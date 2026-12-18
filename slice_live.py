@@ -319,9 +319,17 @@ SYNTH_SYSTEM = """You are the synthesis stage of a Tensoric compression engine. 
 4. Record conflicts: pairs of claims from different original reports about the same measure that state different known hours for an overlapping cohort.
 Output JSON only."""
 
-READ_SCHEMA = obj({"answers": {"type": "array", "items": obj({
-    "id": S, "status": {"type": "string", "enum": ["answered", "unknown", "conflict", "missing"]},
-    "value": S})}})
+ANSWER = obj({"status": {"type": "string", "enum": ["answered", "unknown", "conflict", "missing"]},
+              "value": S})
+
+
+def read_schema(batch):
+    """One required property per question ID, so structured decoding cannot drop a question."""
+    return obj({q["id"]: ANSWER for q in batch})
+
+
+def read_answers(result):
+    return [{"id": k, **v} for k, v in parse(result).items()]
 
 READ_SYSTEM = """Answer each question using ONLY the context provided. Do not guess from general knowledge.
 Status:
@@ -330,7 +338,7 @@ Status:
 - "conflict": reports in the collection state incompatible values, so there is no single answer.
 - "missing": the context does not contain the information.
 Value format: deadlines as an integer number of hours only (for example 72), yes/no questions as yes or no, counts as an integer. Use an empty string when status is not "answered".
-Answer every question ID exactly once. Output JSON only."""
+Return one JSON object keyed by question ID. Output JSON only."""
 
 ARTIFACT_GRAMMAR = """The context is a Tensoric v0.3-lite artifact (JSON), the compressed form of a collection of reports.
 - base: shared measures written once: key, definition, cohort, hours.
@@ -764,7 +772,7 @@ def run_seed(seed, root, call, workers=8, log=print):
         ids = {q["id"] for q in batch}
 
         def check(result):
-            got = parse(result).get("answers", [])
+            got = read_answers(result)
             seen = [a["id"] for a in got]
             if sorted(seen) != sorted(ids):
                 raise ValueError(f"answered {len(seen)} ids for {len(ids)} questions")
@@ -778,14 +786,14 @@ def run_seed(seed, root, call, workers=8, log=print):
         for i, batch in enumerate(batches):
             qtext = "\n".join(f"{q['id']}: {q['text']}" for q in batch)
             rjobs[(arm, i)] = pool.submit(call, f"read-{arm}-b{i}", body(
-                READ_SYSTEM, contexts[arm][i] + "\n\nQuestions:\n" + qtext, READ_SCHEMA,
+                READ_SYSTEM, contexts[arm][i] + "\n\nQuestions:\n" + qtext, read_schema(batch),
                 "answers", max_tokens=16000), validate=answers_ok(batch))
     results = {}
     for arm in ARMS:
         answers, prompt_tokens, chars = [], 0, 0
         for i, batch in enumerate(batches):
             r = rjobs[(arm, i)].result()
-            answers += parse(r)["answers"]
+            answers += read_answers(r)
             prompt_tokens += (r.get("usage") or {}).get("prompt_tokens") or 0
             chars += len(contexts[arm][i])
         rows = score_answers(questions, answers)
