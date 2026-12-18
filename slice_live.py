@@ -56,31 +56,114 @@ def live_transport(body):
     return complete(body, timeout=1200)
 
 
+DEFAULT_LIMITS = {
+    "max_concurrent": 8,      # ceiling when this campaign has the key to itself
+    "shared_cap": 3,          # ceiling while another live Savant job is running
+    "pause_seconds": 300,     # every worker waits this long after an HTTP 429
+    "recover_seconds": 1200,  # one penalty step is forgiven after this long without a 429
+    "others": {"pidfiles": ["~/eye-live/lifecycle2.pid"],
+               "patterns": ["register_lifecycle_trial"]},
+}
+
+
 class Gate:
-    """Process-wide limit shared by all workers. Another live trial (Divergence-Eye,
-    ~/eye-live) uses up to 6 of the key's ~10 concurrent slots and halts on its second
-    HTTP 429, so this campaign stays at 2 in flight (plus 1 for the watcher) and pauses everyone 300 s on any 429."""
+    """Adaptive, process-wide limit on concurrent Savant calls.
 
-    def __init__(self, concurrent=3, pause=300):
-        self.sem = threading.Semaphore(concurrent)
-        self.pause = pause
+    The key serves about 10 concurrent requests. Another live trial (Divergence-Eye,
+    ~/eye-live) uses up to 6 and halts on its second HTTP 429. While it (or any job listed in
+    limits.json "others") is alive, this campaign stays at shared_cap. When it ends, the cap
+    rises to max_concurrent. Every 429 pauses all workers and lowers the cap by one; quiet
+    time restores it. limits.json is re-read every 15 s, so the supervisor can retune it live.
+    """
+
+    def __init__(self, limits_path=None, log=None, fixed=None):
+        self.limits_path = Path(limits_path) if limits_path else None
+        self.log = log or (lambda *a, **k: None)
+        self.fixed = fixed
+        self.cond = threading.Condition()
+        self.running = 0
         self.paused_until = 0.0
-        self.lock = threading.Lock()
+        self.penalty = 0
+        self.last_429 = 0.0
+        self.checked = 0.0
+        self.target = fixed or 1
+        self.limits = dict(DEFAULT_LIMITS)
+        self.refresh(force=True)
 
-    def wait(self):
-        while True:
-            with self.lock:
-                left = self.paused_until - time.time()
-            if left <= 0:
-                return
-            time.sleep(min(left, 30))
+    def _others_alive(self):
+        alive = []
+        for pf in self.limits.get("others", {}).get("pidfiles", []):
+            try:
+                pid = int(Path(os.path.expanduser(pf)).read_text().strip())
+                os.kill(pid, 0)
+                alive.append(pf)
+            except (OSError, ValueError):
+                pass
+        for pat in self.limits.get("others", {}).get("patterns", []):
+            for d in Path("/proc").iterdir():
+                if not d.name.isdigit() or int(d.name) == os.getpid():
+                    continue
+                try:
+                    if pat.encode() in (d / "cmdline").read_bytes():
+                        alive.append(pat)
+                        break
+                except OSError:
+                    pass
+        return alive
+
+    def refresh(self, force=False):
+        now_t = time.time()
+        if not force and now_t - self.checked < 15:
+            return
+        self.checked = now_t
+        if self.fixed:
+            return
+        if self.limits_path and self.limits_path.exists():
+            try:
+                self.limits = {**DEFAULT_LIMITS, **json.loads(self.limits_path.read_text())}
+            except (OSError, ValueError) as exc:
+                self.log("limits_error", error=str(exc)[:200])
+        if self.penalty and now_t - self.last_429 > self.limits["recover_seconds"]:
+            self.penalty -= 1
+            self.last_429 = now_t
+        others = self._others_alive()
+        cap = self.limits["shared_cap"] if others else self.limits["max_concurrent"]
+        target = max(1, int(cap) - self.penalty)
+        if target != self.target:
+            self.log("gate", target=target, previous=self.target, others=others,
+                     penalty=self.penalty)
+            self.target = target
+            with self.cond:
+                self.cond.notify_all()
+
+    def acquire(self):
+        with self.cond:
+            while True:
+                self.refresh()
+                if time.time() >= self.paused_until and self.running < self.target:
+                    self.running += 1
+                    return
+                self.cond.wait(timeout=5)
+
+    def release(self):
+        with self.cond:
+            self.running -= 1
+            self.cond.notify_all()
 
     def throttle(self):
-        with self.lock:
-            self.paused_until = max(self.paused_until, time.time() + self.pause)
+        with self.cond:
+            self.paused_until = time.time() + self.limits["pause_seconds"]
+            self.penalty += 1
+            self.last_429 = time.time()
+        self.checked = 0
+        self.refresh(force=True)
+
+    @property
+    def pause(self):
+        return self.limits["pause_seconds"]
 
 
-GATE = Gate(concurrent=2)
+GATE = Gate(fixed=2)
 
 
 class Caller:
@@ -105,12 +188,13 @@ class Caller:
             attempt += 1
             if (self.folder.parent / "STOP").exists():
                 raise CallFailed("STOP marker present")
-            GATE.wait()
             start = time.monotonic()
             try:
-                with GATE.sem:
-                    GATE.wait()
+                GATE.acquire()
+                try:
                     result = self.transport(body)
+                finally:
+                    GATE.release()
                 if result.get("finish_reason") != "stop":
                     raise CallFailed(f"finish_reason={result.get('finish_reason')}")
                 if body.get("response_format"):
@@ -734,7 +818,10 @@ def campaign(args):
         tmp.replace(root / "status.json")
 
     global GATE
-    GATE = Gate(concurrent=args.workers)
+    limits = root.parent / "limits.json"
+    if not limits.exists():
+        limits.write_text(json.dumps(DEFAULT_LIMITS, indent=1))
+    GATE = Gate(limits, log=log) if args.live else Gate(fixed=args.workers)
     if args.live:
         transport = live_transport
     else:
@@ -777,8 +864,8 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("--campaign", required=True)
     r.add_argument("--seeds", default="1-2")
-    r.add_argument("--workers", type=int, default=2,
-                   help="concurrent Savant calls; the other live trial uses 6 of ~10")
+    r.add_argument("--workers", type=int, default=8,
+                   help="thread pool size; live concurrency is set by the adaptive Gate")
     r.add_argument("--quiet", action="store_true")
     g = r.add_mutually_exclusive_group(required=True)
     g.add_argument("--live", action="store_true", help="send metered Savant calls")
