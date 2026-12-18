@@ -32,7 +32,7 @@ import planted  # noqa: E402
 MODEL = "subq-savant-1.4"
 USD_IN, USD_OUT = 0.10 / 1e6, 0.50 / 1e6  # project rates, as in width_harness.py
 NARROW, MID = 2, 8
-BATCH = 20
+BATCH = 10
 ARMS = ("T2", "T8", "T40", "X1", "NB", "SUM", "BM25", "RAW")
 _lock = threading.Lock()
 
@@ -174,12 +174,22 @@ class Caller:
         self.transport = transport
         self.log = log
 
-    def __call__(self, name, body, retries=3):
+    def __call__(self, name, body, retries=3, validate=None):
+        """validate(result) raises ValueError for an unusable reply; it is retried, and the
+        last reply is kept (marked valid=False) if every attempt is unusable."""
         path = self.folder / "calls" / f"{name}.json"
         if path.exists():
             saved = json.loads(path.read_text())
-            if saved.get("ok"):
-                return saved["result"]
+            if saved.get("ok") and saved.get("request") == body:
+                if validate is None or saved.get("valid", True) is False:
+                    return saved["result"]
+                try:
+                    validate(saved["result"])
+                    return saved["result"]
+                except ValueError:
+                    path.rename(path.with_suffix(".invalid.json"))
+            elif saved.get("ok"):
+                path.rename(path.with_suffix(".stale.json"))
         path.parent.mkdir(parents=True, exist_ok=True)
         last = None
         attempt = 0
@@ -199,9 +209,18 @@ class Caller:
                     raise CallFailed(f"finish_reason={result.get('finish_reason')}")
                 if body.get("response_format"):
                     json.loads(result["content"])
+                valid = True
+                if validate is not None:
+                    try:
+                        validate(result)
+                    except ValueError as bad:
+                        if attempt < retries:
+                            raise CallFailed(f"invalid reply: {bad}")
+                        valid = False
+                        self.log("invalid_kept", name=name, error=str(bad)[:300])
                 usage = result.get("usage") or {}
-                rec = {"ok": True, "name": name, "attempts": attempt, "at": now(),
-                       "request": body, "result": result}
+                rec = {"ok": True, "valid": valid, "name": name, "attempts": attempt,
+                       "at": now(), "request": body, "result": result}
                 path.write_text(json.dumps(rec, ensure_ascii=False))
                 self.log("call", name=name, attempt=attempt,
                          seconds=round(time.monotonic() - start, 1),
@@ -229,7 +248,7 @@ class Caller:
                          error=f"{type(exc).__name__}: {exc}"[:500])
                 if isinstance(exc, CallFailed) and "STOP" in str(exc):
                     raise
-                if attempt < retries:
+                if attempt < retries and "invalid reply" not in str(exc):
                     time.sleep(min(120, 15 * attempt * attempt))
         (self.folder / "calls" / f"{name}.error.json").write_text(json.dumps(
             {"name": name, "at": now(), "error": f"{type(last).__name__}: {last}",
@@ -740,13 +759,27 @@ def run_seed(seed, root, call, workers=8, log=print):
         (folder / f"artifact-{arm}.json").write_text(wire(art))
 
     stage("read")
+
+    def answers_ok(batch):
+        ids = {q["id"] for q in batch}
+
+        def check(result):
+            got = parse(result).get("answers", [])
+            seen = [a["id"] for a in got]
+            if sorted(seen) != sorted(ids):
+                raise ValueError(f"answered {len(seen)} ids for {len(ids)} questions")
+            for a in got:
+                if a["status"] == "answered" and not re.search(r"[A-Za-z0-9]", a["value"] or ""):
+                    raise ValueError(f"empty value for {a['id']}")
+        return check
+
     rjobs = {}
     for arm in ARMS:
         for i, batch in enumerate(batches):
             qtext = "\n".join(f"{q['id']}: {q['text']}" for q in batch)
             rjobs[(arm, i)] = pool.submit(call, f"read-{arm}-b{i}", body(
                 READ_SYSTEM, contexts[arm][i] + "\n\nQuestions:\n" + qtext, READ_SCHEMA,
-                "answers", max_tokens=16000))
+                "answers", max_tokens=16000), validate=answers_ok(batch))
     results = {}
     for arm in ARMS:
         answers, prompt_tokens, chars = [], 0, 0
