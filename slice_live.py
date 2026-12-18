@@ -135,7 +135,7 @@ class Gate:
         others = self._others_alive()
         self.shared = bool(others)
         cap = self.limits["shared_cap"] if others else self.limits["max_concurrent"]
-        target = max(1, int(cap) - self.penalty)
+        target = 0 if int(cap) <= 0 else max(1, int(cap) - self.penalty)  # 0 = wait entirely
         if target != self.target:
             self.log("gate", target=target, previous=self.target, others=others,
                      penalty=self.penalty)

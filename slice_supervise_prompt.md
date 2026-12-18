@@ -22,8 +22,11 @@ setsid nohup python3 -B slice_live.py run --campaign {CAMPAIGN} --seeds {SEEDS} 
   the cap by one. The cap recovers after 20 quiet minutes. `gate`, `throttled` and
   `call_error` events in the log show what it did.
 - You tune the policy in `runs/thin-slice/limits.json`. The running campaign re-reads it within
-  15 s, so no restart is needed. Hard bounds: `shared_cap` 1–3 (6 + 3 stays under 10 even when
-  the other trial is at its maximum), `max_concurrent` 1–8.
+  15 s, so no restart is needed.
+- **Owner's rule (2026-12-18 05:40Z): the research waits until the other trial has finished.**
+  `shared_cap` stays **0** (the Gate sends nothing while the other trial is alive). Never raise
+  it. While the other trial runs, the campaign is idle by design: that is healthy, not stalled.
+  When the other trial's process ends, the Gate moves to `max_concurrent` (bounds 1–8) by itself.
 - **Token flow too.** SubQ allows about 5M input tokens and 250 requests a minute per key. The
   other trial plans for 4.5M tokens and 200 requests. The Gate also enforces our own per-minute
   budgets from limits.json: `minute_tokens_shared` (bounds 100,000–500,000) and
@@ -39,11 +42,9 @@ setsid nohup python3 -B slice_live.py run --campaign {CAMPAIGN} --seeds {SEEDS} 
    `cat runs/thin-slice/limits.json`, and `python3 -B slice_slots.py 12 5`.
 2. **Adjust capacity reactively** (the owner allows raising when slots free up, 2026-12-18):
    - **Any 429** (`throttled` event) since your last check-in: lower the active cap by 1 (minimum 1).
-     If the other trial's log (`~/eye-live/lifecycle2.log`) shows a 429 or a halt, set
-     `shared_cap` to 1 and do not raise it again tonight.
-   - **Other trial alive:** raise `shared_cap` by 1 (at most 3) when all of these hold: no 429
-     in the last 30 minutes, `max(all_others_in_flight)` ≤ 4 across the sample, and
-     `max(all_others_in_flight)` + new `shared_cap` ≤ 8. One step per check.
+     If the other trial's log shows a 429, check that `shared_cap` is 0.
+   - **Other trial alive:** keep `shared_cap` at 0. Change nothing. If the trial is restarted
+     later (a new `register_lifecycle_trial` process), the Gate pauses again by itself.
    - **Other trial finished** (`other_trial_alive` false): the Gate switches to `max_concurrent`
      by itself. Raise `max_concurrent` by 2 per check (at most 8) while there are no 429s, no
      timeouts or 5xx in the last 30 minutes, and `max(all_others_in_flight)` + new
