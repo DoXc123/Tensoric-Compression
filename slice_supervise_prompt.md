@@ -20,7 +20,8 @@ setsid nohup python3 -B slice_live.py run --campaign {CAMPAIGN} --seeds {SEEDS} 
   the cap by one. The cap recovers after 20 quiet minutes. `gate`, `throttled` and
   `call_error` events in the log show what it did.
 - You tune the policy in `runs/thin-slice/limits.json`. The running campaign re-reads it within
-  15 s, so no restart is needed. Hard bounds: `shared_cap` 1–3, `max_concurrent` 1–8.
+  15 s, so no restart is needed. **The owner set 1 slot (2026-12-18 05:30Z): keep
+  `shared_cap` = 1 and `max_concurrent` = 1. Do not raise either.** Ignore the raise rules below.
 
 ## Each check
 1. `pgrep -fa "slice_live.py run"`, `cat {CAMPAIGN}/status.json`, `tail -n 40 {CAMPAIGN}/log.jsonl`.
@@ -50,7 +51,7 @@ setsid nohup python3 -B slice_live.py run --campaign {CAMPAIGN} --seeds {SEEDS} 
 ## Never
 - Change the prompts (`EXTRACT_SYSTEM`, `SYNTH_SYSTEM`, `READ_SYSTEM`, `ARTIFACT_GRAMMAR`), the
   schemas, `planted.py`, the scoring (`score_answers`, `norm_value`), the arms or the seed list.
-- Set limits outside the bounds above, or edit the `Gate` class to get around them.
+- Raise `shared_cap` or `max_concurrent` above 1, or edit the `Gate` class to get around them.
 - Touch `~/eye-live`, the Divergence-Eye repositories or any process other than `slice_live.py`.
 - Delete anything under `runs/` except a stale `*.error.json`. Never remove a `STOP` file. If
   `runs/thin-slice/STOP` exists, the owner stopped the run: report it and do nothing else.
