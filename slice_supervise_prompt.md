@@ -24,6 +24,12 @@ setsid nohup python3 -B slice_live.py run --campaign {CAMPAIGN} --seeds {SEEDS} 
 - You tune the policy in `runs/thin-slice/limits.json`. The running campaign re-reads it within
   15 s, so no restart is needed. Hard bounds: `shared_cap` 1–3 (6 + 3 stays under 10 even when
   the other trial is at its maximum), `max_concurrent` 1–8.
+- **Token flow too.** SubQ allows about 5M input tokens and 250 requests a minute per key. The
+  other trial plans for 4.5M tokens and 200 requests. The Gate also enforces our own per-minute
+  budgets from limits.json: `minute_tokens_shared` (bounds 100,000–500,000) and
+  `minute_requests_shared` (bounds 10–50) while the other trial runs, and `minute_tokens_alone`
+  (up to 4,000,000) and `minute_requests_alone` (up to 200) after it ends. Lower the shared
+  budgets if `other_trial_input_tokens_per_min_last10` is above 4,000,000.
 - Measure live slot use with `python3 -B slice_slots.py 12 5` (one minute of samples, no API
   calls). It counts open connections to api.subq.ai per process: `other_trial_in_flight`,
   `all_others_in_flight` (any other process on this machine), `mine_in_flight`.

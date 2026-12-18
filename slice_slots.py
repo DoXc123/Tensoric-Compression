@@ -57,7 +57,15 @@ def main():
         trial.append(per.get(other_pid, {}).get("conns", 0) if other_pid else 0)
         if i < n - 1:
             time.sleep(gap)
-    print(json.dumps({"key_limit": KEY_LIMIT, "other_trial_alive": other_alive,
+    flow = None
+    try:
+        rows = [json.loads(l) for l in open(os.path.expanduser("~/eye-live/lifecycle2/calls.jsonl"))]
+        recent = [r for r in rows if r.get("at", 0) > time.time() - 600]
+        flow = round(sum(r.get("input", 0) for r in recent) / 10)
+    except OSError:
+        pass
+    print(json.dumps({"key_limit": KEY_LIMIT, "key_minute_tokens": 5_000_000,
+                      "other_trial_input_tokens_per_min_last10": flow, "other_trial_alive": other_alive,
                       "other_trial_in_flight": trial, "all_others_in_flight": others,
                       "mine_in_flight": mine,
                       "free_now_estimate": KEY_LIMIT - max(others) - max(mine)}))

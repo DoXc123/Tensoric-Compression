@@ -59,6 +59,10 @@ def live_transport(body):
 DEFAULT_LIMITS = {
     "max_concurrent": 8,      # ceiling when this campaign has the key to itself
     "shared_cap": 3,          # ceiling while another live Savant job is running
+    "minute_tokens_shared": 400_000,   # our input-token budget per minute beside the other trial
+    "minute_tokens_alone": 4_000_000,  # SubQ allows ~5M input tokens a minute per key
+    "minute_requests_shared": 40,      # the other trial plans for 200 of SubQ's 250 a minute
+    "minute_requests_alone": 200,
     "pause_seconds": 300,     # every worker waits this long after an HTTP 429
     "recover_seconds": 1200,  # one penalty step is forgiven after this long without a 429
     "others": {"pidfiles": ["~/eye-live/lifecycle2.pid"],
@@ -87,6 +91,8 @@ class Gate:
         self.last_429 = 0.0
         self.checked = 0.0
         self.target = fixed or 1
+        self.window = []  # (time, estimated input tokens) of calls started in the last minute
+        self.shared = True
         self.limits = dict(DEFAULT_LIMITS)
         self.refresh(force=True)
 
@@ -127,6 +133,7 @@ class Gate:
             self.penalty -= 1
             self.last_429 = now_t
         others = self._others_alive()
+        self.shared = bool(others)
         cap = self.limits["shared_cap"] if others else self.limits["max_concurrent"]
         target = max(1, int(cap) - self.penalty)
         if target != self.target:
@@ -136,12 +143,24 @@ class Gate:
             with self.cond:
                 self.cond.notify_all()
 
-    def acquire(self):
+    def _flow_ok(self, tokens):
+        if self.fixed:
+            return True
+        t = time.time()
+        self.window = [(a, b) for a, b in self.window if t - a < 60]
+        mode = "shared" if self.shared else "alone"
+        used = sum(b for _, b in self.window)
+        return (len(self.window) < self.limits[f"minute_requests_{mode}"]
+                and (used + tokens <= self.limits[f"minute_tokens_{mode}"] or not self.window))
+
+    def acquire(self, tokens=0):
         with self.cond:
             while True:
                 self.refresh()
-                if time.time() >= self.paused_until and self.running < self.target:
+                if (time.time() >= self.paused_until and self.running < self.target
+                        and self._flow_ok(tokens)):
                     self.running += 1
+                    self.window.append((time.time(), tokens))
                     return
                 self.cond.wait(timeout=5)
 
@@ -200,7 +219,7 @@ class Caller:
                 raise CallFailed("STOP marker present")
             start = time.monotonic()
             try:
-                GATE.acquire()
+                GATE.acquire(len(json.dumps(body["messages"])) // 3)
                 try:
                     result = self.transport(body)
                 finally:
@@ -838,6 +857,13 @@ def parse_seeds(text):
 def campaign(args):
     root = Path(args.campaign).resolve()
     root.mkdir(parents=True, exist_ok=True)
+    import fcntl
+    lock = (root / "lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("another process is already running this campaign", file=sys.stderr)
+        return
     logf = (root / "log.jsonl").open("a")
     status = {"pid": os.getpid(), "started": now(), "mode": "live" if args.live else "dry",
               "seeds": args.seeds, "done": [], "failed": {}, "current": None}
