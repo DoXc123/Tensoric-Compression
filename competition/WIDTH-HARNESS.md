@@ -1,10 +1,12 @@
 # Does wider context still help when a model can reopen evidence?
 
-18 December 2026 · [Research question](../docs/CONTEXT-WIDTH.md) · [Revision 3 plan](../runs/width-harness-v3-20261218/plan.json) · [SubQ supervisor report](../runs/width-harness-v3-20261218/REPORT.md) · [Implementation](semantic/width_harness.py)
+18 December 2026 · [Research question](../docs/CONTEXT-WIDTH.md) · [Final results and limits](../HANDOFF.md#width-experiment) · [Recorded summary](../examples/width-v3-summary.json) · [Implementation](semantic/width_harness.py)
 
 **Hypothesis.** When two distant passages qualify each other, a wide builder may notice their relationship before losing a decisive detail. A small-window builder might recover that detail by asking to revisit the originals. Test where each mechanism helps by keeping the original material, reader and final space fixed.
 
 ## Revision 3
+
+**Completed with two failed edits.** Ten of the twelve accounts reached readers. Neither complete comparison favored wider access. The [results table](../HANDOFF.md#width-experiment) distinguishes failed edits from scored accounts. The plan and raw receipts remain in the original workspace.
 
 [Revision 2](../runs/width-harness-v2-20261218/REPORT.md) stopped on the first edit. Reasoning consumed 16,153 of 16,384 generated tokens, leaving only 231 for the response. No account reached a reader.
 
@@ -59,24 +61,18 @@ These cases share papers. The nine decisions include overlapping thresholds and 
 
 ## Autonomous supervision
 
-The detached user service is `tensoric-width-harness-v3-20261218.service`. SubQ Savant 1.4 reviews the corrected controls, the first two edits, all frozen accounts and the final results in separate metered sessions. It can stop admission, and the controller enforces the limits regardless of its advice. It receives operational counts and aggregate screens. It never writes prompts, changes scores or feeds evaluation information to a builder. The controller checks hashes, usage, settlements and visible IDs, saves partial outcomes and writes the report at each stage. Both controls must qualify and at least one of the first two edits must pass. The controller can record individual failures and continue with usable arms. There is no automatic restart or quality retry.
+The now-completed run used the detached user service `tensoric-width-harness-v3-20261218.service`. SubQ Savant 1.4 reviews the corrected controls, the first two edits, all frozen accounts and the final results in separate metered sessions. It can stop admission, and the controller enforces the limits regardless of its advice. It receives operational counts and aggregate screens. It never writes prompts, changes scores or feeds evaluation information to a builder. The controller checks hashes, usage, settlements and visible IDs, saves partial outcomes and writes the report at each stage. Both controls must qualify and at least one of the first two edits must pass. The controller can record individual failures and continue with usable arms. There is no automatic restart or quality retry.
 
-Revision 3 allows up to 28 new calls, including four supervisor decisions, twelve editors and up to twelve readers. The estimated maximum is $0.308352 at project rates. Reused calls incurred their costs in the earlier run. The host must remain awake. No Codex monitoring is needed.
+Revision 3 allows up to 28 new calls, including four supervisor decisions, twelve editors and up to twelve readers. The estimated maximum is $0.308352 at project rates. Reused calls incurred their costs in the earlier run. The service finished on 18 December 2026.
 
-From the project directory, read progress or request a stop before the next admission. An in-flight request can finish.
+From the original project directory, read the final status.
 
 ```sh
 cat runs/width-harness-v3-20261218/REPORT.md
 cat runs/width-harness-v3-20261218/status.json
 ```
 
-Only to stop the service, create its stop marker.
-
-```sh
-touch runs/width-harness-v3-20261218/STOP
-```
-
-Offline tests and replay after successful completion use the original local receipts.
+Full replay uses the original local receipts and token cache. The unit tests also run in a clean checkout.
 
 ```sh
 export PYTHONPATH=.:runs/overnight-libs TIKTOKEN_CACHE_DIR="$PWD/runs/overnight-token-cache"

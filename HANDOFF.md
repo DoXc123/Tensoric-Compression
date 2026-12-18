@@ -36,7 +36,7 @@ python3 -B savant_compressor.py --replay --dir examples/savant-replay
 python3 -B savant_compressor.py --replay --dir examples/savant-replay --prompt label-guidance --case relay --case orchard
 ```
 
-The [verification script](verify.sh) rebuilds the report, differential artifact and demo in a temporary directory, compares each byte for byte and runs the tests. The original suite had 440 tests. Eight new tests cover the demo and saved responses. Python 3.12.13 with the standard library runs 448 tests with eight optional skips. Python 3.14.4 with NumPy 2.4.6 runs all 448. For the latter environment use the following commands when package downloads are available.
+The [verification script](verify.sh) rebuilds the report, differential artifact and demo in a temporary directory, compares each byte for byte and runs the tests. The original suite had 440 tests. Nine new tests cover the demo, saved responses and width scores. Python 3.12.13 with the standard library runs 449 tests with eight optional skips. Python 3.14.4 with NumPy 2.4.6 runs all 449. For the latter environment use the following commands when package downloads are available.
 
 ```sh
 python3.14 -m venv .venv
@@ -48,9 +48,18 @@ For a guaranteed standard-library run use `python3 -B -S -m unittest discover -s
 
 ## Width experiment
 
-The [revision 3 protocol](competition/WIDTH-HARNESS.md) compares joint and split readings of ten papers at a fixed final budget. The public development run was in progress during packaging. The original and selected-passage controls passed 7/9 and 9/9 strict checks. Two editors had already returned invalid JSON (`CX-search` and `TY-notes`). There was no scored comparison at this checkpoint. The questions overlap and independent review of support and scope remains outstanding. Do not claim a wider-context advantage from the codec results.
+**The final run did not show a benefit from wider context.** Revision 3 finished at 02:16:37 UTC on 18 December with two invalid JSON edits. The offline replay reproduced the saved results. The [ten-paper protocol](competition/WIDTH-HARNESS.md) set a 4,096-token limit for each edited account. The same reader answered nine overlapping questions from each account. Reading the originals passed 7/9 strict checks. Selected source passages passed 9/9. Across ten usable compressed accounts the range was 1–5/9.
 
-On the original machine, inspect `runs/width-harness-v3-20261218/REPORT.md` and `status.json`. The detached service owns that run. It needs the original plan, parent receipts and source cache for replay. Leave existing stops and held calls intact. The [launch log](RESUME.md) records earlier runs and instructions for that environment.
+| Strict evidence checks out of nine | Joint read W | Split X | Split Y | Scheduled W minus mean of X and Y |
+|---|---:|---:|---:|---:|
+| Tensoric, notes | 3 | 4 | Failed | +1.0, incomplete |
+| Tensoric, reopened evidence | 2 | 3 | 3 | −1.0 |
+| Conventional, notes | 1 | 3 | 5 | −3.0 |
+| Conventional, reopened evidence | 3 | Failed | 3 | +1.5, incomplete |
+
+The planned calculation counts missing responses as zero. Both positive differences therefore include a failed split edit. The two complete rows favor split reading on this sample. Of four drafts with both editors available, reopening improved one and reduced three scores. Independent review of scope and support is pending. These results cannot establish a general winner.
+
+The [saved summary](examples/width-v3-summary.json) includes decision checks, editor sizes, failures, contrasts and usage. The portable suite recalculates totals and scheduled differences. Full replay also verifies frozen material and receipts on the original machine using the [replay command](competition/WIDTH-HARNESS.md#autonomous-supervision). The 26 new receipts account for 129,316 input and 152,560 generated tokens, an estimated $0.08850 at project rates. Earlier drafts and controls were reused. The [historical log](RESUME.md) records previous runs. Leave prior stops and held calls intact.
 
 ## Repository audit
 

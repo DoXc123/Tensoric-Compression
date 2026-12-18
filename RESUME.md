@@ -6,6 +6,10 @@
 
 ## Current status
 
+**18 December · Revision 3 finished at 02:16:37 UTC (03:16 Berlin).** Offline replay matched the [final summary](examples/width-v3-summary.json). Ten edited accounts reached readers. CX-search and TY-notes failed JSON parsing. The two complete width comparisons favored split reading in this small development screen. See the [handoff and limitations](HANDOFF.md#width-experiment). No rerun is required.
+
+## Launch checkpoint
+
 **18 December · Revision 3 launched at 01:44:29 UTC (02:44 Berlin).** SubQ Savant 1.4 approved qualification and the first editor started at 01:44:35 UTC. See the [supervisor report](runs/width-harness-v3-20261218/REPORT.md), [live status](runs/width-harness-v3-20261218/status.json) and [frozen plan](runs/width-harness-v3-20261218/plan.json). The detached service `tensoric-width-harness-v3-20261218.service` manages the public development run. Leave the host awake. The width question was still open at handoff.
 
 The [revised protocol](competition/WIDTH-HARNESS.md#revision-3) keeps ten drafts and two controls. All twelve editors receive 32,768 generated tokens including reasoning, with 4,096 visible tokens for each final account. The cost ceiling at project rates is $0.308352 for up to 28 new calls including supervision. A verified truncation is a failed response and receives no score. The offline suite ran 440 tests with eight skips and no failures.

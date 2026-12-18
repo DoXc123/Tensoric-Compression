@@ -1,4 +1,5 @@
 """Offline flow and admission checks for the SubQ-supervised trial."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -132,3 +133,21 @@ class HarnessTests(unittest.TestCase):
         del scores["TX-notes"]
         self.assertFalse(h.contrasts(scores)["T-notes"]["complete"])
         self.assertEqual(h.contrasts(scores)["T-notes"]["delta"],2)
+
+    def test_published_width_summary(self):
+        path = Path(__file__).resolve().parents[1] / "examples/width-v3-summary.json"
+        state = json.loads(path.read_bytes())
+        screens = state["screens"]
+        self.assertEqual(state["status"], "complete with failures")
+        self.assertEqual(h.contrasts(screens), state["contrasts"])
+        self.assertEqual(set(state["edits"]) | set(state["failures"]),
+                         {job[5:] for job in h.SCHEDULE if job.startswith("edit-")})
+        self.assertEqual(set(screens), set(state["edits"]) | {"originals", "passages"})
+        for name, result in screens.items():
+            decisions = result["decisions"]
+            self.assertEqual(len(decisions), 9, name)
+            verdicts = sum(row["verdict_matches"] for row in decisions.values())
+            strict = sum(row["passed_screen"] and
+                         (result["facts"] or key not in {"clinical-skills.base", "clinical-skills.twin"})
+                         for key, row in decisions.items())
+            self.assertEqual((verdicts, strict), (result["verdicts"], result["strict"]), name)

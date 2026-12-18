@@ -24,11 +24,11 @@ The second command prints `"no"`. The last command rebuilds the interactive repl
 
 Run `sh verify.sh` on Linux or WSL for the offline suite and byte comparisons. See the [handoff](HANDOFF.md) for the recorded Savant trials, optional dependencies and limits.
 
-## Current experiment · 18 December 2026
+## Context width results · 18 December 2026
 
 **Does a larger context window improve Tensoric Compression at a fixed output budget?** The [ten-paper harness](competition/WIDTH-HARNESS.md) compares joint reading with two narrower reading schedules. Each draft gets two editors. One can reopen original paragraphs selected by the builder.
 
-The first harness stopped at a reader validation error after five of twelve edited accounts passed. [Revision 2](competition/WIDTH-HARNESS.md#revision-2) corrected the numeric check. SubQ approved the controls, then the first editor exhausted its generation allowance. [Revision 3](RESUME.md#current-status) launched with 32,768 generated tokens per editor and a shared 4,096-token final account limit. The width question remains open. See the [audit](HANDOFF.md#width-experiment), [pre-run assessment](docs/STATUS-2026-12-18.md) and [research brief](docs/CONTEXT-WIDTH.md).
+**This run found no consistent benefit from wider context.** Ten of twelve edits were usable. The two complete comparisons favored split reading on the strict evidence screen. The two incomplete comparisons each lost one split edit to invalid JSON. The best edited account passed 5/9 checks, compared with 7/9 on originals and 9/9 on selected passages. The questions overlap and independent review is pending. See the [score table and limits](HANDOFF.md#width-experiment), [frozen summary](examples/width-v3-summary.json) and [research brief](docs/CONTEXT-WIDTH.md).
 
 ## Where to start
 
