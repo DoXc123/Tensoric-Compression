@@ -12,6 +12,7 @@ archived, so sessions start from the pipeline in `docs/VISION.md`.
 1. Owner reviews and approves `docs/VISION.md` and decision 0001 (both drafts).
 2. Write a `/visual-plan` for M1 + M2: a synthesized base in the codec, and the description-length meter (`docs/ROADMAP.md`).
 3. Then M3 (planted-concept corpus) and the M4 end-to-end slice.
+4. Codex design round: `docs/plans/codex-math-to-code.md` (math fold-in, offline WP1–WP7, questions in § 8).
 
 ## Owner questions
 - Your foundations list says five but names four. What is the fifth? Candidates are MDL (two-part
