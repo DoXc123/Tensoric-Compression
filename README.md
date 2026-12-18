@@ -2,7 +2,7 @@
 
 Tensoric stores a shared rule once and records the differences that matter to each source. A reader can answer questions from the compressed JSON alone. The working prototype takes structured study definitions, deadlines and amendments as input.
 
-**[Open the interactive demo](demo.html)** · [Handoff and audit](HANDOFF.md) · [Codec and format](docs/V0.2.md) · [Research hypothesis](HYPOTHESIS.md) · [Competition replay](competition/replay.html)
+**[Explore the ten-paper experiment](competition/experiments.html)** · [Try the structured codec](demo.html) · [Handoff and audit](HANDOFF.md) · [Codec and format](docs/V0.2.md) · [Research hypothesis](HYPOTHESIS.md) · [Competition replay](competition/replay.html)
 
 ## Try the compressor
 
@@ -25,6 +25,8 @@ The second command prints `"no"`. The last command rebuilds the interactive repl
 Run `sh verify.sh` on Linux or WSL for the offline suite and byte comparisons. See the [handoff](HANDOFF.md) for the recorded Savant trials, optional dependencies and limits.
 
 ## Context width results · 18 December 2026
+
+Open [the experiment showcase](competition/experiments.html) locally to compare the recorded answers, sources and drafts. Start with **A recovered rule** to see how paragraph P097 changed the answer. Then inspect **A misleading pass** to see the same restriction slip through automated grading.
 
 **Does a larger context window improve Tensoric Compression at a fixed output budget?** The [ten-paper harness](competition/WIDTH-HARNESS.md) compares joint reading with two narrower reading schedules. Each draft gets two editors. One can reopen original paragraphs selected by the builder.
 

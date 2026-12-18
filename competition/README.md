@@ -4,6 +4,8 @@
 
 ## Experiments
 
+[Open the scientific replay](experiments.html) locally. The self-contained page covers all 108 question responses, including both controls, and all 460 normalized source paragraphs. Each source links to the paper, authors and license. These are development results. The source alone does not establish that the account or the model answer interprets it correctly.
+
 | Study | Design and evidence |
 |---|---|
 | Scientific prose | [Width harness](WIDTH-HARNESS.md) · [Width experiment status](../HANDOFF.md#width-experiment) · [Reader comparison](SEMANTIC-DISCOVERY.md) · [Development questions](semantic/questions.v2.json) |

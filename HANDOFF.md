@@ -36,7 +36,7 @@ python3 -B savant_compressor.py --replay --dir examples/savant-replay
 python3 -B savant_compressor.py --replay --dir examples/savant-replay --prompt label-guidance --case relay --case orchard
 ```
 
-The [verification script](verify.sh) rebuilds the report, differential artifact and demo in a temporary directory, compares each byte for byte and runs the tests. The original suite had 440 tests. Nine new tests cover the demo, saved responses and width scores. Python 3.12.13 with the standard library runs 449 tests with eight optional skips. Python 3.14.4 with NumPy 2.4.6 runs all 449. For the latter environment use the following commands when package downloads are available.
+The [verification script](verify.sh) rebuilds the report, differential artifact and demo in a temporary directory, compares each byte for byte and runs the tests. The original suite had 440 tests. Ten new tests cover the demo, saved responses and width scores. Python 3.12.13 with the standard library runs 450 tests with eight optional skips. Python 3.14.4 with NumPy 2.4.6 runs all 450. For the latter environment use the following commands when package downloads are available.
 
 ```sh
 python3.14 -m venv .venv
@@ -47,6 +47,8 @@ PYTHON=.venv/bin/python sh verify.sh
 For a guaranteed standard-library run use `python3 -B -S -m unittest discover -s tests -b`. The separate token experiments use tiktoken 0.14.0. If installed, its optional checks may download tokenizer data on first use. Use an isolated environment or a warmed cache for offline work. The [CI workflow](.github/workflows/offline.yml) covers Python 3.12 and 3.14 when hosted on GitHub Actions.
 
 ## Width experiment
+
+Open [competition/experiments.html](competition/experiments.html) in a browser, or share its single-file copy `Tensoric-Experiments.html`. **Evidence trails** follows four decisions through the draft, search results, edited account and answer. **All 108 answers** includes the controls. Click any score and then any paragraph code to audit it. **Study design** covers the protocol, earlier failures and source credits.
 
 **The final run did not show a benefit from wider context.** Revision 3 finished at 02:16:37 UTC on 18 December with two invalid JSON edits. The offline replay reproduced the saved results. The [ten-paper protocol](competition/WIDTH-HARNESS.md) set a 4,096-token limit for each edited account. The same reader answered nine overlapping questions from each account. Reading the originals passed 7/9 strict checks. Selected source passages passed 9/9. Across ten usable compressed accounts the range was 1–5/9.
 
