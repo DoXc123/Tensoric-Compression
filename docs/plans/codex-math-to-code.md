@@ -29,9 +29,9 @@ As two claims we can falsify:
   base when it sees more at once. Better means a smaller total description length, a larger redundant
   share, more correct cross-document answers, and **no more false merges**.
 
-Open interpretation, for the owner: "small vs large models" can mean (B1) the same model with its window
-capped, or (B2) different models with different native windows. B1 isolates width. B2 confounds width
-with capability. The plan uses B1 as the main test and B2 as a secondary check.
+**Settled by the owner, 2026-12-18:** "small vs large" means **B1, the same model with its window
+capped**, which isolates width. B2 (different models with different native windows) mixes width with
+capability. It stays descriptive at most and is not part of Claim B.
 
 ## 2 · What we fold in from the owner's math notes
 The notes (pasted 2026-12-18) are an early source of `FOUNDATIONS.md` and `RELATED-WORK.md`. Jingle–jangle,
