@@ -2,7 +2,7 @@
 
 The next experiment measures which missing rules a reader can recover from cited passages under a fixed read budget. The offline pilot already recovers one omitted deadline using supplied scope labels. The archive trial will derive search cues from the documents and the frozen artifact, then measure whether the gain survives changes in source order. [Offline pilot](../archive/2026-12/ROADMAP-2026-12-18.md#build-and-test-retrieval)
 
-The staged development split contains 72 base studies, 24 scoped bulletins and 12 copies. The held-out split contains 288 base studies, 96 scoped bulletins and 48 copies. Every bulletin has a definition check that requires its source ID. [Archive workflow](../README.md#archive-authoring-and-compression-readiness)
+The staged development split contains 72 base studies, 24 scoped bulletins and 12 copies. The held-out split contains 288 base studies, 96 scoped bulletins and 48 copies. Every bulletin has a definition check that requires its source ID. [Archive workflow](EARLIER-WORK.md#archive-authoring-and-compression-readiness)
 
 Run the controlled development benchmark with the staged clauses, a cached authoring batch, or the full authored development corpus. The benchmark masks each amendment deadline and uses the clause pattern to verify its study, cohort and authority. The model was asked to keep those clauses verbatim. See the [checkpoint](../archive/2026-12/RESUME.md#17-december-continuation) for scores.
 

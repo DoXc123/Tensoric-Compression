@@ -23,6 +23,41 @@ The largest high-overlap workload fits the 3.2M budget only after Tensoric shari
 
 The high-overlap 8M case saves 31.1% against the plain archive. With the 32,000-token reserve, just 70,028 tokens remain under the local ceiling. Check provider usage and actual prompt overhead before claiming single-call feasibility on Savant. The low-overlap result is a useful failure case. The largest two profiles were regenerated and each complete JSONL file was independently tokenized to check the per-record sums.
 
+### Against standard compressors
+
+Measured on 19 December 2026 with [compressor_baselines.py](compressor_baselines.py) on the exported 8M files. The source and archive
+hashes match the saved preflight. Every compressed file was unpacked and compared. Sizes are bytes, with gzip 9, bzip2 9,
+Zstandard 19 with long-distance matching, and xz 9e. The last two use a 128 MiB window, larger than the input.
+
+| Shared fields | Form | Readable | gzip | bzip2 | zstd | xz |
+|---:|---|---:|---:|---:|---:|---:|
+| 43/48 | Source | 15,890,567 | 3,786,524 | 3,795,446 | 2,210,512 | 2,089,996 |
+| 43/48 | Plain | 8,313,373 | 2,430,111 | 2,407,733 | 2,093,349 | 1,890,740 |
+| 43/48 | Tensoric | 5,936,400 | 2,311,136 | **1,814,786** | 2,043,921 | 1,859,816 |
+| 12/48 | Source | 15,885,680 | 5,100,350 | 4,157,520 | 2,958,390 | 2,864,296 |
+| 12/48 | Plain | 8,309,922 | 3,154,359 | 2,640,176 | 2,856,740 | 2,618,920 |
+| 12/48 | Tensoric | 8,309,925 | 3,154,363 | 2,640,109 | 2,856,684 | 2,618,696 |
+
+With high overlap, the smallest Tensoric file is 13.2% below the smallest compressed source and 4.0% below the smallest plain file.
+With low overlap it ties with plain. Plain and Tensoric both know the record schema, which the general compressors have to infer.
+
+### Read live
+
+On 17 December 2026 Savant 1.4 answered six questions per cell on the 8M history with 43 of 48 fields shared. One attempt each.
+[Saved results](../examples/scale-8m-results.json)
+
+| Reader gets | Requests | Right | Provider input tokens | Assumed cost | Summed time |
+|---|---:|---:|---:|---:|---:|
+| Tensoric archive | 1 | 5/6 | 3,117,462 | $0.32 | 252 s |
+| Raw, 1M cap | 9 | 6/6 | 8,118,313 | $0.84 | 1,218 s |
+| Raw, 512K cap | 17 | 6/6 | 8,122,689 | $0.84 | 1,184 s |
+| Raw, 256K cap | 36 | 6/6 | 8,133,082 | $0.88 | 2,899 s |
+| Lookup by service ID | 1 | 6/6 | 1,190 | $0.001 | 42 s |
+
+The raw reads at 128K, 2M and 3.2M failed. The plain archive was too large to send. The one Tensoric miss was an inherited value.
+
+### Planned calls
+
 | Raw tokens | 128K calls | 256K | 512K | 1M | 2M | 3.2M |
 |---:|---:|---:|---:|---:|---:|---:|
 | 300,312 | 4 | 2 | 1 | 1 | 1 | 1 |

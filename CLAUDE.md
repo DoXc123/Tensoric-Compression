@@ -16,6 +16,7 @@ Shape: research codebase (Python standard library, offline tests, metered model 
 | docs/FOUNDATIONS.md | the math (entropy, transport, tensors, objective) | touching the codec or its theory |
 | docs/decisions/INDEX.md | rulings | before reopening a settled question |
 | docs/KNOWN-ISSUES.md | live warnings and experiment traps | before debugging or rerunning an experiment |
+| docs/CODEBASE.md, codebase/ | the contest entry: engine v0.5 on real code, results and limits | working on the codebase trial |
 | competition/ | the paused width and prose experiment track | only when reviving it |
 | archive/ | history, old handoffs and status reports | grep only, when unsure, never at start |
 

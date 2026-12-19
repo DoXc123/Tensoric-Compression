@@ -6,6 +6,10 @@ owner-approved:
 <!-- DRAFT, assembled on 2026-12-18 from the owner's own design notes (pasted in session) and
 HYPOTHESIS.md. Owner only: edit, then set owner-approved to the date. Nothing here is new content. -->
 
+## The goal
+Show that a model which can see more at once finds more of the meaning that connects a very large collection, and that
+this deeper understanding makes better compression possible. The more a model understands, the less has to be written down.
+
 ## In one sentence
 LLMs discover the conceptual connections across very long contexts, and Tensoric Compression turns them
 into a compact form: a shared base written once, local differences, exceptions and uncertainty. This
@@ -50,4 +54,6 @@ distinctions per token than the same pipeline with narrower windows, conventiona
 strong retrieval at matched cost. Report false merges, cost and uncertainty with it.
 
 ## Current horizon
-<owner writes: the next big milestone and why it's next>
+Show both links of that chain on one real collection: a larger context finds more semantic and conceptual connections,
+and those connections make the compressed form smaller or more faithful. It comes next because each half has only been
+tried alone so far: exact compression at 8M synthetic tokens, and model-found structure on a 2.6M-token codebase.

@@ -28,6 +28,12 @@ Symptom: the "Tensoric" and "conventional" builders differ by one prompt paragra
 free prose, with no base, no deltas and no codec. Results there say nothing about base + delta.
 See decision 0001 and `docs/system/OVERVIEW.md`.
 
+### KI-007 · The engine drops findings that use dotted names  (since 2026-12-18)
+Symptom: Savant's full read wrote `ast.dump`, and `engine.accept` knows only `ast:dump`. Every finding of the full arm was
+dropped in both live runs, so its scores don't measure the method. The other sizes lost a few. Where: `engine.py`,
+`codebase/trial.py`. Workaround: `codebase/combined.py` `prepare()` repairs names that match exactly one record, for every size.
+The reader answers still need a new paid call.
+
 ### KI-006 · Historical links into runs/ and the archive  (since 2026-12-18)
 Symptom: many docs link to `runs/...`, which exists only on the original machine. Links to the old
 HANDOFF, RESUME, STATUS and ROADMAP now point into `archive/2026-12/`. Files inside the archive keep

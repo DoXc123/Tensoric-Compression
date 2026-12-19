@@ -1,38 +1,39 @@
 # STATE — Tensoric Compression
 <!-- cap 80 lines. /handoff rewrites this file; history → archive/. Git facts are derived, never typed. -->
-**Updated:** 2026-12-18 · thin-slice-live
+**Updated:** 2026-12-19 · thin-slice-live
 
 ## Now
-**A live Savant run is in flight**, started 2026-12-18 at 20:59 Berlin: Tensoric on a codebase at 200K, 1M and full
-context, one run, high reasoning, no spending cap (owner's rulings). Read [CODEBASE](docs/CODEBASE.md) first. There are
-no results until `runs/codebase/main/report.json` exists.
-
-This is the contest entry for Best Coding Application. It closes 2026-12-19, 08:59 Berlin. Jingle Jangle and
-Divergence-Eye are separate entries with their own sessions, and they share the Savant key.
+**The repo is being prepared as the contest entry for Best Coding Application** (closes 2026-12-19, 08:59 Berlin). Jingle
+Jangle and Divergence-Eye are separate entries with their own sessions, and they share the Savant key.
+- **Owner's framing, 2026-12-19:** we pursue the idea and say openly that the time wasn't enough to test it fully.
+  The 8M compression is the headline and the reason for the idea: can a 4M-window model plus compression handle huge collections
+  better than known methods? The challenge is separating **conceptual** from **deterministic** information.
+  The [README](README.md) follows that, with use cases labelled as goals. The old README is now [EARLIER-WORK](docs/EARLIER-WORK.md).
+- **8M result** re-created on 2026-12-19 with matching hashes, plus new compressor baselines →
+  [scale experiment](competition/CONTEXT-SWEEP.md#against-standard-compressors). Structure was supplied, data synthetic.
+- **Two complete live runs** of the [codebase trial](docs/CODEBASE.md#results). Right of 52, run 1 / run 2: BM25 41 / 45,
+  200K 23 / 38, 1M 30 / 23, full 25 / 21. No claim about context size is supported.
+- **The full arm was never measured.** It writes `ast.dump`, the engine accepts only `ast:dump`, and all findings were dropped
+  in both runs (KI-007). An offline repair recovers the findings, not the reader's answers.
+- Run 2 (`runs/codebase/artifact-r1`) finished 02:13 with its `memory` call held. The capped run `matched-r1` is incomplete.
+- Follow-ups: [COMBINED](docs/COMBINED.md) (live readers, no gain over expanded BM25) and [v0.6](docs/V0.6.md) (offline).
 
 ## Next
-1. When the run ends, read `runs/codebase/main/report.json` and compare the three sizes: findings across 200K windows,
-   questions right, tokens written, and whether any build has a held read. Say what one run cannot show
-   → [CODEBASE](docs/CODEBASE.md)
-   - Caveat to report: windows are sized by bytes, so read `r1-200k-5` (character tables) had 301,364 input tokens and
-     `r1-1m-1` had 1,046,431. Check every read's real size in `runs/codebase/main/ledger.jsonl`.
-2. Write the contest README so that it leads with that result, then prepare the public repo → [README](README.md)
-3. Decide with the owner whether to add repeats. Six are needed for the pass mark. Size windows by real tokens first
-   → M7 in the [roadmap](docs/ROADMAP.md)
+0. Join the halves (M9): model-found structure on a real collection larger than the window, exact values stored by code.
+1. Repair names in the engine for every size, then ask the full arm's questions again (one paid read, needs the owner's go).
+2. Six paired repeats with shuffled order, scored per artifact token → [matched design](docs/plans/width-matched-design.md).
+   Check real read sizes in the ledgers: windows are cut by bytes, so `r1-200k-5` had 301,364 input tokens.
+3. Fresh question families about links between distant files, separate from the discovery set.
 
 ## Owner questions
-- May the engine, the codebase trial and the earlier v0.3 work be committed? Most of it is untracked → `git status`
 - Your foundations list says five but names four. What is the fifth? Candidates are MDL (two-part codes) and sheaf
   theory → `docs/VISION.md` § Mathematical foundations
 - Which open-weight model on the RTX desktop should provide token probabilities for M2? → [roadmap](docs/ROADMAP.md)
-- Register this repo in `~/projects/workspace/repos.json`, and add a remote? The contest needs a public repo.
+- Register this repo in `~/projects/workspace/repos.json`?
 - Move the root `.py` files into a package in one later refactor, or leave them flat?
 
 ## Live branches / WIP
-- `thin-slice-live` — engine v0.5 and the codebase trial, largely uncommitted · no remote (run `git status`)
-- The live run — check it with `pgrep -af "codebase.trial run"` and `cat runs/codebase/main/ledger.jsonl`. If it stopped
-  before `report.json` exists, run `python3 -B -m codebase.trial run --live --beside` again. Finished reads are reused
-  from disk and not paid for twice. Don't edit `codebase/` or the engine before it ends, or the saved reads may not match.
+- `thin-slice-live` — engine v0.5, the codebase trial and the contest README · landed on `main` for the public repo (MIT)
 - The thin-slice seed campaign is paused at the owner's request by `runs/thin-slice/night/STOP`. Never remove it.
 - `steer-back-carriers` — carriers, archive moves and the roadmap · contained in `thin-slice-live`
 

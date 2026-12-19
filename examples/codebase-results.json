@@ -1,0 +1,258 @@
+{
+ "note": "Two live runs of codebase/trial.py with Savant 1.4. 'right' has one digit per question q01..q52. Exploratory: the same setup varies this much between runs.",
+ "questions": 52,
+ "runs": {
+  "run1": {
+   "local_folder": "runs/codebase/main",
+   "finished": "2026-12-18T20:46:34Z",
+   "calls_ok": 28,
+   "usd_at_assumed_rates": 1.422,
+   "right": {
+    "bm25": "0000011110111111111111011111111111111011011011101111",
+    "linked": "0000010010000001111000101010010010011111001111111111",
+    "memory": "0000000000000101011000001010000010011001001011110111",
+    "outline": "0000000111000001111000001010010010000011001111101111",
+    "r1-1m": "0000110000001011111010011111110111000011011011101111",
+    "r1-200k": "0000000001000001111001101010010010010011001011111111",
+    "r1-full": "0000010101000001111010001010010110010011001011111111"
+   },
+   "written_tokens": {
+    "200k": 458798,
+    "1m": 150742,
+    "full": 29436
+   },
+   "artifact_bytes": {
+    "200k": 710837,
+    "1m": 615667,
+    "full": 564253
+   },
+   "plain_records_bytes": 653288,
+   "findings_as_run": {
+    "200k": {
+     "shared": {
+      "claimed": 1732,
+      "confirmed": 31,
+      "across": 4
+     },
+     "distinct": {
+      "claimed": 130,
+      "confirmed": 68,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 105,
+      "across": 2
+     }
+    },
+    "1m": {
+     "shared": {
+      "claimed": 394,
+      "confirmed": 7,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 82,
+      "confirmed": 46,
+      "across": 1
+     },
+     "exceptions": {
+      "confirmed": 22,
+      "across": 0
+     }
+    },
+    "full": {
+     "shared": {
+      "claimed": 0,
+      "confirmed": 0,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 0,
+      "confirmed": 0,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 0,
+      "across": 0
+     }
+    }
+   },
+   "findings_names_repaired": {
+    "200k": {
+     "shared": {
+      "claimed": 1771,
+      "confirmed": 31,
+      "across": 4
+     },
+     "distinct": {
+      "claimed": 144,
+      "confirmed": 72,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 105,
+      "across": 2
+     }
+    },
+    "1m": {
+     "shared": {
+      "claimed": 394,
+      "confirmed": 7,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 82,
+      "confirmed": 46,
+      "across": 1
+     },
+     "exceptions": {
+      "confirmed": 22,
+      "across": 0
+     }
+    },
+    "full": {
+     "shared": {
+      "claimed": 58,
+      "confirmed": 1,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 20,
+      "confirmed": 12,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 1,
+      "across": 0
+     }
+    }
+   }
+  },
+  "run2": {
+   "local_folder": "runs/codebase/artifact-r1",
+   "finished": "2026-12-19T01:13:11Z",
+   "calls_ok": 27,
+   "usd_at_assumed_rates": 1.316,
+   "right": {
+    "bm25": "1011111110111111111111011111111111111011011011101111",
+    "linked": "1010000001000011111010011111111110000011001011100111",
+    "memory": null,
+    "outline": "0000010111000001111010001010010110000011001111101111",
+    "r1-1m": "0000000100000001111001001010010110000011011011111111",
+    "r1-200k": "1010110011010101111001111111111011010111001111111111",
+    "r1-full": "0000000001000001111010001010010010000011001111110111"
+   },
+   "written_tokens": {
+    "200k": 394084,
+    "1m": 113263,
+    "full": 16455
+   },
+   "artifact_bytes": {
+    "200k": 717708,
+    "1m": 613709,
+    "full": 564253
+   },
+   "plain_records_bytes": 653288,
+   "findings_as_run": {
+    "200k": {
+     "shared": {
+      "claimed": 1725,
+      "confirmed": 15,
+      "across": 2
+     },
+     "distinct": {
+      "claimed": 172,
+      "confirmed": 76,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 46,
+      "across": 0
+     }
+    },
+    "1m": {
+     "shared": {
+      "claimed": 472,
+      "confirmed": 3,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 79,
+      "confirmed": 32,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 5,
+      "across": 0
+     }
+    },
+    "full": {
+     "shared": {
+      "claimed": 0,
+      "confirmed": 0,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 0,
+      "confirmed": 0,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 0,
+      "across": 0
+     }
+    }
+   },
+   "findings_names_repaired": {
+    "200k": {
+     "shared": {
+      "claimed": 1725,
+      "confirmed": 15,
+      "across": 2
+     },
+     "distinct": {
+      "claimed": 174,
+      "confirmed": 78,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 46,
+      "across": 0
+     }
+    },
+    "1m": {
+     "shared": {
+      "claimed": 472,
+      "confirmed": 3,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 79,
+      "confirmed": 32,
+      "across": 0
+     },
+     "exceptions": {
+      "confirmed": 5,
+      "across": 0
+     }
+    },
+    "full": {
+     "shared": {
+      "claimed": 3,
+      "confirmed": 2,
+      "across": 0
+     },
+     "distinct": {
+      "claimed": 7,
+      "confirmed": 5,
+      "across": 3
+     },
+     "exceptions": {
+      "confirmed": 0,
+      "across": 0
+     }
+    }
+   }
+  }
+ }
+}

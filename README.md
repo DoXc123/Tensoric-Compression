@@ -1,170 +1,181 @@
 # Tensoric Compression
 
-Tensoric stores a shared rule once and records the differences that matter to each source. A reader can answer questions from the compressed JSON alone. The working prototype takes structured study definitions, deadlines and amendments as input.
+**Can a model with a 4-million-token window, combined with the right compression, work with a collection far larger than its
+window, and do it better than known methods?** That question started this project.
 
-> **Course correction, 18 December 2026.** Tensoric Compression means an LLM-written shared base plus per-source deltas ([decision 0001](docs/decisions/0001-tensoric-is-llm-base-plus-deltas.md)). Start from the [vision](docs/VISION.md), [current state](STATE.md), [roadmap](docs/ROADMAP.md) and [what is built](docs/system/OVERVIEW.md). The width experiment below is paused and did not test base + deltas.
+**The vision:** a model that can see more at once should find more of the meaning that connects a very large collection, and that
+understanding should make better compression possible. The more a model understands, the less has to be written down.
 
-**[Explore the ten-paper experiment](competition/experiments.html)** · [Try the structured codec](demo.html) · [Handoff and audit](archive/2026-12/HANDOFF.md) · [Codec and format](docs/V0.2.md) · [Research hypothesis](HYPOTHESIS.md) · [Competition replay](competition/replay.html)
+Our first step: a synthetic history of **8 million tokens, stored in 3.1 million with every byte recoverable,** and read by
+Savant 1.4 in a single request. A simpler exact format, which only leaves out unchanged values, needed 4.5 million: too many
+for the window.
 
-## Try the compressor
+Built for the SubQ ContextMax contest, Best Coding Application.
 
-Open `demo.html` locally in a browser. It works offline as a single file. At hour 24, study A accepts a return and D rejects it. Choose **Drop D’s exception** to see how saving 15 more bytes changes the answer and breaks 24 checks. Choose **Differential** to restore the distinction. Select any study for the original wording and stored rule.
+> ### Status: a promising idea, not yet fully tested
+> We ran out of time, and would rather say so than oversell it. Compression has to handle two kinds of information. We
+> measured one at 8 million tokens, where code was told which records were related. The other, where the model must find the
+> relationships itself, runs on a real 2.6M-token codebase but hasn't been tested enough to judge. **We haven't
+> yet combined the two, or shown an advantage over other methods on a real, huge collection.** We want to keep going.
 
-[![Tensoric showing the difference between study A and study D at hour 24](docs/demo.png)](demo.html)
+## The challenge: two kinds of information
 
-**For a live demonstration**, run `python3 -B demo.py --serve` from the project root with Python 3.12+. Open the printed local URL. Enter any whole return and notification hours from 0 to 999999, or leave a field blank for missing data. Select **Compress and read**. Python rebuilds the artifacts and queries the closed reader. Press Ctrl+C in the terminal to stop.
+| | Deterministic | Conceptual |
+|---|---|---|
+| **What it is** | Values, limits, defaults, results. One wrong digit makes it false | What things mean, which ones are really the same, and where they only look alike |
+| **Example** | "the limit for service 18,873 is 103 ms" | "these four functions all pick a middle value, but differ on even-length lists" |
+| **How it's compressed** | By code, exactly. The model never rewrites a value | By the model, which sees far enough to connect distant parts |
+| **How it's checked** | Decode it and compare every byte | Run the claim, look for counterexamples, keep the exceptions |
+| **How far we got** | 8M tokens, synthetic | 2.6M tokens, real code, two runs |
 
-You can also run the encoder and reader directly. Neither mode needs packages or an API key.
+Summaries blur the first kind. Zip-style compressors miss the second, and a model can't read their output without unpacking
+it. Tensoric Compression stores both as **a shared base written once, plus what each source changes**, so a model can read
+the compressed form directly.
+
+## What this could open up
+
+Very large collections are often thousands of near-copies in which one small exception matters. That pattern is everywhere. If
+the idea holds up on real data, a model could keep a whole collection in view instead of searching it piece by piece:
+
+| Where | What is shared | The exception you can't afford to lose |
+|---|---|---|
+| **Huge codebases** | the same logic under different names, in many repositories | the one copy that handles an edge case differently |
+| **Contracts and policies** | standard clauses across thousands of agreements | the customer whose deadline is 48 hours, not 72 |
+| **Laws and standards** | the same rule across countries and editions | the amendment that changed one threshold |
+| **Medical and scientific literature** | hundreds of studies of one effect | the same term measured differently, or the group it fails for |
+| **Server and device fleets** | near-identical settings on thousands of machines | the one machine with a different limit |
+| **Long-running AI agents** | months of instructions, decisions and handoffs | the later correction that overrides an early instruction |
+| **Company knowledge** | the same process described by many teams | the two teams that use one word for different things |
+| **Technical documentation** | manuals for many versions and variants | the part number that changed in one version |
+
+Three things would become possible:
+- **Questions about the whole collection,** such as "which of these 10,000 contracts break the pattern, and how?" Search finds
+  passages that resemble a question. It struggles to show what is missing or different everywhere.
+- **Compress once, ask many times.** The shared base is built before anyone knows the questions, then reused.
+- **Windows that go further.** Any gain in compression multiplies with every future increase in context size.
+
+These are goals, not results. So far we have tested synthetic service rules and one real codebase.
+
+## Deterministic information: 8 million tokens in one request
+
+The history holds 75,492 different sets of rules for 37,746 services. Neighbouring services share 43 of 48 values, and each
+rule sits about 4 million tokens away from its amendment.
+
+| Form | Tokens | Fits a 4M window | Savant's answers |
+|---|---:|---|---|
+| Raw history | 8,000,152 | no | 6 of 6, in 9 requests of up to 1M |
+| Exact values plus edits | 4,494,573 | no | couldn't be sent |
+| **Tensoric: shared rules plus edits** | **3,097,972** | **yes** | **5 of 6, in one request** |
+
+The single request cost about $0.32 and took 4 minutes. The 9 raw requests cost about $0.84 and took 20 minutes in total. At
+this ratio, a 4M window would hold roughly 10 million raw tokens.
+
+**Against standard compressors,** in bytes:
+
+| Form | Bytes | A model can read it directly |
+|---|---:|---|
+| Raw history | 15,890,567 | yes, if it fits |
+| Raw history, zstd | 2,210,512 | no |
+| Raw history, xz (best of four on the raw history) | 2,089,996 | no |
+| **Tensoric** | **5,936,400** | **yes** |
+| **Tensoric, then bzip2** | **1,814,786** | no |
+
+Storing the shared structure first made the final file 13% smaller than the best standard compressor managed on the raw
+history. The simpler exact format gets part of the way: with xz it takes 1,890,740 bytes, so Tensoric's own share is 4%.
+
+**The limits matter as much as the result:**
+- The data is synthetic, and our code was told which records to compare. No model discovered that structure.
+- It depends on overlap. When neighbours share only 12 of 48 values, Tensoric saves nothing (4,494,361 tokens against 4,494,360).
+- The one wrong answer was a value that Savant had to look up through the shared rule. Exact storage doesn't guarantee exact reading.
+- If you already know which record you need, a lookup by ID is far cheaper: 6 of 6 with 1,190 tokens.
+
+Details: [scale experiment](competition/CONTEXT-SWEEP.md) · [all the numbers](examples/scale-8m-results.json)
+
+## Conceptual information: can the model find the structure itself?
+
+On real data nobody supplies the relationships. We gave Savant a copy of Python's standard library, 526 files, with 17
+small edits hidden in it.
+
+1. **Code copies the facts** of 5,683 public functions. The model never writes them.
+2. **Savant writes the base:** which functions share behaviour, how their arguments line up, and which pairs to compare.
+3. **A sandbox runs every proposed call** and tries boundary inputs to break apparent matches.
+4. **The engine stores the base and the differences.** A fresh reader then answers questions from that file alone.
+
+**One real finding.** Savant grouped four functions as "choose a middle value from ordered numeric data":
+
+| Input | Shared result | `median` | `median_low` | `median_high` | `median_grouped` |
+|---|---|---|---|---|---|
+| `[1, 3, 5]` | `3` | same | same | same | `3.0` |
+| `[1, 3, 5, 7]` | `4.0` | same | **`3`** | **`5`** | same |
+| `[1, 2, 2, 3, 3, 3, 4]` | `3` | same | same | same | **`2.33…`** |
+
+The last cell is one of the hidden edits. The public library returns `2.67…`, so a reader relying on memory would get it
+wrong. The stored difference keeps it.
+
+**Does reading more at once help? We can't say yet.** Correct answers out of 52, in two runs of the same setup:
+
+| Reader gets | Run 1 | Run 2 |
+|---|---:|---:|
+| Keyword search (BM25) over the source | **41** | **45** |
+| Tensoric, 200K windows | 23 | 38 |
+| Tensoric, 1M windows | 30 | 23 |
+| Tensoric, whole library at once † | 25 | 21 |
+| Tensoric from a code outline only | 26 | 28 |
+| The outline, no model | 22 | 25 |
+| Nothing (memory) | 18 | call didn't finish |
+
+† This row doesn't measure the idea. The model wrote `ast.dump` where our engine expects `ast:dump`, so all its findings were
+dropped before the reader saw them.
+
+- The same setup moved from 23 to 38 between runs. Our own pass mark, set beforehand, needs six runs. We have two.
+- Keyword search won both runs. It does get to pick its passages after seeing the question.
+- The model's findings don't make this file smaller yet. Most of it is copied facts, and counting repeats finds nearly
+  all of that saving.
+
+Method, findings and every limit: [the codebase trial](docs/CODEBASE.md) · [all the numbers](examples/codebase-results.json)
+
+## What we would do next
+
+1. **Join the two halves.** Let the model find the shared structure in a real collection larger than its window, and let code
+   store the exact values. This is the real test of the idea.
+2. **Fix the name mismatch** and measure the whole-library read properly.
+3. **Run six or more paired repeats** with new file orders, compared at equal file size ([design](docs/plans/width-matched-design.md)).
+4. **Go past 30 million tokens,** by compressing in parts and checking that the parts agree.
+5. **Compare with strong alternatives** at the same cost: search, summaries and exact storage.
+
+## Try it
+
+You need Python 3.12 or newer on Linux or WSL. Nothing here needs a package, an API key or a network connection.
 
 ```sh
-python3 -B integrated.py --out runs/demo
-python3 -B integrated.py --read runs/demo/differential.json --question '{"type":"episode","id":"D","cohort":"regular","hour":24,"notice":0,"goal":true}'
-python3 -B demo.py
+sh verify.sh                                                  # every offline check, under a minute
+python3 -B -m unittest tests.test_context_scale               # exact recovery, and the saved 8M measurements
+python3 -B -m unittest tests.test_engine tests.test_codebase  # the engine behind the codebase trial
+python3 -B demo.py --serve                                    # interactive demo
 ```
 
-The second command prints `"no"`. The last command rebuilds the interactive replay from the Python codec. The [six-study fixture](examples/integrated.json) yields **467 bytes and 1,635/1,635 correct answers** with differential encoding, compared with 499 bytes for exact deduplication and 524 for full rules. The shared layout also achieves 467 bytes. These counts exclude source prose and code. Recovering arbitrary prose or discovering new relationships from it remains a research question.
+You can also download [demo.html](demo.html) and open it in a browser. It shows the idea on six invented studies: drop one
+15-byte exception and 24 answers break.
 
-Run `sh verify.sh` on Linux or WSL for the offline suite and byte comparisons. See the [handoff](archive/2026-12/HANDOFF.md) for the recorded Savant trials, optional dependencies and limits.
+[![The demo: six studies, one of which rejects a return at hour 24](docs/demo.png)](demo.html)
 
-## Context width results · 18 December 2026
+To rebuild the full 8M history, see [Offline preflight](competition/CONTEXT-SWEEP.md#offline-preflight) (needs `tiktoken`). To
+repeat the live trial, see [Run it](docs/CODEBASE.md#run-it) (needs a Savant key and Python 3.14.4's library files). Raw model
+replies stay on the original machine, so links into `runs/` don't work in a fresh copy.
 
-Open [the experiment showcase](competition/experiments.html) locally to compare the recorded answers, sources and drafts. Start with **A recovered rule** to see how paragraph P097 changed the answer. Then inspect **A misleading pass** to see the same restriction slip through automated grading.
+## Find your way around
 
-**Does a larger context window improve Tensoric Compression at a fixed output budget?** The [ten-paper harness](competition/WIDTH-HARNESS.md) compares joint reading with two narrower reading schedules. Each draft gets two editors. One can reopen original paragraphs selected by the builder.
-
-**This run found no consistent benefit from wider context.** Ten of twelve edits were usable. The two complete comparisons favored split reading on the strict evidence screen. The two incomplete comparisons each lost one split edit to invalid JSON. The best edited account passed 5/9 checks, compared with 7/9 on originals and 9/9 on selected passages. The questions overlap and independent review is pending. See the [score table and limits](archive/2026-12/HANDOFF.md#width-experiment), [frozen summary](examples/width-v3-summary.json) and [research brief](docs/CONTEXT-WIDTH.md).
-
-## Where to start
-
-| Goal | Entry point |
+| Read | For |
 |---|---|
-| Try a small example | [One episode](#start-with-one-episode) and [offline commands](#reproduce-stage-0) |
-| Inspect the compressor | [Codec](compressor.py), [integrated example](integrated.py) and [protocol](docs/PROTOCOL.md) |
-| Follow the scientific study | [Width and evidence experiment](competition/WIDTH-HARNESS.md), [reader pilot](competition/SEMANTIC-DISCOVERY.md) and [decision rules](competition/DECISION-EXPERIMENTS.md) |
-| Explore the competition work | [Experiment index](competition/README.md), [supervisor](supervisor/experiment/INTEGRATION.md) and [project history proposal](competition/REPOSITORY-COMPRESSION.md) |
-| Explore the theory | [Foundations](docs/FOUNDATIONS.md), [related work](docs/RELATED-WORK.md) and [roadmap](docs/ROADMAP.md) |
+| [docs/VISION.md](docs/VISION.md) | the full idea and what would count as success |
+| [competition/CONTEXT-SWEEP.md](competition/CONTEXT-SWEEP.md) | the 8M experiment |
+| [docs/CODEBASE.md](docs/CODEBASE.md) | the codebase experiment |
+| [docs/V0.6.md](docs/V0.6.md), [docs/COMBINED.md](docs/COMBINED.md) | follow-ups on retrieval and fresh readers |
+| [docs/system/OVERVIEW.md](docs/system/OVERVIEW.md) | which code does what, and what is only theory |
+| [docs/FOUNDATIONS.md](docs/FOUNDATIONS.md) | the mathematics behind it |
+| [docs/ROADMAP.md](docs/ROADMAP.md), [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md) | what is open, and known traps |
+| [docs/EARLIER-WORK.md](docs/EARLIER-WORK.md), [competition/](competition/) | earlier codecs and the paused study on research papers |
 
-Run commands from the repository root. The small examples use Python 3.12+ and the standard library. See the [research review](docs/RESEARCH-REVIEW.md) and [historical checkpoints](archive/2026-12/RESUME.md) for earlier work. The [examples](examples/) directory contains portable fixtures. Local reports, receipts and token caches live under `runs/`, which Git ignores. Replays that use those files require the corresponding local run.
+## License
 
-## Start with one episode
-
-Someone returns to a task after 48 hours and keeps their original goal. Three invented studies describe the same episode.
-
-| Study | Local term | What the study measures | Result |
-|---|---|---|---|
-| A | commitment | Returned within 24 hours | No |
-| B | resumption | Returned within seven days | Yes |
-| C | commitment | Retained the original goal | Yes |
-
-A keyword match would group A and C. A comparison of observation windows links A and B. The direction matters. A positive in A implies a positive in B under the same conditions. The reverse fails on this episode. C measures a separate property.
-
-**Overlapping Perspectives** brings the same episode into view by term, observation, time window and source. **Differential Context Compression** encodes repeated observations once and keeps the differences. Before accepting a proposed equivalence, search for an episode that would change the answer. Preserve its evidence.
-
-## Reproduce Stage 0
-
-```sh
-python3 -B tensoric.py
-python3 -B relational.py
-python3 -B -m unittest discover -s tests -p 'test_tensoric.py' -v
-```
-
-[Three invented study instructions](examples/frames.json) and [four manually labeled relationships](examples/relations.json) illustrate the data contract. The tests check quote locations and witness outcomes. The encoder receives the field definitions directly. It does not infer them from prose.
-
-### What the experiment found
-
-Each row below represents 256 episodes × 6 binary observations. Every encoder reconstructed all 1,536 cells exactly. Lengths count logical payload bits under a shared six-field schema.
-
-| Sample | Independent columns | Match labels | Match observation families | Try every prior column |
-|---|---:|---:|---:|---:|
-| Shared observations | 1,558 | 1,558 | 858 | 858 |
-| Independent random bits | 1,558 | 1,558 | 1,558 | 1,558 |
-| Confounded sample | 1,558 | 1,314 | 858 | 614 |
-
-The 858-bit encoding saves 44.9% of the shared sample. Omitting its corrections still gives **99.74% cell accuracy and 0/4 late returns**. Inspect rows 38, 39, 103 and 143. This is why the benchmark scores exceptions separately.
-
-The unrestricted encoder ties or beats the guided encoder on these data. In the confounded sample, returning early happens to coincide with keeping the goal. Reusing the bits is safe for these rows. Declaring the definitions equivalent would make a false prediction on a new episode. A short encoding alone cannot validate a scientific interpretation.
-
-These are deliberately constructed examples. Sizes exclude shared instructions, model weights, source text and code. No text compression ratio, scientific validity or advantage from a larger context window follows from this result.
-
-## Phase 1B · Distinctions under a fixed token budget
-
-The [96-cell synthetic trial](docs/PHASE-1B.md) measured how many regular and pilot deadlines survived when the artifact had to fit in half the tokens of dictionary-coded exact deduplication. Sharing regular rules and keeping complete pilot changes preserved 78.04% of visit groups. Exact regular rules with the same pilot encoding preserved 69.90%. Most of the gain came from studies with high overlap. The trial uses local `o200k_base` counts and a deterministic reader.
-
-## Large context and storage comparisons
-
-The [scale trial](docs/LARGE-CONTEXT.md) compares raw text, Tensoric rules and ordinary lossless compression. It includes the measured Savant prompts, accuracy, failed requests and offline replay commands.
-
-## v0.2 · First integrated mathematical compressor
-
-[Experiment and results](docs/V0.2.md) · [Source case](examples/integrated.json) · [467-byte artifact](examples/differential.json) · [Reproducible counts](examples/integrated-results.json)
-
-Six invented studies share rules while keeping their own terminology, clocks, exceptions and source IDs. The differential representation recovered **1,635/1,635** development answers in **467 bytes**. Full rules used 524 bytes and exact deduplication used 499. Dropping one boundary edit made every hour-24 answer for D wrong.
-
-Run the integrated example offline.
-
-```sh
-python3 -B integrated.py --out runs/v02
-python3 -B integrated.py --read examples/differential.json --question '{"type":"definition","id":"B","cohort":"pilot"}'
-python3 -B -m unittest discover -s tests -p test_integrated.py -v
-```
-
-B's pilot deadline is 72 hours. Its evidence is B plus bulletin R. The copied old rule K has no authority to undo the change. The closed reader uses only the saved file and the question.
-
-These are structured inputs with supplied interpretations. The [integrated plan](docs/TENSORIC-PLAN.md) separates testing the representation from having Savant read it and then extract it from prose.
-
-## Offline retrieval pilot
-
-The [retrieval pilot](retrieval_pilot.py) freezes a differential artifact with a missing pilot-cohort deadline. It compares the closed reader, scope-aware retrieval, document-order retrieval and an oracle given the decisive passage. At 13 additional whitespace-delimited source tokens per question, the scoped reader recovered five answers with the exact source span and preserved all three expected unknowns. The document-order baseline recovered none at that budget.
-
-```sh
-python3.12 -B retrieval_pilot.py --out runs/retrieval-pilot
-```
-
-The report includes the artifact and source hashes, answer citations, extra reads and wrong-scope counts. See the [fixture, results and limits](archive/2026-12/ROADMAP-2026-12-18.md#build-and-test-retrieval).
-
-## Archive authoring and compression readiness
-
-The v0.2 codec and deterministic reader are ready for a controlled archive trial. With reference claims for the new synthetic archive design, all three codecs passed 1,980 checks across 180 paired distinctions. On the held-out split, differential used 27,395 artifact bytes and exact deduplication used 27,724, before source evidence. The split extraction runner merges claims by source ID and resolves references after all windows return. It divides the generation allowance between requests and records observed input tokens.
-
-The archive authoring runner prepares Savant requests for 540 synthetic records across six development and 24 held-out families. Savant gets opaque source IDs and scoring clauses to embed in original prose. The evaluator's questions, answers and family assignments stay outside the authoring requests and the published corpus. The validator checks the required clauses verbatim. The surrounding prose still needs an independent check for contradictions before evaluation. [Archive runner](savant_archive.py)
-
-```sh
-python3.12 -B savant_archive.py
-```
-
-Archive replay requires the original run cache. For paid authoring, use `python3.12 -B savant_archive.py --live`. The development split passed live authoring and replay. Each completed split produces a corpus JSON for `savant_compressor.py --input` and a separate evaluation JSON for `savant_archive.py --score ARTIFACT --reference EVALUATION`.
-
-## Higher-order information, anchors and neural reconstruction
-
-[Latest experiments and results](docs/HIGHER-ORDER.md) · [Exact counts](examples/higher-order-results.json) · [Neural runs](examples/neural-results.json)
-
-Two seven-bit codes preserve all comparisons between eight observations. The same neural architecture recovered every comparison together on 0.59% of held-out predictions from a chain and 97.27% from a shared reference. A fitted XOR decoder reached 100% on both. This separates what the code preserves from what a particular reader learns.
-
-Run `python3 -B higher_order.py` for the exact tests. The optional `python3 -B neural_decoder.py` experiment requires NumPy. Its saved results include every fold.
-
-## What survives a change of context?
-
-[See the three relational models](docs/RELATIONAL-MODELS.md) or inspect the [reproducible counts](examples/relational-results.json). Two bits preserve all comparisons among three binary flags. The best decoder then gets an individual flag right only half the time. This gives a precise reason to retain local definitions alongside translations.
-
-## Savant reader trial
-
-The [reader trial](savant_reader.py) holds extraction fixed on [two fresh synthetic cases](savant_cases.py). It asks the same 34 questions with full, differential and chained layouts. A fourth arm uses the exact same chained artifacts and asks Savant to write out the effective rules before answering. The symbolic reader verifies every layout against the answer key before any request is sent.
-
-```sh
-python3.12 -B savant_reader.py
-python3.12 -B savant_reader.py --replay --dir examples/savant-replay
-```
-
-The default verifies the cases against supplied answers. The replay scores the included model responses offline. Adding `--live` sends up to four sequential streaming requests to [Savant 1.4](https://docs.subq.ai/using-the-api/models/) using `SUBQ_API_KEY`, `SAVANT_API_KEY` or `~/.config/subq/key`. Use `--live --arm full-direct` for one request. The default wait limit is 600 seconds per request, configurable with `--timeout`. While waiting, the runner prints progress to stderr every 30 seconds. The JSON report goes to stdout and includes per-case and per-question-family scores, artifact bytes, maximum reference depth, latency and reported token usage. The runner saves completed streams under `runs/savant-reader` for offline replay. Choose a fresh `--dir` for an independent live repeat.
-
-## Savant from source prose
-
-[The extraction runner](savant_compressor.py) gives Savant [source records](examples/savant-prose.json) before the deterministic reader sees any questions. It checks each quote against its source ID, converts supported claims to the v0.2 input format and builds full, exact-deduplication and differential artifacts from the same claims. An unresolved record blocks artifact output.
-
-```sh
-python3.12 -B savant_compressor.py
-python3.12 -B savant_compressor.py --replay --dir examples/savant-replay --out runs/savant-compressor-artifacts
-python3.12 -B savant_compressor.py --replay --dir examples/savant-replay --prompt label-guidance --case relay --case orchard
-```
-
-For a paid extraction, use `python3.12 -B savant_compressor.py --live --out runs/savant-compressor-artifacts`. For another project, pass `--input FILE` with a JSON object mapping case names to objects of the form `{"source-id": "record text"}`. The current codec covers the study rules, scoped amendments, copies and binary joint tables described in [v0.2](docs/V0.2.md). Use `--out` to save the artifacts and their evidence sidecar. Quote validation checks attribution. The built-in benchmark also checks extracted facts and closed-reader answers against its supplied reference. The report counts artifact and evidence bytes separately. Use `--case` to run a subset of cases and `--max-tokens` to cap Savant's reasoning and response tokens per request.
+[MIT](LICENSE). The quoted research papers in `competition/` keep their own licenses, listed next to each source.

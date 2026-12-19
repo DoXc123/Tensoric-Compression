@@ -1,0 +1,217 @@
+{
+ "note": "8M-token synthetic history. Tokens: context-preflight.json. Bytes: compressor_baselines.py. Live: Savant 1.4, 17 December 2026, one attempt each, six questions.",
+ "profiles": {
+  "8000000-43": {
+   "shared_fields": 43,
+   "fields": 48,
+   "tokens": {
+    "source": 8000152,
+    "plain": 4494573,
+    "tensoric": 3097972
+   },
+   "bytes": {
+    "plain": {
+     "readable": 8313373,
+     "gzip": 2430111,
+     "bzip2": 2407733,
+     "zstd": 2093349,
+     "xz": 1890740
+    },
+    "source": {
+     "readable": 15890567,
+     "gzip": 3786524,
+     "bzip2": 3795446,
+     "zstd": 2210512,
+     "xz": 2089996
+    },
+    "tensoric": {
+     "readable": 5936400,
+     "gzip": 2311136,
+     "bzip2": 1814786,
+     "zstd": 2043921,
+     "xz": 1859816
+    }
+   },
+   "live": {
+    "1000000": {
+     "calls": 9,
+     "correct": 6,
+     "input": 8118313,
+     "output": 52984,
+     "seconds": 1218.378,
+     "usd": 0.83825418,
+     "status": "scored"
+    },
+    "128000": {
+     "calls": 52,
+     "input": 5073338,
+     "output": 159766,
+     "seconds": 3280.69,
+     "usd": 0.5869864,
+     "status": "failed",
+     "reason": "held uncertain dispatch"
+    },
+    "2000000": {
+     "calls": 3,
+     "input": 5979223,
+     "output": 7192,
+     "seconds": 276.14,
+     "usd": 0.42265878,
+     "status": "failed",
+     "reason": "provider cap exceeded"
+    },
+    "256000": {
+     "calls": 36,
+     "correct": 6,
+     "input": 8133082,
+     "output": 140723,
+     "seconds": 2898.699,
+     "usd": 0.88346234,
+     "status": "scored"
+    },
+    "3200000": {
+     "calls": 1,
+     "input": 3198419,
+     "output": 1647,
+     "seconds": 136.296,
+     "usd": 0.32063084,
+     "status": "failed",
+     "reason": "citation outside packet or duplicate source"
+    },
+    "512000": {
+     "calls": 17,
+     "correct": 6,
+     "input": 8122689,
+     "output": 55451,
+     "seconds": 1183.712,
+     "usd": 0.83985616,
+     "status": "scored"
+    },
+    "plain": {
+     "status": "infeasible"
+    },
+    "retrieval": {
+     "calls": 1,
+     "correct": 6,
+     "input": 1190,
+     "output": 1893,
+     "seconds": 42.394,
+     "usd": 0.00104246,
+     "status": "scored"
+    },
+    "tensoric": {
+     "calls": 1,
+     "correct": 5,
+     "input": 3117462,
+     "output": 6596,
+     "seconds": 252.479,
+     "usd": 0.31500964,
+     "status": "scored"
+    }
+   }
+  },
+  "8000000-12": {
+   "shared_fields": 12,
+   "fields": 48,
+   "tokens": {
+    "source": 8000152,
+    "plain": 4494360,
+    "tensoric": 4494361
+   },
+   "bytes": {
+    "plain": {
+     "readable": 8309922,
+     "gzip": 3154359,
+     "bzip2": 2640176,
+     "zstd": 2856740,
+     "xz": 2618920
+    },
+    "source": {
+     "readable": 15885680,
+     "gzip": 5100350,
+     "bzip2": 4157520,
+     "zstd": 2958390,
+     "xz": 2864296
+    },
+    "tensoric": {
+     "readable": 8309925,
+     "gzip": 3154363,
+     "bzip2": 2640109,
+     "zstd": 2856684,
+     "xz": 2618696
+    }
+   },
+   "live": {
+    "1000000": {
+     "calls": 9,
+     "correct": 4,
+     "input": 8118313,
+     "output": 13441,
+     "seconds": 572.529,
+     "usd": 0.8185518,
+     "status": "scored"
+    },
+    "128000": {
+     "calls": 10,
+     "input": 973890,
+     "output": 29425,
+     "seconds": 615.716,
+     "usd": 0.11200934,
+     "status": "failed",
+     "reason": "held uncertain dispatch"
+    },
+    "2000000": {
+     "calls": 3,
+     "input": 5979223,
+     "output": 3446,
+     "seconds": 254.225,
+     "usd": 0.5996453,
+     "status": "failed",
+     "reason": "provider cap exceeded"
+    },
+    "256000": {
+     "calls": 36,
+     "correct": 6,
+     "input": 8133082,
+     "output": 103588,
+     "seconds": 2029.339,
+     "usd": 0.86496396,
+     "status": "scored"
+    },
+    "3200000": {
+     "calls": 1,
+     "input": 3198419,
+     "output": 4655,
+     "seconds": 159.814,
+     "usd": 0.3221694,
+     "status": "failed",
+     "reason": "citation outside packet or duplicate source"
+    },
+    "512000": {
+     "calls": 17,
+     "correct": 6,
+     "input": 8122689,
+     "output": 30882,
+     "seconds": 914.115,
+     "usd": 0.78402606,
+     "status": "scored"
+    },
+    "plain": {
+     "status": "infeasible"
+    },
+    "retrieval": {
+     "calls": 1,
+     "correct": 6,
+     "input": 1190,
+     "output": 1475,
+     "seconds": 23.03,
+     "usd": 0.0008565,
+     "status": "scored"
+    },
+    "tensoric": {
+     "status": "infeasible"
+    }
+   }
+  }
+ }
+}

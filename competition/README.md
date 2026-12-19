@@ -1,5 +1,8 @@
 # What survives the handoff?
 
+> **Earlier, paused track.** The contest entry is the [codebase trial](../docs/CODEBASE.md). The experiments here did not test
+> base + deltas ([decision 0001](../docs/decisions/0001-tensoric-is-llm-base-plus-deltas.md)).
+
 [Project overview](../README.md) · [Guiding hypothesis](../HYPOTHESIS.md) · [Current checkpoint](../archive/2026-12/RESUME.md)
 
 ## Experiments
