@@ -32,7 +32,11 @@ See decision 0001 and `docs/system/OVERVIEW.md`.
 Symptom: Savant's full read wrote `ast.dump`, and `engine.accept` knows only `ast:dump`. Every finding of the full arm was
 dropped in both live runs, so its scores don't measure the method. The other sizes lost a few. Where: `engine.py`,
 `codebase/trial.py`. Workaround: `codebase/combined.py` `prepare()` repairs names that match exactly one record, for every size.
-The reader answers still need a new paid call.
+Reader answers with the repair: `codebase/repaired_trial.py`, 2026-12-19. `codebase/trial.py` itself still has no repair.
+
+### KI-008 · The strict grader punishes notation  (since 2026-12-19)
+Symptom: `trial.same` marks `'c'` wrong for `c`, and a string without its quotes wrong. Strict totals moved by up to 17 of 52 between
+repeats. Scores of the two earlier runs are affected too. Workaround: `repaired_trial.notation`. Report both scores.
 
 ### KI-006 · Historical links into runs/ and the archive  (since 2026-12-18)
 Symptom: many docs link to `runs/...`, which exists only on the original machine. Links to the old

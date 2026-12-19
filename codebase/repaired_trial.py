@@ -15,13 +15,19 @@ Pass rules. An arm beats another if it gets more of the 52 right in every repeat
   3. engine against lookup: do Savant's findings add anything? Without this, a win in 2 belongs to the lookup.
 Full read 1 is used in the engine because full read 2 named only 18 functions. The questions are not new: earlier
 runs used them, so this is an exploratory check and not a confirmation.
+
+Added after seeing the answers: the strict grader marks 'c' wrong where the answer is c, and raises binascii.Error wrong where
+it is raises Error. A reader picks one notation for a whole reply, so that moved strict totals by up to 17. notation()
+accepts these, for every arm alike, and both scores are reported. All pass rules give the same verdict under both.
 """
 import argparse
+import ast
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import random
+import re
 import shutil
 
 import engine
@@ -70,6 +76,23 @@ def shuffled(questions, repeat):
     return rows
 
 
+def notation(truth, value):
+    """The right answer, also if it has quotes around letters, a module before an error name, or a string without its quotes."""
+    if trial.same(truth, value):
+        return True
+    value = value.strip()
+    if re.fullmatch("[a-d]+", truth) or truth == "none" or truth.startswith("raises"):
+        bare = value.strip("'\"`")
+        error = re.fullmatch(r"(raises\s+)(?:\w+\.)+(\w+)", bare)
+        return trial.same(truth, error[1] + error[2] if error else bare)
+    try:
+        ast.literal_eval(value)
+        return False  # it is a literal, just not the right one
+    except (ValueError, SyntaxError, MemoryError, RecursionError):
+        want = ast.literal_eval(truth)
+        return isinstance(want, str) and value == want
+
+
 def compare(right):
     """right: {arm: {repeat: {question ID: bool}}}. Counts per repeat, and questions gained and lost by majority."""
     out = {}
@@ -110,17 +133,23 @@ def main():
 
     with ThreadPoolExecutor(AT_ONCE) as pool:
         done = list(pool.map(ask, [(r, a) for r in range(1, REPEATS + 1) for a in ARMS]))
-    right, report = {}, dict(arms=info, reads={}, failed={})
+    by_id, strict, right = {q["id"]: q for q in questions}, {}, {}
+    report = dict(arms=info, reads={}, failed={})
     for (repeat, arm), rows, problem in done:
         if problem:
             report["failed"][f"{arm}-r{repeat}"] = problem
             continue
-        right.setdefault(arm, {})[repeat] = {r["id"]: r["right"] for r in rows}
+        strict.setdefault(arm, {})[repeat] = {r["id"]: r["right"] for r in rows}
+        right.setdefault(arm, {})[repeat] = {
+            r["id"]: r["right"] or r["kind"] != "find" and notation(by_id[r["id"]]["answer"], r["value"]) for r in rows}
         report["reads"][f"{arm}-r{repeat}"] = dict(score=trial.score(rows), answers=sorted(rows, key=lambda r: r["id"]))
-    report["comparison"] = compare(right)
+    report.update(comparison_strict=compare(strict), comparison=compare(right))
+    report["right"] = {name: {arm: ["".join(str(int(row[q["id"]])) for q in questions) for _, row in sorted(reps.items())]
+                              for arm, reps in table.items()} for name, table in (("strict", strict), ("tolerant", right))}
     (OUT / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
-    for pair, row in report["comparison"].items():
-        print(pair, row)
+    for name in ("comparison_strict", "comparison"):
+        for pair, row in report[name].items():
+            print(name, pair, row)
     print(f"spent ${call.spent():.3f} at assumed rates")
 
 

@@ -15,7 +15,7 @@ Each arrow is a separate claim that can fail, so we test them one at a time.
 |---|---|---|
 | **1. See more → connect more** | A wide view finds relationships between distant parts that narrow views miss | First signs at small scale. Open at large scale |
 | **2. Connect more → compress better** | Those relationships make the stored form smaller, or more faithful at the same size | First signs at small scale. Measured at 8M tokens when the relationships are supplied |
-| **3. Better than the alternatives** | At equal cost it keeps more than search, summaries or exact storage | Not shown |
+| **3. Better than the alternatives** | At equal cost it keeps more than search, summaries or exact storage | On a codebase, the engine beats keyword search. A lookup by name does as well, so the credit isn't Savant's yet |
 
 ## 2 · Why it could work
 
@@ -91,15 +91,17 @@ is one of several comparisons we looked at. [Full table and limits](THIN-SLICE.m
 less dependable. It found nearly everything in five collections and no deadline facts at all in the sixth. That shaped the design above: **read
 carefully in parts, then connect in one wide pass.**
 
-**On a real codebase the loop runs, but the result is open.** Two runs at 2.6M tokens varied too much to rank context sizes, and
-keyword search did best. [Details](CODEBASE.md#results)
+**On a real codebase the engine beats keyword search, but we can't credit the wide read yet.** At the same reading budget it got 49 of 52
+right on average against 37. A lookup by function name, without a model, got 48. Two earlier runs varied too much to rank
+context sizes. [Details](CODEBASE.md#the-repaired-full-read-against-search)
 
 ## 5 · The road from here
 
 Each phase answers one question. We only move on when it passes.
 
 ### Phase 1 · Make the instrument trustworthy
-- **Do:** fix the name mismatch that hid the whole-library results. Equalize how much each setup writes. Check that the
+- **Done:** the whole-library findings lost to a name mismatch are repaired and measured.
+- **Do:** ask questions that don't name the function, so that lookup can't answer them. Equalize how much each setup writes. Check that the
   questions really detect each kind of loss, by damaging the file on purpose.
 - **Pass:** every deliberate damage is caught by a question or by the checker.
 - **Stop if:** results vary so much that no affordable number of runs could show a difference.

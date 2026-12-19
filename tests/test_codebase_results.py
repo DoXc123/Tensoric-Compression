@@ -64,6 +64,21 @@ class PublishedResults(unittest.TestCase):
                         f"{kept[0]} of 18 | **{kept[1]} of 18**"):
                 self.assertIn(row, page)
 
+    def test_the_repaired_trial_matches(self):
+        data = json.loads((ROOT / "examples/repaired-results.json").read_text())
+        counts = {score: {arm: [s.count("1") for s in rows] for arm, rows in arms.items()} for score, arms in data["right"].items()}
+        page = (ROOT / "docs/CODEBASE.md").read_text()
+        plain = self.readme.replace("**", "")
+        for arm, rows in counts["tolerant"].items():
+            text = ", ".join(map(str, rows))
+            self.assertIn(f"| {text} | {sum(rows) / 3:.1f} |", plain, arm)
+            line = next(x for x in page.splitlines() if x.startswith(f"| `{arm}`") and x.count(",") >= 4)
+            self.assertTrue(line.endswith(f"| {text} | {', '.join(map(str, counts['strict'][arm]))} |"), arm)
+        wins = lambda c, a, b: all(x > y for x, y in zip(c[a], c[b]))
+        for score, c in counts.items():
+            self.assertEqual(data["passes"][score], {p: wins(c, *p.split(" vs ")) for p in data["passes"][score]})
+            self.assertEqual([wins(c, "full-1", "bm25"), wins(c, "engine", "bm25"), wins(c, "engine", "lookup")], [False, True, False])
+
 
 if __name__ == "__main__":
     unittest.main()

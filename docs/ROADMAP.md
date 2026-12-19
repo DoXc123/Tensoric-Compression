@@ -34,7 +34,7 @@ the planted corpus and the partial M4 replay. Automatic discovery and model bits
       The LLM-written base must beat it.
 
 - [ ] **M7 Codebase trial** · engine v0.5 at 200K, 1M and full windows on 2.4M tokens of real code with planted changes, proposals checked by
-      execution. Two live runs completed, both with the full arm's findings lost (KI-007). The context-size question is open and
+      execution. Two live runs completed, both with the full arm's findings lost (KI-007). Repaired, the engine beats BM25 but not name lookup. The context-size question is open and
       needs six repeats. See [CODEBASE](CODEBASE.md#results).
 - [ ] **M8 Discovery-driven retrieval** · [v0.6 offline results](V0.6.md) and [live reader pilot](COMBINED.md).
       No gain over expanded BM25 in the pilot. Repeat across disjoint target families with matched

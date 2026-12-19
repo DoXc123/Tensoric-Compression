@@ -101,7 +101,7 @@ in the same file order. The differences between runs are therefore mostly model 
 | `bm25` | 41 | 45 |
 | 200k | 23 | 38 |
 | 1m | 30 | 23 |
-| full (all findings lost, see below) | 25 | 21 |
+| full: **invalid,** all findings lost, see below | ~~25~~ | ~~21~~ |
 | `linked` | 26 | 28 |
 | `outline` | 22 | 25 |
 | `memory` | 18 | held, no answer |
@@ -125,6 +125,32 @@ That is too few to mean anything. Smaller windows wrote far more, so these count
 Run 1 made 28 calls for about $1.42 at assumed rates. Run 2 finished 27 for about $1.32, after retries for rate limits, and
 its `memory` call timed out. A run with capped output (`matched-r1`, about $0.93) is incomplete and gives no result:
 nine calls hit the cap. The [matched design](plans/width-matched-design.md) explains what replaces it.
+
+### The repaired full read against search
+On 19 December 2026 we repaired both saved full reads with the rule in [combined.py](../codebase/combined.py), which fixes names and
+argument lists, and paid only for new readers: 15 calls, about $0.48 at assumed rates. The design and pass rules are in
+[repaired_trial.py](../codebase/repaired_trial.py) and were committed before the first call (`c69d374`). Each arm read between 183,457
+and 189,148 input tokens as counted by Savant. Three repeats shuffled the order of the questions, the same way for every arm.
+
+| Right of 52 | Tolerant, repeats 1 to 3 | Strict, repeats 1 to 3 |
+|---|---:|---:|
+| `full-1`, the repaired map alone | 27, 32, 28 | 27, 30, 28 |
+| `full-2`, the repaired map alone | 23, 25, 29 | 19, 25, 28 |
+| `bm25` | 33, 34, 43 | 25, 24, 33 |
+| `lookup`, whole named functions, then BM25 | 48, 48, 49 | 31, 36, 48 |
+| `engine`, lookup plus the findings of full read 1 | 48, 50, 49 | 35, 49, 37 |
+
+An arm passes if it is ahead in every repeat. The verdicts are the same under both scores:
+1. The map alone against BM25: **fails** for both reads.
+2. The engine against BM25: **passes.**
+3. The engine against lookup: **fails.** Nothing here shows that Savant's findings add to the answers.
+
+**Limits.** The strict grader marked `'c'` wrong for `c`, and `raises binascii.Error` wrong for `raises Error`. A reader keeps one notation
+for a whole reply, so strict totals jumped by up to 17. The tolerant rule was written after seeing the answers and applied to every
+arm. The questions were reused from the earlier runs, and all 52 name their function, which favours lookup: it
+supplied the whole source for all 52 questions, and BM25 for 39. The engine uses full read 1 because read 2 named only 18 functions
+against 74. Findings took 9,601 of the engine's 718,595 bytes. Three repeats of one batch measure reader variation, not new writers,
+questions or codebases. BM25 got 43 and 45 in the earlier runs under the tolerant rule, with the questions in their original order. Portable copy: [repaired-results.json](../examples/repaired-results.json).
 
 ## Run it
 ```sh
