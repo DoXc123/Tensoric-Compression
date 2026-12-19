@@ -11,6 +11,8 @@ Our first step: a synthetic history of **8 million tokens, stored in 3.1 million
 Savant 1.4 in a single request. A simpler exact format, which only leaves out unchanged values, needed 4.5 million: too many
 for the window.
 
+![8.0M tokens raw, 4.5M in a simpler exact format, 3.1M with Tensoric, which fits a 4M window. In a small pilot, connecting 40 reports at once raised correct answers from 58% to 69% and shrank the file.](docs/results.png)
+
 Created by [DoXc123](https://github.com/DoXc123) for the SubQ ContextMax contest, Best Coding Application.
 
 > ### Status: a promising idea, not yet fully tested
@@ -152,6 +154,23 @@ dropped before the reader saw them.
   all of that saving.
 
 Method, findings and every limit: [the codebase trial](docs/CODEBASE.md) · [all the numbers](examples/codebase-results.json)
+
+## How this project uses Savant
+
+Savant 1.4 does the work that needs a long view. Ordinary code does everything that must be exact.
+
+| Savant's job | Largest single request |
+|---|---|
+| **Reads the compressed 8M history** and answers questions from it | 3,117,462 input tokens |
+| **Reads a whole codebase** and writes the shared base: which functions belong together and what to test | 2,577,841 input tokens |
+| **Connects facts across a whole collection** in the pilot above, then answers from the result | 40 reports at once |
+
+The first two depend on a window of millions of tokens. A 1M-token model can't take either one in a single request. For the 8M
+history, even the compressed form needs more than 3M tokens. The request sizes come from Savant's own usage reports.
+
+Claude and Codex helped write the code and documents. Third-party material: the optional `tiktoken` tokenizer, and the research
+papers credited in [SOURCES.md](competition/semantic/SOURCES.md). The codebase trial reads Python's standard library, which isn't
+included here.
 
 ## What we would do next
 
