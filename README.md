@@ -11,7 +11,7 @@ Our first step: a synthetic history of **8 million tokens, stored in 3.1 million
 Savant 1.4 in a single request. A simpler exact format, which only leaves out unchanged values, needed 4.5 million: too many
 for the window.
 
-Built for the SubQ ContextMax contest, Best Coding Application.
+Created by [DoXc123](https://github.com/DoXc123) for the SubQ ContextMax contest, Best Coding Application.
 
 > ### Status: a promising idea, not yet fully tested
 > We ran out of time, and would rather say so than oversell it. Compression has to handle two kinds of information. We
@@ -203,4 +203,4 @@ replies stay on the original machine, so links into `runs/` don't work in a fres
 
 ## License
 
-[MIT](LICENSE). The quoted research papers in `competition/` keep their own licenses, listed next to each source.
+[MIT](LICENSE) © 2026 DoXc123. The quoted research papers in `competition/` keep their own licenses, listed next to each source.
