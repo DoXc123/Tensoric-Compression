@@ -5,6 +5,7 @@ window, and do it better than known methods?** That question started this projec
 
 **The vision:** a model that can see more at once should find more of the meaning that connects a very large collection, and that
 understanding should make better compression possible. The more a model understands, the less has to be written down.
+**[Read the plan behind it →](docs/PLAN.md)**
 
 Our first step: a synthetic history of **8 million tokens, stored in 3.1 million with every byte recoverable,** and read by
 Savant 1.4 in a single request. A simpler exact format, which only leaves out unchanged values, needed 4.5 million: too many
@@ -91,6 +92,24 @@ history. The simpler exact format gets part of the way: with xz it takes 1,890,7
 
 Details: [scale experiment](competition/CONTEXT-SWEEP.md) · [all the numbers](examples/scale-8m-results.json)
 
+## First sign that seeing more helps
+
+This is the heart of the vision, tested small. Savant extracted facts from 40 short reports, then looked for connections either
+two reports at a time or across all 40. The facts were the same, and only the view changed. Over six separate collections:
+
+| | Two reports at a time | All 40 at once |
+|---|---:|---:|
+| Questions that span documents, average right | 58% | **69%** |
+| Average file size | 13,880 bytes | **11,259 bytes** |
+| Protected exceptions kept | 17 of 18 | **18 of 18** |
+
+**The wider view gave better answers in all six collections, from a smaller file in all six.** That is the idea in miniature: see
+more, connect more, compress better.
+
+It's an early sign, not proof. Each collection is only about 26,000 tokens and built from templates, and six of 60 planned ones
+finished. Reading *everything* in one go, including the first extraction, did not show the same gain. Search was also better on
+questions about a single document. [Full table and limits](docs/THIN-SLICE.md#results)
+
 ## Conceptual information: can the model find the structure itself?
 
 On real data nobody supplies the relationships. We gave Savant a copy of Python's standard library, 526 files, with 17
@@ -136,11 +155,15 @@ Method, findings and every limit: [the codebase trial](docs/CODEBASE.md) · [all
 
 ## What we would do next
 
+The [full plan](docs/PLAN.md) explains the reasoning, the design and six phases. Each has a pass mark and a reason to stop.
+In short:
+
 1. **Join the two halves.** Let the model find the shared structure in a real collection larger than its window, and let code
    store the exact values. This is the real test of the idea.
 2. **Fix the name mismatch** and measure the whole-library read properly.
 3. **Run six or more paired repeats** with new file orders, compared at equal file size ([design](docs/plans/width-matched-design.md)).
-4. **Go past 30 million tokens,** by compressing in parts and checking that the parts agree.
+4. **Go past 30 million tokens,** by reading in parts and connecting the compressed parts in one wide pass. That is the shape
+   that worked best in the small pilot.
 5. **Compare with strong alternatives** at the same cost: search, summaries and exact storage.
 
 ## Try it
@@ -167,9 +190,11 @@ replies stay on the original machine, so links into `runs/` don't work in a fres
 
 | Read | For |
 |---|---|
+| **[docs/PLAN.md](docs/PLAN.md)** | **the reasoning, the design and the road from here** |
 | [docs/VISION.md](docs/VISION.md) | the full idea and what would count as success |
 | [competition/CONTEXT-SWEEP.md](competition/CONTEXT-SWEEP.md) | the 8M experiment |
 | [docs/CODEBASE.md](docs/CODEBASE.md) | the codebase experiment |
+| [docs/THIN-SLICE.md](docs/THIN-SLICE.md) | the small pilot on wider views |
 | [docs/V0.6.md](docs/V0.6.md), [docs/COMBINED.md](docs/COMBINED.md) | follow-ups on retrieval and fresh readers |
 | [docs/system/OVERVIEW.md](docs/system/OVERVIEW.md) | which code does what, and what is only theory |
 | [docs/FOUNDATIONS.md](docs/FOUNDATIONS.md) | the mathematics behind it |

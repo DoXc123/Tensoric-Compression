@@ -9,6 +9,9 @@ Jangle and Divergence-Eye are separate entries with their own sessions, and they
   The 8M compression is the headline and the reason for the idea: can a 4M-window model plus compression handle huge collections
   better than known methods? The challenge is separating **conceptual** from **deterministic** information.
   The [README](README.md) follows that, with use cases labelled as goals. The old README is now [EARLIER-WORK](docs/EARLIER-WORK.md).
+- **First sign for the vision:** in the thin slice, connecting across all 40 reports beat 2 at a time on cross-document questions in
+  6 of 6 collections, with smaller files → [results](docs/THIN-SLICE.md#results). Small, templated, exploratory.
+- **Judge-facing plan** → [PLAN](docs/PLAN.md).
 - **8M result** re-created on 2026-12-19 with matching hashes, plus new compressor baselines →
   [scale experiment](competition/CONTEXT-SWEEP.md#against-standard-compressors). Structure was supplied, data synthetic.
 - **Two complete live runs** of the [codebase trial](docs/CODEBASE.md#results). Right of 52, run 1 / run 2: BM25 41 / 45,

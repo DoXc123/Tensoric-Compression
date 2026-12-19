@@ -1,6 +1,6 @@
 # Experimental designs · Tensoric Compression
 
-**Proposed · 18 December 2026 · nothing here has run.** Derived from the
+**Proposed · 18 December 2026.** Only a small exploratory subset has run ([thin slice](THIN-SLICE.md#results)). Derived from the
 [engine architecture](ARCHITECTURE.md), the [v0.3 contract](V0.3.md) and the revised
 [design plan](plans/codex-math-to-code.md) with its [audit](plans/codex-math-to-code-audit.md).
 Every metered experiment defaults to offline planning and needs the owner's go.

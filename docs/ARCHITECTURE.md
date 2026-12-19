@@ -396,14 +396,14 @@ exhaustion. The [capacity results](CAPACITY.md) separate this machinery from mod
 
 [engine.py](../engine.py) and [frames.py](../frames.py) are the first general path through stages 2 to 7, for flat
 records from any source with a witness that can observe them. The [codebase trial](CODEBASE.md) is the first use. It has
-run offline only.
+two exploratory live runs.
 
 | Interface in section 9 | v0.5 | Still missing |
 |---|---|---|
 | `extract` | [codebase/corpus.py](../codebase/corpus.py) copies facts from code without a model | Prose extraction into the same records |
 | `index` | A member × call table for each written frame | Frame, time and evidence axes |
 | `align` | Forms map shared arguments into each member. Boundary search, chain closure and round trips test them | Scoped domains beyond "defined or not" |
-| `synthesize` | Writer and join requests in [codebase/trial.py](../codebase/trial.py) | A live run |
+| `synthesize` | Writer and join requests in [codebase/trial.py](../codebase/trial.py) | Enough repeated runs to compare context sizes |
 | `compile` | Shared results once, departures per member, joint tables whole, then the cheapest record route | A proof of optimality, token costs |
 | `verify` | Every candidate is decoded and compared with the frozen table and records. Tests add a second decoder that shares no code | Lineage of edited copies |
 | `read`, `expand_evidence` | `Reader` answers `record`, `returns`, `compare` and `combined` from the artifact alone | Derivation across several frames |

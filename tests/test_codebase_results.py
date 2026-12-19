@@ -50,6 +50,20 @@ class PublishedResults(unittest.TestCase):
             self.assertIn(f"{n:,}", self.readme)
         self.assertEqual((high["live"]["tensoric"]["calls"], high["live"]["tensoric"]["correct"]), (1, 5))
 
+    def test_the_connection_pilot_matches(self):
+        pilot = json.loads((ROOT / "examples/connection-results.json").read_text())
+        narrow, wide = pilot["right"]["T2"], pilot["right"]["X1"]
+        asked = pilot["asked"]["cross_document"]
+        self.assertTrue(all(w > n for n, w in zip(narrow["cross_document"], wide["cross_document"])))
+        self.assertTrue(all(w < n for n, w in zip(pilot["artifact_bytes"]["T2"], pilot["artifact_bytes"]["X1"])))
+        share = [100 * sum(r / a for r, a in zip(arm["cross_document"], asked)) / len(asked) for arm in (narrow, wide)]
+        size = [sum(pilot["artifact_bytes"][a]) / len(asked) for a in ("T2", "X1")]
+        kept = [sum(arm["protected_exceptions"]) for arm in (narrow, wide)]
+        for page in (self.readme, (ROOT / "docs/PLAN.md").read_text()):
+            for row in (f"{share[0]:.0f}% | **{share[1]:.0f}%**", f"{size[0]:,.0f} bytes | **{size[1]:,.0f} bytes**",
+                        f"{kept[0]} of 18 | **{kept[1]} of 18**"):
+                self.assertIn(row, page)
+
 
 if __name__ == "__main__":
     unittest.main()

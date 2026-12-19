@@ -11,6 +11,7 @@ Organised by the pipeline in docs/VISION.md. Earlier roadmap: archive/2026-12/RO
 - [x] **F6 Width harness v3** · completed. Null and underpowered (KI-001, KI-002). Paused.
 
 ## Back on course: base + deltas (decision 0001)
+The [plan](PLAN.md) gives the reasoning and the order of the phases.
 See the [technical architecture](ARCHITECTURE.md) and [proposed wire contract](V0.3.md).
 The [implementation and exception audit](LOSS-AUDIT.md) covers the first M1/M2 engines,
 the planted corpus and the partial M4 replay. Automatic discovery and model bits remain open.
