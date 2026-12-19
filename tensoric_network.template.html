@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensoric Network · Jingle & Jangle</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17241f;
+  --muted: #54645f;
+  --rule: #e2e8e4;
+  --green: #086d55;
+  --rose: #a13856;
+  --amber: #825709;
+  --gray: #536579;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: white; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; gap: 20px; align-items: end; padding: 26px 34px 22px; border-bottom: 1px solid var(--rule); }
+h1 { margin: 0; font: 400 clamp(32px, 5vw, 52px)/1.08 Georgia, serif; letter-spacing: -.05em; }
+h2 { margin: 0 0 4px; font: 400 30px/1.14 Georgia, serif; overflow-wrap: anywhere; }
+p { margin: 0; }
+.subtitle { margin-top: 7px; color: var(--muted); }
+.metrics { color: var(--muted); text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.metrics strong { color: var(--ink); font-weight: 650; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 335px); }
+.map { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.toolbar, .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 16px; padding: 14px 20px; }
+.toolbar { justify-content: space-between; }
+.toolbar p, .legend { font-size: 12px; color: var(--muted); }
+.tools { display: flex; gap: 6px; align-items: center; }
+button, select { font: inherit; color: inherit; }
+.tools button, select { padding: 4px 10px; background: white; border: 1px solid var(--rule); border-radius: 6px; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+#scene { position: relative; overflow: hidden; min-height: 420px; height: calc(100dvh - 247px); touch-action: none; cursor: grab; }
+#scene.dragging { cursor: grabbing; }
+#connections, #terms { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.term { position: absolute; display: flex; gap: 5px; align-items: center; padding: 4px 5px; border: 0; border-radius: 4px; background: transparent; transform: translate(-10px, -50%); white-space: nowrap; pointer-events: auto; line-height: 1; }
+.term:hover, .term:focus-visible, .term[aria-pressed="true"] { background: white; opacity: 1 !important; color: var(--ink); }
+.term[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--green); font-weight: 700; }
+.dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.term[data-compact="true"] .word { visibility: hidden; position: absolute; }
+.term[data-compact="true"]:is(:hover, :focus-visible) .word { visibility: visible; position: static; }
+.legend { border-top: 1px solid var(--rule); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 15px; border-top: 2px solid currentColor; }
+.jangle, .equivalent { color: var(--green); }
+.jingle { color: var(--rose); }
+.implication { color: var(--amber); }
+.unresolved { color: var(--gray); }
+.legend :is(.jingle, .unresolved) i { border-top-style: dashed; }
+aside { min-width: 0; border-left: 1px solid var(--rule); background: #f9fbfa; padding: 20px; max-height: max(540px, calc(100dvh - 105px)); overflow: auto; }
+label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+select { width: 100%; margin-bottom: 20px; font-size: 14px; }
+.meta { color: var(--muted); font-size: 13px; }
+blockquote { border-left: 2px solid #b5cfc4; padding-left: 10px; margin: 12px 0 6px; font-size: 13px; }
+.evidence { margin-bottom: 19px; }
+#pairs { padding: 0; list-style: none; margin: 14px 0 0; }
+#pairs li { border-top: 1px solid var(--rule); padding: 9px 0; }
+.pair { border: 0; background: transparent; padding: 0; text-align: left; font-weight: 650; }
+.pair:hover { text-decoration: underline; }
+.pair-type { font-size: 12px; font-weight: 650; }
+#pair-detail { border-top: 1px solid var(--rule); padding-top: 12px; }
+#pair-detail h3 { margin: 0 0 4px; font-size: 16px; }
+@media (max-width: 760px) {
+  header { align-items: start; flex-direction: column; gap: 8px; padding: 18px; }
+  .metrics { text-align: left; }
+  main { display: block; }
+  #scene { min-height: 350px; height: 58vh; }
+  aside { border-top: 1px solid var(--rule); border-left: 0; max-height: none; }
+  .toolbar, .legend { padding: 10px 12px; gap: 8px 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Tensoric Network</h1>
+    <p class="subtitle" id="dataset"></p>
+  </div>
+  <p class="metrics" id="metrics"></p>
+</header>
+<main>
+  <section class="map" aria-label="Interactive 3D graph">
+    <div class="toolbar">
+      <p>Drag to orbit · Scroll to zoom · Select a term</p>
+      <div class="tools">
+        <button type="button" id="out" aria-label="Zoom out">−</button>
+        <button type="button" id="in" aria-label="Zoom in">+</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <div id="scene">
+      <canvas id="connections" aria-hidden="true"></canvas>
+      <div id="terms"></div>
+    </div>
+    <div class="legend" aria-label="Relationship legend">
+      <span class="jangle"><i></i>Jangle · different names, same rule</span>
+      <span class="jingle"><i></i>Jingle · same name, different event</span>
+      <span class="implication"><i></i>One-way implication</span>
+      <span class="unresolved"><i></i>Unresolved</span>
+    </div>
+  </section>
+  <aside aria-label="Term and pair evidence">
+    <label for="choose">Source-local term</label>
+    <select id="choose"></select>
+    <section id="selected" aria-live="polite"></section>
+    <section id="pair-detail" aria-live="polite" hidden></section>
+    <ul id="pairs" aria-label="Related term pairs"></ul>
+  </aside>
+</main>
+<script type="application/json" id="network-data">NETWORK_DATA</script>
+<script>
+"use strict";
+const {seed, nodes, links, points, stress, hops, pair_count: pairCount} =
+  JSON.parse(document.getElementById("network-data").textContent);
+const byId = id => document.getElementById(id);
+const scene = byId("scene");
+const canvas = byId("connections");
+const ink = canvas.getContext("2d");
+const choose = byId("choose");
+const relation = {
+  jangle: ["Jangle", "#086d55"], jingle: ["Jingle", "#a13856"],
+  implication: ["One-way implication", "#825709"], unresolved: ["Unresolved", "#536579"],
+  equivalent: ["Equivalent", "#086d55"],
+};
+const name = node => `${node.label} · ${node.source} · ${node.cohort.join(", ")}`;
+const percent = number => number === null ? "n/a" : `${(100 * number).toFixed(2)}%`;
+byId("dataset").textContent = `Jingle & Jangle · Synthetic control ${seed} · ${nodes.length} terms`;
+const metrics = byId("metrics");
+metrics.append("Normalized distance stress · ", element("strong", `2D ${percent(stress[2])}  /  3D ${percent(stress[3])}`),
+  document.createElement("br"), `${pairCount} connected pairs · lower is better`);
+
+function element(tag, value, className) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  if (className) item.className = className;
+  return item;
+}
+
+function sourceDetail(container, node, heading) {
+  container.append(element(heading, node.label));
+  const qualifier = node.exception ? " · protected pilot clause" : "";
+  container.append(element("p", `${node.source} · ${node.cohort.join(", ")} · ${node.hours ?? "unknown"}${node.hours === null ? "" : " h"}${qualifier}`, "meta"));
+  container.append(element("blockquote", node.quote));
+  container.append(element("p", `Source bytes ${node.span[0]}–${node.span[1]}`, "meta evidence"));
+}
+
+const first = nodes.findIndex((_, id) => ["jingle", "jangle"].every(kind =>
+  links.some(link => link.kind === kind && (link.a === id || link.b === id))));
+let selected = first < 0 ? 0 : first;
+let related = [];
+let focusedPair = null;
+const initial = {yaw: -0.24, pitch: 0.19, zoom: 1};
+let view = {...initial};
+const buttons = nodes.map((node, id) => {
+  const button = element("button", "", "term");
+  button.type = "button";
+  button.title = name(node);
+  button.setAttribute("aria-label", name(node));
+  const dot = element("span", "", "dot");
+  dot.setAttribute("aria-hidden", "true");
+  button.append(dot, element("span", node.label, "word"));
+  button.addEventListener("click", () => select(id));
+  byId("terms").append(button);
+  return button;
+});
+[...nodes.keys()].sort((a, b) => name(nodes[a]).localeCompare(name(nodes[b]))).forEach(id => {
+  const option = element("option", name(nodes[id]));
+  option.value = id;
+  choose.append(option);
+});
+
+function select(id) {
+  selected = id;
+  focusedPair = null;
+  choose.value = id;
+  buttons.forEach((button, index) => button.setAttribute("aria-pressed", index === id));
+  const detail = byId("selected");
+  detail.replaceChildren();
+  sourceDetail(detail, nodes[id], "h2");
+  byId("pair-detail").hidden = true;
+  const order = Object.keys(relation);
+  related = links.filter(link => link.a === id || link.b === id)
+    .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  const list = byId("pairs");
+  list.replaceChildren();
+  if (!related.length) list.append(element("li", "No scoped pair recorded.", "meta"));
+  for (const link of related) {
+    const neighbor = link.a === id ? link.b : link.a;
+    const row = element("li", "");
+    const button = element("button", `${nodes[neighbor].label} · ${nodes[neighbor].source}`, "pair");
+    button.type = "button";
+    button.addEventListener("click", () => inspect(link, neighbor));
+    row.append(element("div", relation[link.kind][0], `pair-type ${link.kind}`), button);
+    list.append(row);
+  }
+  draw();
+}
+
+function inspect(link, neighbor) {
+  focusedPair = link;
+  const detail = byId("pair-detail");
+  detail.hidden = false;
+  detail.replaceChildren();
+  const kind = relation[link.kind][0];
+  const distance = hops[selected][neighbor];
+  const projected = Math.hypot(...points[selected].map((x, axis) => x - points[neighbor][axis]));
+  const distanceNote = distance === undefined ? "No path in the distance graph"
+    : `Graph ${distance} ${distance === 1 ? "hop" : "hops"} · 3D distance ${projected.toFixed(2)}`;
+  detail.append(element("p", `${kind} · ${link.scope.join(", ")}`, `pair-type ${link.kind}`),
+    element("p", distanceNote, "meta"));
+  if (link.kind === "implication") {
+    const leftImpliesRight = link.relation === "left_implies_right";
+    const from = nodes[leftImpliesRight ? link.a : link.b];
+    const to = nodes[leftImpliesRight ? link.b : link.a];
+    detail.append(element("p", `${from.label} (${from.source}) → ${to.label} (${to.source}). Hour ${link.witness.tick} distinguishes the two rules.`, "meta"));
+  }
+  sourceDetail(detail, nodes[neighbor], "h3");
+  draw();
+}
+
+function draw() {
+  const {clientWidth: width, clientHeight: height} = scene;
+  const ratio = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+  }
+  ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ink.clearRect(0, 0, width, height);
+  const scale = Math.min(width / 12.4, height / 10) * view.zoom;
+  const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw);
+  const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const projected = points.map(([x, y, z]) => {
+    const rx = x * cy + z * sy;
+    const rz = z * cy - x * sy;
+    const depth = y * sp + rz * cp;
+    const perspective = 15 / (15 - depth);
+    return {x: width / 2 + rx * scale * perspective,
+      y: height / 2 + (y * cp - rz * sp) * scale * perspective, depth, perspective};
+  });
+
+  const neighbors = new Map(related.map(link => [link.a === selected ? link.b : link.a, link.kind]));
+  for (const link of links) {
+    const active = link.a === selected || link.b === selected;
+    if (!active && !["equivalent", "jangle", "implication"].includes(link.kind)) continue;
+    const a = projected[link.a], b = projected[link.b];
+    ink.setLineDash(["jingle", "unresolved"].includes(link.kind) ? [4, 5] : []);
+    ink.strokeStyle = relation[link.kind][1];
+    ink.globalAlpha = active ? (focusedPair && focusedPair !== link ? .32 : .73) : .15;
+    ink.lineWidth = link === focusedPair ? 2.5 : 1;
+    ink.beginPath();
+    ink.moveTo(a.x, a.y);
+    ink.lineTo(b.x, b.y);
+    ink.stroke();
+  }
+  ink.globalAlpha = 1;
+
+  const priority = id => id === selected ? 2 : (neighbors.has(id) ? 1 : 0);
+  const order = [...nodes.keys()].sort((a, b) =>
+    priority(b) - priority(a) || projected[b].depth - projected[a].depth);
+  const occupied = [];
+  order.forEach((id, rank) => {
+    const point = projected[id], button = buttons[id];
+    const font = Math.max(12, Math.min(20, 13 * point.perspective * Math.sqrt(view.zoom)));
+    const kind = neighbors.get(id);
+    button.style.left = `${point.x}px`;
+    button.style.top = `${point.y}px`;
+    button.style.fontSize = `${font}px`;
+    button.style.zIndex = id === selected ? nodes.length + 1 : nodes.length - rank;
+    button.style.opacity = id === selected || kind ? 1 : .68;
+    button.style.color = kind ? relation[kind][1] : "";
+    button.hidden = point.x < 8 || point.x > width - 8 || point.y < 8 || point.y > height - 8;
+    if (button.hidden) return;
+    ink.font = `${id === selected ? "bold " : ""}${font}px system-ui`;
+    const box = [point.x - 7, point.y - 10, point.x + 14 + ink.measureText(nodes[id].label).width, point.y + 10];
+    const overlaps = occupied.some(([l, t, r, b]) => box[0] < r && box[1] < b && box[2] > l && box[3] > t);
+    const compact = id !== selected && (overlaps || box[2] > width);
+    button.dataset.compact = compact;
+    if (!compact) occupied.push(box);
+  });
+}
+
+function zoom(multiplier) {
+  view.zoom = Math.max(.54, Math.min(3.2, view.zoom * multiplier));
+  draw();
+}
+
+byId("in").addEventListener("click", () => zoom(1.25));
+byId("out").addEventListener("click", () => zoom(.8));
+byId("reset").addEventListener("click", () => { view = {...initial}; draw(); });
+choose.addEventListener("change", () => select(Number(choose.value)));
+scene.addEventListener("wheel", event => {
+  // Leave browser magnification available when the user holds the modifier key.
+  if (event.ctrlKey || event.metaKey) return;
+  event.preventDefault();
+  const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scene.clientHeight : 1;
+  zoom(Math.exp(-event.deltaY * units * .0014));
+}, {passive: false});
+
+let drag = null;
+scene.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+});
+scene.addEventListener("pointermove", event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  if (!drag.moved) scene.setPointerCapture(event.pointerId);
+  scene.classList.add("dragging");
+  drag = {...drag, x: event.clientX, y: event.clientY, moved: true};
+  view.yaw += dx * .008;
+  view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + dy * .008));
+  draw();
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"]) {
+  scene.addEventListener(type, event => {
+    if (drag?.id === event.pointerId && (type !== "pointerleave" || !drag.moved)) {
+      drag = null;
+      scene.classList.remove("dragging");
+    }
+  });
+}
+new ResizeObserver(draw).observe(scene);
+select(selected);
+</script>
+</body>
+</html>

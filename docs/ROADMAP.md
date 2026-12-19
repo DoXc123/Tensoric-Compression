@@ -6,15 +6,19 @@ Organised by the pipeline in docs/VISION.md. Earlier roadmap: archive/2026-12/RO
 - [x] **F1 Stage 0 codec** · reference + XOR-residual columns, entropy counterexamples (`tensoric.py`, README)
 - [x] **F2 v0.2 differential codec** · rules as literal or parent + patch, closed reader, 1,635/1,635 (`docs/V0.2.md`)
 - [x] **F3 Synergy in miniature** · joint tables and pairwise XOR codes keep what totals lose (`docs/RELATIONAL-MODELS.md`, `docs/HIGHER-ORDER.md`)
-- [x] **F4 Structured scale** · 8M → 3.1M tokens with exact reconstruction on aligned synthetic records (archived status report)
+- [x] **F4 Structured scale** · 8M → 3.1M tokens with exact reconstruction on aligned synthetic records, read live in one request, 5/6 ([scale experiment](../competition/CONTEXT-SWEEP.md#read-live))
 - [x] **F5 Scoped retrieval** · 1,584/1,584 on the held-out authored archive (`retrieval_archive.py`)
 - [x] **F6 Width harness v3** · completed. Null and underpowered (KI-001, KI-002). Paused.
 
 ## Back on course: base + deltas (decision 0001)
-- [ ] **M1 Synthesized base in the codec** · extend `compressor.py` so a message can carry a base that is
-      no source's rule, with every source as a delta from it. Compare no base, medoid (existing source)
-      and an LLM-written base on the v0.2 fixture and a larger synthetic set.
-- [ ] **M2 Description-length meter** · measure L(base) + Σ L(delta_i | base) in tokens, and in bits via
+See the [technical architecture](ARCHITECTURE.md) and [proposed wire contract](V0.3.md).
+The [implementation and exception audit](LOSS-AUDIT.md) covers the first M1/M2 engines,
+the planted corpus and the partial M4 replay. Automatic discovery and model bits remain open.
+
+- [ ] **M1 Synthesized base in the codec** · add a v0.3 encoder and closed decoder alongside v0.2.
+      Accept a written base that matches no single source. Preserve each local meaning and choose
+      storage routes by full cost, with aliases, source parents and literals still available.
+- [ ] **M2 Description-length meter** · account for the entire message in bytes first, then tokens and bits via
       token probabilities from an open-weight model on the RTX desktop. Report alongside reader accuracy.
 - [ ] **M3 Planted-concept corpus** · a synthetic prose corpus with known shared concepts and
       jingle–jangle pairs planted at controlled distances, plus held-out questions split into
@@ -27,6 +31,17 @@ Organised by the pipeline in docs/VISION.md. Earlier roadmap: archive/2026-12/RO
       more false merges.
 - [ ] **M6 Tensor factorization baseline** · a non-LLM decomposition of the extracted tensor proposes the base.
       The LLM-written base must beat it.
+
+- [ ] **M7 Codebase trial** · engine v0.5 at 200K, 1M and full windows on 2.4M tokens of real code with planted changes, proposals checked by
+      execution. Two live runs completed, both with the full arm's findings lost (KI-007). The context-size question is open and
+      needs six repeats. See [CODEBASE](CODEBASE.md#results).
+- [ ] **M8 Discovery-driven retrieval** · [v0.6 offline results](V0.6.md) and [live reader pilot](COMBINED.md).
+      No gain over expanded BM25 in the pilot. Repeat across disjoint target families with matched
+      writer output, synthesis passes and execution budgets.
+
+- [ ] **M9 Join the two halves** · the model finds the shared structure in a real collection larger than its window, and code
+      stores the exact values. F4 supplied the structure, and M7 found it at 2.6M tokens. Compare with search, summaries and exact
+      storage at matched cost.
 
 ## Later
 - [ ] **L1 Conceptual transport and cycles** · partial maps between frameworks, cycle tests with the three

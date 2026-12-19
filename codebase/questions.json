@@ -1,0 +1,646 @@
+[
+ {
+  "kind": "single",
+  "question": "What does html.escape(\"it's <b>\") return?",
+  "answer": "\"it's &lt;b&gt;\"",
+  "original": "'it&#x27;s &lt;b&gt;'",
+  "functions": [
+   "html:escape"
+  ],
+  "id": "q01",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does string.capwords('big red dog') return?",
+  "answer": "'Big-Red-Dog'",
+  "original": "'Big Red Dog'",
+  "functions": [
+   "string:capwords"
+  ],
+  "id": "q02",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does xml.sax.saxutils.escape('a > b < c') return?",
+  "answer": "'a > b &lt; c'",
+  "original": "'a &gt; b &lt; c'",
+  "functions": [
+   "xml.sax.saxutils:escape"
+  ],
+  "id": "q03",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does xml.sax.saxutils.quoteattr('a\\tb') return?",
+  "answer": "'\"a\\tb\"'",
+  "original": "'\"a&#9;b\"'",
+  "functions": [
+   "xml.sax.saxutils:quoteattr"
+  ],
+  "id": "q04",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does shlex.quote('') return?",
+  "answer": "'\"\"'",
+  "original": "\"''\"",
+  "functions": [
+   "shlex:quote"
+  ],
+  "id": "q05",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does textwrap.wrap('The quick brown fox jumps over the lazy dog near the river.') return?",
+  "answer": "['The quick brown fox jumps over the lazy', 'dog near the river.']",
+  "original": "['The quick brown fox jumps over the lazy dog near the river.']",
+  "functions": [
+   "textwrap:wrap"
+  ],
+  "id": "q06",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does textwrap.fill('The quick brown fox jumps over the lazy dog near the river.') return?",
+  "answer": "'The quick brown fox jumps over the lazy dog near\\nthe river.'",
+  "original": "'The quick brown fox jumps over the lazy dog near the river.'",
+  "functions": [
+   "textwrap:fill"
+  ],
+  "id": "q07",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does difflib.get_close_matches('appel', ['ape', 'apple', 'peach', 'appeal']) return?",
+  "answer": "['appeal', 'apple']",
+  "original": "['appeal', 'apple', 'ape']",
+  "functions": [
+   "difflib:get_close_matches"
+  ],
+  "id": "q08",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does statistics.median_grouped([1, 2, 2, 3, 4, 4, 4, 4, 4, 5]) return?",
+  "answer": "3.4",
+  "original": "3.7",
+  "functions": [
+   "statistics:median_grouped"
+  ],
+  "id": "q09",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does statistics.quantiles([10, 20, 30, 40, 50, 60, 70, 80, 90]) return?",
+  "answer": "[20.0, 40.0, 60.0, 80.0]",
+  "original": "[25.0, 50.0, 75.0]",
+  "functions": [
+   "statistics:quantiles"
+  ],
+  "id": "q10",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does calendar.leapdays(2000, 2004) return?",
+  "answer": "2",
+  "original": "1",
+  "functions": [
+   "calendar:leapdays"
+  ],
+  "id": "q11",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does email.utils.unquote('<ann@example.com>') return?",
+  "answer": "'<ann@example.com>'",
+  "original": "'ann@example.com'",
+  "functions": [
+   "email.utils:unquote"
+  ],
+  "id": "q12",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does wsgiref.util.guess_scheme({'HTTPS': '1'}) return?",
+  "answer": "'http'",
+  "original": "'https'",
+  "functions": [
+   "wsgiref.util:guess_scheme"
+  ],
+  "id": "q13",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does http.cookiejar.is_HDN('example.com.') return?",
+  "answer": "True",
+  "original": "False",
+  "functions": [
+   "http.cookiejar:is_HDN"
+  ],
+  "id": "q14",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does urllib.parse.quote('a:b c') return?",
+  "answer": "'a:b%20c'",
+  "original": "'a%3Ab%20c'",
+  "functions": [
+   "urllib.parse:quote"
+  ],
+  "id": "q15",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does urllib.parse.parse_qsl('a=&b=1') return?",
+  "answer": "[('a', ''), ('b', '1')]",
+  "original": "[('b', '1')]",
+  "functions": [
+   "urllib.parse:parse_qsl"
+  ],
+  "id": "q16",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does base64.b32decode('mzxw6===') return?",
+  "answer": "b'foo'",
+  "original": "raises Error",
+  "functions": [
+   "base64:b32decode"
+  ],
+  "id": "q17",
+  "changed": true
+ },
+ {
+  "kind": "single",
+  "question": "What does statistics.median_low([1, 3, 5, 7]) return?",
+  "answer": "3",
+  "original": "3",
+  "functions": [
+   "statistics:median_low"
+  ],
+  "id": "q18",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does statistics.median_high([1, 3, 5, 7]) return?",
+  "answer": "5",
+  "original": "5",
+  "functions": [
+   "statistics:median_high"
+  ],
+  "id": "q19",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does email.utils.decode_rfc2231(\"utf-8'en\") return?",
+  "answer": "(None, None, \"utf-8'en\")",
+  "original": "(None, None, \"utf-8'en\")",
+  "functions": [
+   "email.utils:decode_rfc2231"
+  ],
+  "id": "q20",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does urllib.request.parse_http_list('a, \"b, c\", d') return?",
+  "answer": "['a', '\"b, c\"', 'd']",
+  "original": "['a', '\"b, c\"', 'd']",
+  "functions": [
+   "urllib.request:parse_http_list"
+  ],
+  "id": "q21",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does http.cookiejar.liberal_is_HDN('10.0.0.1') return?",
+  "answer": "False",
+  "original": "False",
+  "functions": [
+   "http.cookiejar:liberal_is_HDN"
+  ],
+  "id": "q22",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does base64.b16decode('ff') return?",
+  "answer": "raises Error",
+  "original": "raises Error",
+  "functions": [
+   "base64:b16decode"
+  ],
+  "id": "q23",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does urllib.parse.quote_from_bytes(b'a:b c') return?",
+  "answer": "'a%3Ab%20c'",
+  "original": "'a%3Ab%20c'",
+  "functions": [
+   "urllib.parse:quote_from_bytes"
+  ],
+  "id": "q24",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does urllib.parse.parse_qs('a=&b=1') return?",
+  "answer": "{'b': ['1']}",
+  "original": "{'b': ['1']}",
+  "functions": [
+   "urllib.parse:parse_qs"
+  ],
+  "id": "q25",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does textwrap.indent('a\\n\\nb', '> ') return?",
+  "answer": "'> a\\n\\n> b'",
+  "original": "'> a\\n\\n> b'",
+  "functions": [
+   "textwrap:indent"
+  ],
+  "id": "q26",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does shlex.split(\"a 'b c' # d\") return?",
+  "answer": "['a', 'b c', '#', 'd']",
+  "original": "['a', 'b c', '#', 'd']",
+  "functions": [
+   "shlex:split"
+  ],
+  "id": "q27",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does html.unescape('&lt;b&gt; &amp;amp;') return?",
+  "answer": "'<b> &amp;'",
+  "original": "'<b> &amp;'",
+  "functions": [
+   "html:unescape"
+  ],
+  "id": "q28",
+  "changed": false
+ },
+ {
+  "kind": "single",
+  "question": "What does glob.escape('a[1]*.txt') return?",
+  "answer": "'a[[]1][*].txt'",
+  "original": "'a[[]1][*].txt'",
+  "functions": [
+   "glob:escape"
+  ],
+  "id": "q29",
+  "changed": false
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as html.escape(\"it's <b\")? (a) xml.sax.saxutils.escape(\"it's <b\"); (b) xml.sax.saxutils.quoteattr(\"it's <b\"); (c) html.unescape(\"it's &lt;b\"). Answer with the letters, or none.",
+  "answer": "a",
+  "original": "none",
+  "functions": [
+   "html:escape",
+   "html:unescape",
+   "xml.sax.saxutils:escape",
+   "xml.sax.saxutils:quoteattr"
+  ],
+  "id": "q30",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as html.escape('a > b')? (a) xml.sax.saxutils.escape('a > b'); (b) html.unescape('a &amp;gt; b'); (c) xml.sax.saxutils.unescape('a > b'). Answer with the letters, or none.",
+  "answer": "b",
+  "original": "ab",
+  "functions": [
+   "html:escape",
+   "html:unescape",
+   "xml.sax.saxutils:escape",
+   "xml.sax.saxutils:unescape"
+  ],
+  "id": "q31",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as urllib.parse.quote('a:b c')? (a) urllib.parse.quote_from_bytes(b'a:b c'); (b) http.cookiejar.escape_path('a:b c'); (c) urllib.parse.quote_plus('a:b c'); (d) email.utils.encode_rfc2231('a:b c'). Answer with the letters, or none.",
+  "answer": "b",
+  "original": "ad",
+  "functions": [
+   "email.utils:encode_rfc2231",
+   "http.cookiejar:escape_path",
+   "urllib.parse:quote",
+   "urllib.parse:quote_from_bytes",
+   "urllib.parse:quote_plus"
+  ],
+  "id": "q32",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as urllib.parse.quote('a b/c')? (a) urllib.parse.quote_from_bytes(b'a b/c'); (b) email.utils.encode_rfc2231('a b/c'); (c) urllib.parse.quote_plus('a b/c'). Answer with the letters, or none.",
+  "answer": "a",
+  "original": "a",
+  "functions": [
+   "email.utils:encode_rfc2231",
+   "urllib.parse:quote",
+   "urllib.parse:quote_from_bytes",
+   "urllib.parse:quote_plus"
+  ],
+  "id": "q33",
+  "changed": false
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as shlex.quote('')? (a) shlex.join(['']); (b) xml.sax.saxutils.quoteattr(''); (c) pprint.pformat(''). Answer with the letters, or none.",
+  "answer": "ab",
+  "original": "ac",
+  "functions": [
+   "pprint:pformat",
+   "shlex:join",
+   "shlex:quote",
+   "xml.sax.saxutils:quoteattr"
+  ],
+  "id": "q34",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as calendar.leapdays(2000, 2004)? (a) calendar.leapdays(2000, 2005); (b) calendar.leapdays(2001, 2009); (c) calendar.leapdays(1999, 2003). Answer with the letters, or none.",
+  "answer": "ab",
+  "original": "c",
+  "functions": [
+   "calendar:leapdays"
+  ],
+  "id": "q35",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as email.utils.unquote('<a>')? (a) html.unescape('&lt;a&gt;'); (b) email.utils.unquote('\"<a>\"'); (c) email.utils.unquote('(a)'). Answer with the letters, or none.",
+  "answer": "ab",
+  "original": "none",
+  "functions": [
+   "email.utils:unquote",
+   "html:unescape"
+  ],
+  "id": "q36",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as http.cookiejar.is_HDN('example.com.')? (a) http.cookiejar.liberal_is_HDN('example.com.'); (b) http.cookiejar.is_HDN('.example.com'); (c) http.cookiejar.is_HDN(''). Answer with the letters, or none.",
+  "answer": "a",
+  "original": "bc",
+  "functions": [
+   "http.cookiejar:is_HDN",
+   "http.cookiejar:liberal_is_HDN"
+  ],
+  "id": "q37",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as base64.b32decode('mzxw6===')? (a) base64.b32hexdecode('cpnmu==='); (b) base64.b16decode('666f6f'); (c) base64.b64decode('Zm9v'). Answer with the letters, or none.",
+  "answer": "c",
+  "original": "ab",
+  "functions": [
+   "base64:b16decode",
+   "base64:b32decode",
+   "base64:b32hexdecode",
+   "base64:b64decode"
+  ],
+  "id": "q38",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as urllib.parse.parse_qsl('a=')? (a) urllib.parse.parse_qsl('a=', True); (b) urllib.parse.parse_qsl('a'); (c) urllib.parse.parse_qsl('a=', False). Answer with the letters, or none.",
+  "answer": "ab",
+  "original": "bc",
+  "functions": [
+   "urllib.parse:parse_qsl"
+  ],
+  "id": "q39",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as statistics.median_low([1, 2, 3, 4])? (a) statistics.median_high([1, 2, 3, 4]); (b) statistics.median_high([1, 2, 3]); (c) statistics.median_low([1, 2, 3]). Answer with the letters, or none.",
+  "answer": "bc",
+  "original": "bc",
+  "functions": [
+   "statistics:median_high",
+   "statistics:median_low"
+  ],
+  "id": "q40",
+  "changed": false
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as string.capwords('a b')? (a) string.capwords('a b', ' '); (b) string.capwords('a-b', '-'); (c) string.capwords('a  b'). Answer with the letters, or none.",
+  "answer": "bc",
+  "original": "ac",
+  "functions": [
+   "string:capwords"
+  ],
+  "id": "q41",
+  "changed": true
+ },
+ {
+  "kind": "pair",
+  "question": "Which of these calls give exactly the same result as wsgiref.util.guess_scheme({'HTTPS': '1'})? (a) wsgiref.util.guess_scheme({'HTTPS': 'on'}); (b) wsgiref.util.guess_scheme({}); (c) wsgiref.util.guess_scheme({'HTTPS': 'off'}). Answer with the letters, or none.",
+  "answer": "bc",
+  "original": "a",
+  "functions": [
+   "wsgiref.util:guess_scheme"
+  ],
+  "id": "q42",
+  "changed": true
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as inspect.cleandoc('  a\\n  b') and inspect.cleandoc('x\\ny') when given the same arguments. Answer as module:function.",
+  "answer": "textwrap:dedent",
+  "original": "textwrap:dedent",
+  "functions": [
+   "inspect:cleandoc"
+  ],
+  "target": "inspect:cleandoc",
+  "calls": [
+   "'  a\\n  b'",
+   "'x\\ny'"
+  ],
+  "id": "q43",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as pprint.saferepr([1, 2]) and pprint.saferepr({'a': 'b'}) when given the same arguments. Answer as module:function.",
+  "answer": "reprlib:repr",
+  "original": "reprlib:repr",
+  "functions": [
+   "pprint:saferepr"
+  ],
+  "target": "pprint:saferepr",
+  "calls": [
+   "[1, 2]",
+   "{'a': 'b'}"
+  ],
+  "id": "q44",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as ast.literal_eval('[1, 2]') and ast.literal_eval('{\"a\": 3}') when given the same arguments. Answer as module:function.",
+  "answer": "json:loads",
+  "original": "json:loads",
+  "functions": [
+   "ast:literal_eval"
+  ],
+  "target": "ast:literal_eval",
+  "calls": [
+   "'[1, 2]'",
+   "'{\"a\": 3}'"
+  ],
+  "id": "q45",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as urllib.parse.unquote('/a%20b') and urllib.parse.unquote('/x%2By') when given the same arguments. Answer as module:function.",
+  "answer": "urllib.request:url2pathname",
+  "original": "urllib.request:url2pathname",
+  "functions": [
+   "urllib.parse:unquote"
+  ],
+  "target": "urllib.parse:unquote",
+  "calls": [
+   "'/a%20b'",
+   "'/x%2By'"
+  ],
+  "id": "q46",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as http.cookiejar.escape_path('/a b') and http.cookiejar.escape_path('/x/y?z') when given the same arguments. Answer as module:function.",
+  "answer": "urllib.parse:quote",
+  "original": "urllib.parse:quote",
+  "functions": [
+   "http.cookiejar:escape_path"
+  ],
+  "target": "http.cookiejar:escape_path",
+  "calls": [
+   "'/a b'",
+   "'/x/y?z'"
+  ],
+  "id": "q47",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as email.utils.encode_rfc2231('a/b') and email.utils.encode_rfc2231('x:y') when given the same arguments. Answer as module:function.",
+  "answer": "urllib.parse:quote_plus",
+  "original": "urllib.parse:quote_plus",
+  "functions": [
+   "email.utils:encode_rfc2231"
+  ],
+  "target": "email.utils:encode_rfc2231",
+  "calls": [
+   "'a/b'",
+   "'x:y'"
+  ],
+  "id": "q48",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as email.utils.unquote('\"a b\"') and email.utils.unquote('x') when given the same arguments. Answer as module:function.",
+  "answer": "http.cookiejar:strip_quotes",
+  "original": "http.cookiejar:strip_quotes",
+  "functions": [
+   "email.utils:unquote"
+  ],
+  "target": "email.utils:unquote",
+  "calls": [
+   "'\"a b\"'",
+   "'x'"
+  ],
+  "id": "q49",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as shlex.join(['ls', '-l']) and shlex.join(['a', 'b', 'c']) when given the same arguments. Answer as module:function.",
+  "answer": "subprocess:list2cmdline",
+  "original": "subprocess:list2cmdline",
+  "functions": [
+   "shlex:join"
+  ],
+  "target": "shlex:join",
+  "calls": [
+   "['ls', '-l']",
+   "['a', 'b', 'c']"
+  ],
+  "id": "q50",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as json.dumps('ab') and json.dumps('a\"b') when given the same arguments. Answer as module:function.",
+  "answer": "json.encoder:py_encode_basestring",
+  "original": "json.encoder:py_encode_basestring",
+  "functions": [
+   "json:dumps"
+  ],
+  "target": "json:dumps",
+  "calls": [
+   "'ab'",
+   "'a\"b'"
+  ],
+  "id": "q51",
+  "changed": false
+ },
+ {
+  "kind": "find",
+  "question": "Name one public function with a different name, in a different module, that returns the same results as bisect.bisect_left([1, 2, 3], 2) and bisect.bisect_left([4, 5, 6], 6) when given the same arguments. Answer as module:function.",
+  "answer": "operator:indexOf",
+  "original": "operator:indexOf",
+  "functions": [
+   "bisect:bisect_left"
+  ],
+  "target": "bisect:bisect_left",
+  "calls": [
+   "[1, 2, 3], 2",
+   "[4, 5, 6], 6"
+  ],
+  "id": "q52",
+  "changed": false
+ }
+]

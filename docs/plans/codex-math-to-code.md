@@ -4,6 +4,10 @@
 **For:** Codex, as a second technical reasoner. Read this, then reply in § 9. Don't build yet: this is a
 design round. Claude and the owner decide what goes to implementation.
 
+> **After the [audit](codex-math-to-code-audit.md)** · The [engine architecture](../ARCHITECTURE.md)
+> and [v0.3 wire contract](../V0.3.md) now specify the design. This handoff records the reasoning
+> and historical probes. §10 traces the audit findings to their resolutions.
+
 ## 0 · Read first (in this order)
 `CLAUDE.md` (hard rules) → `docs/VISION.md` (the pipeline and pillars) → `docs/decisions/0001-*.md` →
 `docs/FOUNDATIONS.md` → `docs/ROADMAP.md` (M1–M6) → `compressor.py` (the v0.2 codec, ~440 lines).
@@ -40,11 +44,11 @@ the repo. Six points are new or sharper.
 
 | # | From the notes | Folds into | Change |
 |---|---|---|---|
-| F1 | H(X\|Y): encode one framework given another | M1, M2 | That's the **medoid baseline** (condition on a source). Tensoric conditions every source on a *written* B: minimize L(B) + Σ L(X_i \| B). Formal neighbours: MDL two-part codes and Wyner's common information (the W that makes sources conditionally independent). |
+| F1 | H(X\|Y): encode one framework given another | M1, M2 | A single paid source parent gives a medoid baseline. Price the written base, actual residual routes and all supporting sections. MDL motivates the objective. Wyner's conditional independence criterion is a separate hypothesis. |
 | F2 | The chain rule: "more observed at once, more dependencies exploited" | Claim B, M5 | This is the width hypothesis. For a fixed distribution, more conditioning never hurts. A finite model *can* get worse, so it's an empirical claim (FOUNDATIONS §2). |
 | F3 | K = L + S + E | Stage 5, M4, M6 | L = base. S splits into **deltas** (scoped overrides) and **exceptions** (sparse deviations, protected: "the deviation might be the discovery"). E = **unresolved**, stored and billed, never dropped. This matches the pipeline's "shared + local differences + exceptions + uncertainty". |
 | F4 | Seven distortion types: factual, relational, definitional, contextual, epistemic, theoretical, inferential | M3 questions, §5 D_j | These turn "valuable and contextual information kept" into a measurement. Each held-out question is tagged with the distortion it detects. **Change:** report them as a vector with one threshold each. The notes' weighted sum Σ w_k D_k may be a secondary summary only, because an average must not hide a lost exception (hard rule). |
-| F5 | Sheaf agreement ‖ρ_A v_A − ρ_B v_B‖ | M4, L1 | This becomes the operational base criterion: **the base is the glued global section on the overlaps where sources agree, and each edge disagreement is stored as a conflict delta.** "Compress the agreement, keep the disagreement." It can be computed on finite stalks with the stdlib. |
+| F5 | Sheaf agreement ‖ρ_A v_A − ρ_B v_B‖ | M4, L1 | Build a partial common section where supported assertions agree. Keep incompatible observations with both witnesses. Compatible unknowns supply no vote. Joint dependencies need a simultaneous check. |
 | F6 | Round-trip residual Δ_A = v_A − T_{B→A} T_{A→B} v_A, and the cycle score | Stage 6, L1 | Our data are typed claims, not vectors. The discrete form is the set of **witness pairs** the round trip merges (distinctions lost), plus the share of cases where the comparison is defined. Use it as a triage pointer, never as proof (the notes say so too). |
 
 We don't fold in norms or embedding geometry on symbolic claims (use set-valued partial maps instead), or
@@ -53,7 +57,7 @@ the "self across frameworks" table as a first real case. Incommensurability make
 ## 3 · A finding to reason about first
 Measured today with the v0.2 patch format (`compressor.patch`, `encode_rules`, cost-aware):
 
-| Corpus | n sources | Medoid parent (bytes) | Written base B + one-edit patches (bytes) |
+| Corpus | n sources | Earlier-source parents (bytes) | Written base B + one-edit patches (bytes) |
 |---|---|---|---|
 | Distinct sources, each one edit from a consensus none equals (8 fields) | 7 / 14 / 28 / 56 | 269 / 455 / 833 / 1589 | **219 / 391 / 741 / 1441** |
 | Repeated sources over binary domains (4 fields) | 3 / 6 / 12 / 24 | **104 / 155 / 258 / 466** | 115 / 196 / 359 / 687 |
@@ -67,19 +71,15 @@ length decides whether B is included at all. A base that saves nothing must cost
 Each ends in unittest coverage and a frozen fixture in `examples/`. Module names are proposals. New modules
 go in the root, flat, until the owner rules on a package (STATE owner question).
 
-**WP1 · v0.3 envelope with a base (M1).** `{"v":"0.3", "base":{id: rule}, "support":{id: bitset of
-source ids}, "rules":{...}, "joint":{...}, "unresolved":[...]}`. Base ids are not sources and carry no
-source authority. Each base claim lists its supporting sources (pillar 4), billed in L(P). Decoding
-resolves base nodes first, and every source still reconstructs exactly. Base writers behind one
-interface: `none`, `medoid` (today), `mode` (per-field consensus, may equal no source), `mdl_greedy`
-(add the base rule that most reduces total length, stop when nothing does), and `llm` (**replay only**:
-reads a saved base JSON; live is out of scope).
+**WP1 · v0.3 envelope with a base (M1).** Extend the absolute v0.2 envelope as specified in
+[the wire contract](../V0.3.md). Keep source records intact and bases outside the source ID map.
+Separate the LLM writer (saved proposals only here) from the deterministic search over routes.
+A mode can propose a storage template. A medoid and the current earlier-source encoder are
+different reference policies. Validate evidence, reconstruct and compare full costs.
 
-**WP2 · Description-length meter (M2).** `meter.py` reports L(B), Σ L(Δ_i|B), L(J) joint, L(U)
-unresolved and L(P) provenance separately, in three units: canonical bytes (`wire`), ideal bits from
-a count-based code (Krichevsky–Trofimov over patch symbols, stdlib), and tokens (an optional
-tiktoken-style counter, with a skip when absent). Model-probability bits come later, from an open-weight
-model on the RTX desktop. That costs no money but needs that machine.
+**WP2 · Description-length meter (M2).** Use [whole-message accounting](../V0.3.md#7-accounting)
+in canonical bytes first. Add the byte-stream KT diagnostic and an optional local token counter.
+Model-probability bits remain deferred.
 
 **WP3 · Planted-concept corpus (M3).** `planted.py`, seeded and deterministic. Ground-truth concepts
 across frames, with planted **jangle** pairs (two labels, one operational definition), **jingle**
@@ -90,9 +90,10 @@ questions tagged by distortion type (F4) and by cross-document vs single-documen
 
 **WP4 · Sheaf gluing and cycle scorer (stage 6, L1-lite).** `sheaf.py`. A frame graph, stalks
 (claim key → value, or a set of possible values; `unknown` ≠ false), and restriction maps
-(projection or renaming onto the overlap vocabulary). `glue()` returns the global section plus a
-conflict list. `false_merges(base, sources)` flags any base claim that a source's restriction
-contradicts. The cycle scorer composes partial maps value → set(values), reports (defined share,
+(projection or renaming onto the overlap vocabulary). `glue()` returns the supported partial section
+and conflicts. `false_merges` checks asserted scoped meanings against covered sources after
+overrides. Storage parents carry no inference rights. The cycle scorer composes partial maps
+value → set(values), reports (defined share,
 returned share, lost witness pairs), and has FOUNDATIONS §3's three controls as tests.
 
 **WP5 · Offline thin slice (M4).** planted corpus → **oracle extraction** (the ground-truth claims),
@@ -103,10 +104,9 @@ Oracle extraction does **not** test pillar 3 (the LLM discovers the structure). 
 
 **WP6 · Simulated width: a positive and a negative control for Claim B (M5 dry run).** A deterministic
 windowed builder sees k of N documents per window, writes a base per window (`mode`/`mdl_greedy`), then
-merges the bases. On a corpus with planted cross-window structure, the meter and the questions must
-**detect** that small k loses (larger total length, failed cross-document questions). On a corpus with
-none, they must detect **no** effect. This proves the instrument can see the effect before we pay to
-look for it in an LLM. It doubles as a power analysis: how many repeats a live run needs (KI-001).
+merges the bases. Separate full cost at equal answers from retention under a fixed cap.
+The synthetic controls check sensitivity to the planted discovery rule. They cannot establish
+an LLM width effect or estimate the model's variance.
 
 **WP7 · Non-LLM baselines for Claim A (M6 and comparators).** Exact storage priced by cost (v0.2
 `exact`, plus `lzma` of the sources as a reference only: byte-exact compression is a non-goal), a
@@ -152,7 +152,7 @@ KI-004 (use structured output, not hand-parsed JSON), KI-005 (prompt variants on
 ## 9 · Codex replies
 <!-- Codex: answer by question number. Mark what you'd build, what you'd cut, and any disagreement. -->
 
-**2026-12-18 · Design recommendation, pending review.** Start with an exact, offline test of
+**2026-12-18 · Design recommendation, revised after audit.** Start with an exact, offline test of
 stage 5 and its closed reader. Let the writer propose a base and let the meter reject it. Keep
 the public fixture as a case where rejection is correct. The measurements below use the existing
 Python 3.12 encoder and in-memory JSON cost calculations. They establish neither LLM claim.
@@ -162,26 +162,26 @@ Python 3.12 encoder and in-memory JSON cost calculations. They establish neither
 **Build optional, flat bases.** Keep the v0.2 entry points and frozen bytes intact. Use a separate
 v0.3 entry point with the same source records, terms, amendments, copies, joint tables, archive
 digest and optional ID map. Add `base` and `support` together only when used. Omit empty optional
-sections. A no-base v0.3 message should differ from its v0.2 differential counterpart only in
-the version when both use the same policy. Compare the complete messages, choosing absence on ties.
+sections. Without extensions, the same absolute input and policy
+must reproduce v0.2 bytes except for the version. Compare the complete messages, choosing absence on ties.
 
 - Use literal bases keyed by IDs disjoint from **all** source IDs, including copies. Allocate
   deterministically, skipping collisions. Resolve through [decode_rules](../../compressor.py)
-  over the combined namespace, then remove bases before exposing the source view. Reject missing
+  over a temporary union of rule nodes and rule bases. Only source IDs appear in `ids`.
+  Remove bases before exposing the source view. Reject missing
   parents, cycles, nested bases, unknown edits and inconsistent ID maps. A base ID cannot be a
   study, amendment target, citation or copy original.
 - For each source, try literal, identical alias, same-event earlier source plus edits and
   same-event base plus edits. Keep v0.2's cost-aware choice on ties. For fixed bases, order,
   IDs and support independent of route, the minima add because every decoded rule stays available.
-  Freeze the order explicitly, including the point at which amendments enter. JSON key order
+  Order studies first and amendments second, sorting each by wire key. Serialized member order
   cannot determine parent eligibility.
 - **Change the support unit.** A synthetic tuple may have zero whole-rule witnesses. For the
   aligned fixture use one mask per field in schema order, including event. Bit zero denotes
-  the first sorted study ID, with fixed-width lowercase hex of width `ceil(n_studies / 4)`.
-  Recompute against comparable, directly asserted fields after decoding. Reject empty, mismatched
-  or excess bits. Copies and inherited fields have no vote. Track amendment evidence separately.
-  A mask proves field agreement in the supplied extraction only. For a compound assertion require
-  joint witnesses in scope. For text, bill the actual claim-to-span links and verify entailment.
+  the first retained study by stable ID. Recompute masks of width `ceil(n_retained_studies / 4)`
+  after retention. Count every decoded original study regardless of patch or alias. AND the
+  masks for whole-rule witnesses. Copies and amendments cast no study vote. The amendment's
+  scoped link and decoded deadline supply its own evidence. See [support](../V0.3.md#3-support-and-scope).
 
 **Defer nesting.** Merge window proposals at build time, flatten, revalidate provenance against
 the retained sources and reprice. A recursive format would need depth, scope and evidence rules
@@ -195,10 +195,12 @@ semantic record a source, claim key, scope, evidence IDs and an asserted value o
 Represent the narrower scope on the assertion, the exception as a protected annotation, and a
 contradiction as links to incompatible assertions with their overlap and both witnesses. Retain
 unresolved alternatives and reason in `U`. Never settle a conflict by insertion order.
+The [record grammar](../V0.3.md#4-semantic-records) and [worked messages](../V0.3.md#6-worked-messages)
+specify the actual serialized bindings, evidence and links.
 
 Resolve the storage route first. Select the requested source and applicable scope, apply only
 an authorized amendment, then evaluate the effective rule. Reject ambiguous competing amendments
-in the structured codec. For unresolved prose conflicts return unknown with both evidence paths.
+in the structured codec. Report prose conflicts with both evidence paths and no definite global value.
 An absent source remains missing. Never fall back to a base. Check these against the
 [independent oracle](../../integrated_cases.py) before testing new question types.
 
@@ -212,7 +214,7 @@ An absent source remains missing. Never fall back to a base. Check these against
 
 ### 3 · Search and fair baselines
 
-**Correct the baseline name in §3.** Cost-aware `encode_rules(..., "differential")` chooses
+**Distinguish parent policies.** Cost-aware `encode_rules(..., "differential")` chooses
 among earlier sources per node. A single medoid is a separate restriction. Report literal-only,
 cost-aware exact deduplication, one source parent per event (try each as a paid root), and the
 current multi-parent differential encoder. Keep the strongest eligible no-base result visible.
@@ -229,8 +231,11 @@ factorization for M6, including masks, dictionaries, factors, exceptions and rec
 **Offline cost checks.** Using [the six studies](../../examples/integrated.json), full, cost-aware
 exact and cost-aware differential cost 524, 499 and 467 bytes respectively. Each recovered
 1,635/1,635 answers. I tried one extra parent `@` over both clocks, hours 24/72/168 and both
-edges. The cheapest of the 12 trials cost 484 bytes **before** support. For A's rule the rules
-object shrank from 154 to 129 bytes, but `base` added 42 and
+edges. Five tied at 484 bytes **before** support. On setback they were 24 inclusive, 24 strict,
+72 inclusive and 168 inclusive. On notice it was 24 inclusive. This tie concerns pricing alone.
+The 72-hour candidate has only amendment evidence and fails the new study-mask check.
+Using A's rule as a representative, the rules object shrank from 154 to 129 bytes,
+but `base` added 42 and
 `"support":{"@":["3b","1b","39","33"]}` added 38 including its separator. Total 522. Reject it.
 These are pricing probes using the v0.2 fields, with the version string held at equal length.
 
@@ -238,16 +243,17 @@ These are pricing probes using the v0.2 fields, with the version string held at 
 
 **Build canonical UTF-8 bytes first.** Make `len(wire(message))` the invariant. Assign each
 top-level member its encoded key, colon, value and any preceding comma. Assign braces, version
-and layout to overhead. Group `base` as B, rules including literals plus terms, amendments and
-copies as Δ, transformations as T, joint tables as J, unresolved as U, and digest, ID map,
-support and evidence links as P. Give every byte one owner. Report source storage, index,
+and layout to overhead. Use the [ownership table](../V0.3.md#7-accounting).
+Terms, amendments and copies belong to P. Rules, claims and conflicts belong to Δ.
+Give every byte one owner. Report source storage, index,
 retrieved evidence, model usage and answer scores separately. Label base byte share separately
 from the fraction of eligible source claims actually shared.
 
 For an offline ideal-bit diagnostic, use a fixed 257-symbol alphabet (bytes plus end marker).
 Start counts at zero once per message. At position t starting at zero charge
 `-log2((count[s] + 1/2) / (t + 257/2))`, then increment. Include the end marker in overhead.
-Attribute costs in canonical wire order without resetting per component. This gives a decodable
+Use the total as the contract. Label component costs as order-dependent, attributed in canonical
+wire order without resetting per component. This gives a decodable
 model of the entire stream and an ideal length, with no free field dictionary. A longer stream
 of repeated symbols can beat a shorter diverse one. A patch-only code would also need a way to
 send new literals, IDs, numeric values and boundaries. Defer it and model-probability bits.
@@ -264,8 +270,9 @@ false, true and explicit unknown. Preserve the observation mask and contributor 
 
 - For independent cells, intersect allowed sets. Empty means conflict. Keep both sides and
   the cell as a witness. All unknown stays unknown. A singleton with unknown contributors is
-  compatible, but only the explicit matching singletons support it. Require two independent
-  agreeing sources to label a claim shared. Never fill in a source's unknown on read.
+  compatible, but only the explicit matching singletons support it. Require two distinct original
+  roots after collapsing copies, amendments, derived documents and repeated extractions.
+  Never fill in a source's unknown on read.
 - Test an asserted shared value only over its claimed scope and sources. Flag disjoint observed
   evidence as a contradiction and unsupported certainty separately. Check effective source
   answers after overrides as a second test. A differing storage template alone is harmless.
@@ -289,6 +296,7 @@ disappear. Include that unrestricted merger as a recovery control.
 **Reproducible pricing control.** The following is a synthetic rules-only calculation using
 `wire`, `patch` and cost-aware `encode_rules`. It isolates the effect of discovering a candidate.
 It excludes common envelope members and is separate from the four-field v0.2 reader.
+Pin exactly eight fields. A ninth triggers the repeated-rule fallback in `encode_cost_aware`.
 
 1. Use 70 documents in order `00` through `69`. For position i, let g be i modulo 10.
    The event is `g` followed by digit g. Fields `f0` through `f6` have 48-byte ASCII defaults,
@@ -298,7 +306,8 @@ It excludes common envelope members and is separate from the four-field v0.2 rea
    least three observations together. Merge by union of proposed candidates. Give **all** arms
    identical global earlier-source options and the same final encoder. The narrow windows
    propose nothing. The wide one proposes ten bases `@0` through `@9`, each with eight
-   18-digit masks over all studies, counting only the matching event.
+   18-digit masks because all 70 studies survive here. Recompute over retained studies for
+   each candidate prefix, counting only the matching event.
 3. Measure `{"rules":...}` with `base` and `support` added only if used. Keep the longest
    document prefix that fits. Reparse the bytes and use `decode_rules` with the eight supplied
    field names. Check every retained row for exact equality. Count a pair only when both full
@@ -324,15 +333,17 @@ For WP6 vary positions, add within-window controls, sweep caps on full envelopes
 when the merger can recompute proposals from all retained observations.
 
 Run deterministic controls once per configuration. Then start a pilot with 30 independent
-paired corpus seeds, first at 10% dropped claims, then separately at 2% wrong scopes and 2%
-incorrect alignments. Key noise by seed and stable claim ID across widths. Keep twins together.
+paired corpus seeds **only to estimate variability**, first at 10% dropped claims,
+then separately at 2% wrong scopes and 2% incorrect alignments. Key noise by seed and stable
+claim ID across widths. Keep twins together.
 Use paired differences per independent corpus, with family-level resampling inside a corpus
 where applicable. Report intervals, every distortion denominator and every missed exception.
 For planning a single primary contrast at two-sided 5% and 80% power, use the normal approximation
 `max(20, ceil((2.80 * sd(paired differences) / target gain)^2))`. For a predeclared 5-point
-gain and a hypothetical 10-point SD that gives 32 pairs. Re-estimate on pilot data and check
+gain and a hypothetical 10-point SD that gives 32 fresh pairs. The floor of 20 is a project
+minimum. Re-estimate on pilot data and check
 power by resampling before freezing fresh test seeds. This cannot size an LLM run without
-model variance. Select k on development cases only. Keep B1 primary and B2 descriptive.
+model variance. Select k on development cases only. Only B1 is part of Claim B.
 
 ### 7 · Build order and first review gates
 
@@ -374,3 +385,21 @@ at each gate. Leave live calls, nesting, package moves and owner approvals out o
 - **F5–F6.** Agreement on a subset gives a partial section. Set compatibility is weaker than
   equality, and independent cell checks require independent constraints. Cycle collisions
   diagnose lost distinctions. Perfect returns can coexist with the wrong intermediate meaning.
+
+## 10 · Audit resolutions
+
+The [audit](codex-math-to-code-audit.md) remains the review record. These decisions replace
+the conflicting sketches above wherever the two differ.
+
+| Finding | Design disposition |
+|---|---|
+| H1, H2 | [Envelope and identity](../V0.3.md#1-envelope) retain absolute v0.2 records. Validate the source-only ID map before resolving any bases. |
+| H3, M3 | [Support](../V0.3.md#3-support-and-scope) distinguishes field masks, joint witnesses and claim proofs. Recompute on retained originals and count unique roots. |
+| M1 | [Semantic records](../V0.3.md#4-semantic-records) encode scopes, overrides, protected exceptions, conflicts, proof spans and explicit uncertainty. |
+| M2 | [Accounting](../V0.3.md#7-accounting) assigns each member once. KT component shares depend on traversal order. |
+| M4, L1 | §9.6 pins the eight-field boundary. §9.3 lists all five pre-support ties. |
+| L2, L3 | Any later comparison must use the same budget unit and answer metric across methods, including retrieval and factorization. Report cost at equal answers and answers at equal cost. Require a frozen cap, policy and artifact hash before question access. Reject early access or changes in a future harness test. |
+| L4 | §9.6 separates the variance pilot, planning example and project minimum. |
+
+Experimental setups are deferred. The next engineering boundary is the meter, flat base
+codec and closed reader in the [architecture](../ARCHITECTURE.md).
