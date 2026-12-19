@@ -44,15 +44,15 @@ by one and never hide them in an average.
 ## 3 · How the system is designed
 
 ```mermaid
-flowchart LR
-    S["Huge collection"] --> A["1 · Read in parts:<br/>extract local facts"]
-    A --> B["2 · Organize by concept, time,<br/>source and relationship"]
-    B --> C["3 · One wide pass:<br/>find what is shared"]
-    C --> D["4 · Translate between<br/>different vocabularies"]
-    D --> E["5 · Write the base once,<br/>plus each difference"]
-    E --> F["6 · Try to break it:<br/>decode, test, look for<br/>counterexamples"]
+flowchart TD
+    S["Huge collection"] --> A["1 · Read in parts: extract local facts"]
+    A --> B["2 · Organize by concept, time, source and relationship"]
+    B --> C["3 · One wide pass: find what is shared"]
+    C --> D["4 · Translate between different vocabularies"]
+    D --> E["5 · Write the base once, plus each difference"]
+    E --> F["6 · Try to break it: decode, test, look for counterexamples"]
     F -->|a distinction was lost| E
-    F --> G["7 · Compact context:<br/>answer, or fetch the source"]
+    F --> G["7 · Compact context: answer, or fetch the source"]
 ```
 
 | Stage | Built today | Still missing |
